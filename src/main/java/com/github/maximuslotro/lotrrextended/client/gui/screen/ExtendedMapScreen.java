@@ -30,6 +30,7 @@ import lotr.common.fac.FactionSettingsManager;
 import lotr.common.world.map.MapSettingsManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.IFormattableTextComponent;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
@@ -56,8 +57,18 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private int mapScale;
 	// Zoom settings
 	private float zoom = 1.0f;
+	private float zoomOld = 1.0f;
+	private float zoomStart = 1.0f;
+	private float zoomTarget = 1.0f;
+	private int zoomLevel = 0;
+	private final int minZoomLevel = -3;
+	private final int maxZoomLevel = 3;
 	private final float minZoom = 0.125f;
-	private final float maxZoom = 5.0f;
+	private final float maxZoom = 16.0f;
+	private double zoomAnchorX;
+	private double zoomAnchorY;
+	private static final int ZOOM_DURATION_TICKS = 5;
+	private int zoomTick = 0;
 	// Map render data
 	private double offsetX = 0;
 	private double offsetZ = 0;
@@ -73,7 +84,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private boolean showGUI = true;
 	private boolean showConquestDEBUG = false;
 	private int conquestDebugScaleSize = 3;
-
+	private boolean unlockMapBounds = false;
 	// Factions
 	private @Nullable Faction selectedFaction;
 	private @Nullable FactionRegion selectedRegion;
@@ -126,6 +137,8 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			addButton(new ExtendedSimpleButton(width-100, 80, 100, 20, new StringTextComponent("ConquestDEBUG"), (button)-> showConquestDEBUG=!showConquestDEBUG));
 			addButton(new ExtendedSlider(width-100, 100, 100, 20, "Conquest Scale", 1, 5, 1, () -> conquestDebugScaleSize, (v)-> conquestDebugScaleSize =(int) v));
 			addButton(new ExtendedSlider(width-100, 120, 100, 20, "Conquest Res", 0.1f, 1f, 0.01f, () -> minConquestOpacity, (v)-> minConquestOpacity = (float) v));
+			addButton(new ExtendedSimpleButton(width-100, 140, 100, 20, new StringTextComponent("UnlockMap"), (button)-> unlockMapBounds=!unlockMapBounds));
+
 		}
 		factionSlider = addButton(new ExtendedSlider((this.width/2)-150, height-50, 300, 14, "", 0F, 1.0F, 0, () -> 0, this::handleFactionSlider)
 			.setSliderTexture(MAP_ICONS, 16).setDrawBackground(false).setSliderTextureUV(0, 14).setTextureSize(MAP_TEX_SIZE, MAP_TEX_SIZE).disableMessage());
@@ -165,9 +178,13 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	}
 
 	private void centerMapOnCords(double x, double z) {
-		// Center= Screen Center minus scaled player position
+		float clampedZoom = MathHelper.clamp(this.zoomTarget, this.minZoom, this.maxZoom);
+		this.zoom = clampedZoom;
+		this.zoomOld = clampedZoom;
+		this.zoomTarget = clampedZoom;
 		this.offsetX = (this.width / 2) - (cordToMapPixelX(x) * zoom);
 		this.offsetZ = (this.height / 2) - (cordToMapPixelZ(z) * zoom);
+		clampMapBoundaries();
 	}
 	private double mapPixelToScreenX(double mapPixelX) {
 		return (mapPixelX * this.zoom) + this.offsetX;
@@ -200,14 +217,18 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		return (mapPixel - this.mapOriginZ) * mapScale;
 	}
 	private void clampMapBoundaries() {
-		float scaledWidth = mapWidth * zoom;
-		float scaledHeight = mapHeight * zoom;
-
-		if(offsetX < this.width - scaledWidth) {
-			offsetX = this.width - scaledWidth;
+		if(unlockMapBounds) {
+			return;
 		}
-		if(offsetZ < this.height - scaledHeight) {
-			offsetZ = this.height - scaledHeight;
+		double scaledWidth = mapWidth * zoom;
+		double scaledHeight = mapHeight * zoom;
+		double minOffsetX = this.width - scaledWidth;
+		double minOffsetZ = this.height - scaledHeight;
+		if(offsetX < minOffsetX) {
+			offsetX = minOffsetX;
+		}
+		if(offsetZ < minOffsetZ) {
+			offsetZ = minOffsetZ;
 		}
 	}
 
@@ -260,24 +281,38 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		if(super.mouseScrolled(mouseX, mouseY, delta)) {
 			return true;
 		}else {
-			float zoomFactor = 1.1f;
-			float oldZoom = this.zoom;
-			if (delta > 0) {
-				this.zoom = Math.min(maxZoom, this.zoom * zoomFactor);
-			} else if (delta < 0) {
-				this.zoom = Math.max(minZoom, this.zoom / zoomFactor);
+			if (delta != 0) {
+				return scrollByLevel(delta > 0 ? 1 : -1, mouseX, mouseY);
 			}
-			// Zoom towards the mouse pointer position so it feels natural
-			this.offsetX = (mouseX - (mouseX - this.offsetX) * (this.zoom / oldZoom));
-			this.offsetZ = (mouseY - (mouseY - this.offsetZ) * (this.zoom / oldZoom));
-			clampMapBoundaries();
-			return true;
+			return false;
 		}
+	}
+
+	public boolean scrollByLevel(int addition) {
+		return scrollByLevel(addition, this.width / 2.0, this.height / 2.0);
+	}
+
+	public boolean scrollByLevel(int addition, double mouseX, double mouseY) {
+		if(this.zoomTick > 0) {
+			return false;
+		}
+		int newZoomLevel = MathHelper.clamp(this.zoomLevel + addition, this.minZoomLevel, this.maxZoomLevel);
+		if(newZoomLevel == this.zoomLevel) {
+			return false;
+		}
+		float newTargetZoom = MathHelper.clamp((float) Math.pow(2.0, newZoomLevel), this.minZoom, this.maxZoom);
+		this.zoomStart = this.zoom;
+		this.zoomLevel = newZoomLevel;
+		this.zoomTarget = newTargetZoom;
+		this.zoomAnchorX = mouseX;
+		this.zoomAnchorY = mouseY;
+		this.zoomTick = 1;
+		return true;
 	}
 
 	@Override
 	public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
-		if (LOTRKeyHandler.KEY_BIND_MAP_TELEPORT.matches(pKeyCode, pScanCode) && this.hasCheatsEnabled()) {
+		if(LOTRKeyHandler.KEY_BIND_MAP_TELEPORT.matches(pKeyCode, pScanCode) && this.hasCheatsEnabled()) {
 			int mouseWorldX = (int) screenToCordX(lastMouseXjitter);
 			int mouseWorldZ = (int) screenToCordZ(lastMouseYjitter);
 			ExtendedPacketHandler.sendToServer(new ExtendedCServerControlledTeleportPacket(mouseWorldX, mouseWorldZ));
@@ -299,6 +334,13 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	@Override
 	public void tick() {
 		super.tick();
+		if (this.zoomTick > 0) {
+			if (this.zoomTick < ZOOM_DURATION_TICKS) {
+				this.zoomTick++;
+			} else {
+				this.zoomTick = 0;
+			}
+		}
 		if(this.selectedRegion!=null) {
 			selectedRegion.getDisplayName();
 			regionButton.setMessage(new TranslationTextComponent("gui.lotrextended.map.region_button", selectedRegion.getDisplayName()));
@@ -307,10 +349,40 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		regionButton.visible=showConquest;
 	}
 
+	private void interpolateZoom(float partialTicks) {
+		if (this.zoomTick <= 0) {
+			return;
+		}
+		this.zoomOld = this.zoom;
+		float zoomProgress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
+		// https://blog.febucci.com/2018/08/easing-functions/#formula-breakdown-for-common-easing-curves
+		float interRef = 1.0f - zoomProgress;
+		float easedCubic = 1.0f - (interRef * interRef * interRef);
+		float nextZoom = MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget);
+		this.zoom = MathHelper.clamp(nextZoom, this.minZoom, this.maxZoom);
+		if(this.zoom != this.zoomOld && this.zoomOld > 0.0f) {
+			float ratio = this.zoom / this.zoomOld;
+			this.offsetX = this.zoomAnchorX - (this.zoomAnchorX - this.offsetX) * ratio;
+			this.offsetZ = this.zoomAnchorY - (this.zoomAnchorY - this.offsetZ) * ratio;
+			clampMapBoundaries();
+		}
+		if(zoomProgress>=1) {
+			this.zoom = this.zoomTarget;
+			this.zoomTick = 0;
+			clearZoomAnchor();
+		}
+	}
+
+	private void clearZoomAnchor() {
+		this.zoomAnchorX = this.width / 2.0;
+		this.zoomAnchorY = this.height / 2.0;
+	}
+
 	@Override
 	public void render(MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
 		this.lastMouseXjitter = mouseX;
 		this.lastMouseYjitter = mouseY;
+		interpolateZoom(partialTicks);
 		//renderBackground(matrixStack);
 		fill(matrixStack, 0, 0, this.width, this.height, MAP_BACKGROUND);
 
@@ -324,7 +396,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		blit(matrixStack, 0, 0, 0, 0, mapWidth, mapHeight, mapWidth, mapHeight);
 		if(showMapOverlay && MAP_TEXTURE_OVERLAY!=null) {
 			this.minecraft.getTextureManager().bind(MAP_TEXTURE_OVERLAY);
-			blit(matrixStack, 0, 0, 0, 0, mapWidth, height, mapWidth, mapHeight);
+			blit(matrixStack, 0, 0, 0, 0, mapWidth, mapHeight, mapWidth, mapHeight);
 		}
 		// Render Conquest
 		if(showConquest && selectedFaction!=null) {
@@ -373,9 +445,9 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		float bodyRight = centerX + halfTextWidth + 12;
 		int borderColor = 0xFF000000;
 		float borderSize = 2.0F;
-        fillFloat(matrixStack, bodyLeft, bodyTop, bodyRight, boxHeight+borderSize, borderColor);
-        fillCircleArc(matrixStack, bodyLeft, 0, boxHeight + borderSize, Math.PI / 2, Math.PI, borderColor);
-        fillCircleArc(matrixStack, bodyRight, 0, boxHeight + borderSize, 0, Math.PI / 2, borderColor);
+		fillFloat(matrixStack, bodyLeft, bodyTop, bodyRight, boxHeight+borderSize, borderColor);
+		fillCircleArc(matrixStack, bodyLeft, 0, boxHeight + borderSize, Math.PI / 2, Math.PI, borderColor);
+		fillCircleArc(matrixStack, bodyRight, 0, boxHeight + borderSize, 0, Math.PI / 2, borderColor);
 		int factionColor = ExtendedColorUtil.applyAlpha(selectedFaction.getColor(), 255);
 		fillFloat(matrixStack, bodyLeft, bodyTop, bodyRight, boxHeight, factionColor);
 		fillCircleArc(matrixStack, bodyLeft, 0, boxHeight, Math.PI / 2, Math.PI, factionColor);
@@ -533,10 +605,11 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 				"=== MAP DEBUG INFO ===",
 				String.format("Mouse Position: X=%d, Y=%d", mouseX, mouseY),
 				String.format("Mouse Image Cords: X=%.1f, Z=%.1f", mouseMapPixelX, mouseMapPixelZ),
-				String.format("Hover World Cords: X=%.1f, Z=%.1f", mouseWorldX, mouseWorldZ),
+				String.format("Mouse World Cords: X=%.1f, Z=%.1f", mouseWorldX, mouseWorldZ),
 				String.format("Map Scale Factor: %d blocks/pixel", mapScale),
 				String.format("Render Offset: X=%.2f, Z=%.2f", offsetX, offsetZ),
 				String.format("Zoom Scale: %.3fx", zoom),
+				String.format("Zoom Level: %d", zoomLevel),
 				String.format("Is Dragging: %b", isDraggingMap),
 				String.format("Map Dimensions: %dx%d", mapWidth, mapHeight),
 				String.format("Map Origin: X=%d, Z=%d", mapOriginX, mapOriginZ),

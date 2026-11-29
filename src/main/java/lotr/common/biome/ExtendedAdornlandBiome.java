@@ -8,7 +8,6 @@ import lotr.common.init.LOTRBlocks;
 import lotr.common.world.biome.ExtendedBiomeFeatures;
 import lotr.common.world.biome.LOTRBiomeBase;
 import lotr.common.world.biome.LOTRBiomeFeatures;
-import lotr.common.world.biome.RohanBiome;
 import lotr.common.world.biome.surface.MiddleEarthSurfaceConfig;
 import lotr.common.world.gen.feature.TreeCluster;
 import lotr.common.world.gen.feature.grassblend.GrassBlends;
