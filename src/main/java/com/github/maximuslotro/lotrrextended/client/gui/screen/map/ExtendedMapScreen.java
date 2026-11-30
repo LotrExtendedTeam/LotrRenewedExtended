@@ -51,10 +51,10 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private double offsetX = 0;
 	private double offsetZ = 0;
 	private boolean isDraggingMap = false;
-	private double lastMouseX;
-	private double lastMouseY;
-	private double lastMouseXjitter;
-	private double lastMouseYjitter;
+	private double lastMouseXDragging;
+	private double lastMouseYDragging;
+	private double lastMouseXPosition;
+	private double lastMouseYPosition;
 	// Render toggles
 	private boolean showDebug = false;
 	private boolean showConquest = false;
@@ -160,6 +160,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		double scaledHeight = getMapHeight() * zoom;
 		double minOffsetX = this.width - scaledWidth;
 		double minOffsetZ = this.height - scaledHeight;
+		// Only care about right and bottom bounds
 		if(offsetX < minOffsetX) {
 			offsetX = minOffsetX;
 		}
@@ -182,8 +183,8 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			return true;
 		}else if (button == 0) {
 			this.isDraggingMap = true;
-			this.lastMouseX = mouseX;
-			this.lastMouseY = mouseY;
+			this.lastMouseXDragging = mouseX;
+			this.lastMouseYDragging = mouseY;
 			return true;
 		}else{
 			return false;
@@ -196,8 +197,8 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			return true;
 		}else if (button == 0) {
 			this.isDraggingMap = false;
-			this.lastMouseX = mouseX;
-			this.lastMouseY = mouseY;
+			this.lastMouseXDragging = mouseX;
+			this.lastMouseYDragging = mouseY;
 			return true;
 		}else{
 			return false;
@@ -209,10 +210,10 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		if(super.mouseDragged(mouseX, mouseY, button, dragX, dragY)) {
 			return true;
 		}else if (this.isDraggingMap) {
-			this.offsetX += (mouseX - this.lastMouseX);
-			this.offsetZ += (mouseY - this.lastMouseY);
-			this.lastMouseX = mouseX;
-			this.lastMouseY = mouseY;
+			this.offsetX += (mouseX - this.lastMouseXDragging);
+			this.offsetZ += (mouseY - this.lastMouseYDragging);
+			this.lastMouseXDragging = mouseX;
+			this.lastMouseYDragging = mouseY;
 			clampMapBoundaries();
 			return true;
 		}else {
@@ -257,8 +258,8 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	@Override
 	public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
 		if(LOTRKeyHandler.KEY_BIND_MAP_TELEPORT.matches(pKeyCode, pScanCode) && this.hasCheatsEnabled()) {
-			int mouseWorldX = (int) screenToCordX(lastMouseXjitter);
-			int mouseWorldZ = (int) screenToCordZ(lastMouseYjitter);
+			int mouseWorldX = (int) screenToCordX(lastMouseXPosition);
+			int mouseWorldZ = (int) screenToCordZ(lastMouseYPosition);
 			ExtendedPacketHandler.sendToServer(new ExtendedCServerControlledTeleportPacket(mouseWorldX, mouseWorldZ));
 			this.onClose();
 			return true;
@@ -315,8 +316,8 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 
 	@Override
 	public void render(MatrixStack matrixStack, int mouseX, int mouseY, float partialTicks) {
-		this.lastMouseXjitter = mouseX;
-		this.lastMouseYjitter = mouseY;
+		this.lastMouseXPosition = mouseX;
+		this.lastMouseYPosition = mouseY;
 		interpolateZoom(partialTicks);
 		//renderBackground(matrixStack);
 		fill(matrixStack, 0, 0, this.width, this.height, MAP_BACKGROUND);
@@ -373,7 +374,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 				String.format("Map Origin: X=%d, Z=%d", mapOriginX, mapOriginZ),
 				String.format("Texture Path: %s", MAP_TEXTURE != null ? MAP_TEXTURE.toString() : "NULL"),
 				String.format("Conquest Scale: %d", conquestRenderer.conquestData.getConquestSizeInMapPixels()),
-				String.format("Conquest Scale Debug: %d", conquestRenderer.conquestDebugScaleSize),
+				String.format("Conquest Scale Debug: %.1f", Math.pow(2, conquestRenderer.conquestDebugScaleSize)),
 				String.format("Selected Faction Region: %s", conquestRenderer.selectedRegion!=null ? conquestRenderer.selectedRegion.getName().toString() : "NULL"),
 				String.format("Selected Faction: %s", conquestRenderer.selectedFaction!=null ? conquestRenderer.selectedFaction.getName().toString() : "NULL"),
 				String.format("Loaded Conquest Regions: %d", conquestRenderer.conquestData.getConquestMap().size()),
@@ -381,7 +382,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 
 		};
 		for(int i = 0; i < debugLines.length; i++) {
-			this.font.draw(matrixStack, debugLines[i], 10, 10 + (i * 11), 0xFFFF0000);
+			this.font.draw(matrixStack, debugLines[i], 10, 10 + (i * 11), 0xFFFFFF00);
 		}
 	}
 
