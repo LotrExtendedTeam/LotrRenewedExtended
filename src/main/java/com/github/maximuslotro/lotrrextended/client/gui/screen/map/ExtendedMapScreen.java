@@ -45,7 +45,9 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private final float maxZoom = 16.0f;
 	private double zoomAnchorX;
 	private double zoomAnchorY;
-	private static final int ZOOM_DURATION_TICKS = 5;
+	private double zoomAnchorMapX;
+	private double zoomAnchorMapZ;
+	private static final int ZOOM_DURATION_TICKS = 8;
 	private int zoomTick = 0;
 	// Map render data
 	private double offsetX = 0;
@@ -61,9 +63,11 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private boolean showMapOverlay = true;
 	private boolean showGUI = true;
 	private boolean unlockMapBounds = false;
+	private int zoomType=1;
 	// Buttons
 	private ExtendedSlider factionSlider;
 	private ExtendedSimpleButton regionButton;
+	private ExtendedSimpleButton zoomButton;
 
 	public ExtendedMapScreen(boolean pConquest) {
 		super(StringTextComponent.EMPTY);
@@ -95,22 +99,27 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		clampMapBoundaries();
 		addButton(new ExtendedSimpleButton(width-100, 0, 100, 20, new StringTextComponent("GUI"), (button)-> showGUI=!showGUI));
 		addButton(new ExtendedSimpleButton(width-100, 20, 100, 20, new StringTextComponent("MapOVERLAY"), (button)-> showMapOverlay=!showMapOverlay));
-
+		zoomButton = addButton(new ExtendedSimpleButton(width-100, 40, 100, 20, new StringTextComponent("Zoom Type: 1"), (button)-> setZoomType()));
 		if(ExtendedClientConfig.isDevMode()) {
-			addButton(new ExtendedSimpleButton(width-100, 40, 100, 20, new StringTextComponent("Debug"), (button)-> showDebug=!showDebug));
-			addButton(new ExtendedSimpleButton(width-100, 60, 100, 20, new StringTextComponent("Conquest"), (button)-> showConquest=!showConquest));
-			addButton(new ExtendedSimpleButton(width-100, 80, 100, 20, new StringTextComponent("ConquestDEBUG"), (button)-> conquestRenderer.showConquestDEBUG=!conquestRenderer.showConquestDEBUG));
-			addButton(new ExtendedSlider(width-100, 100, 100, 20, "Conquest Scale", 1, 5, 1, () -> conquestRenderer.conquestDebugScaleSize, (v)-> conquestRenderer.conquestDebugScaleSize =(int) v));
-			addButton(new ExtendedSlider(width-100, 120, 100, 20, "Conquest Res", 0.1f, 1f, 0.01f, () -> conquestRenderer.minConquestOpacity, (v)-> conquestRenderer.minConquestOpacity = (float) v));
-			addButton(new ExtendedSimpleButton(width-100, 140, 100, 20, new StringTextComponent("UnlockMap"), (button)-> unlockMapBounds=!unlockMapBounds));
-
+			addButton(new ExtendedSimpleButton(width-100, 60, 100, 20, new StringTextComponent("Debug"), (button)-> showDebug=!showDebug));
+			addButton(new ExtendedSimpleButton(width-100, 80, 100, 20, new StringTextComponent("Conquest"), (button)-> showConquest=!showConquest));
+			addButton(new ExtendedSimpleButton(width-100, 100, 100, 20, new StringTextComponent("ConquestDEBUG"), (button)-> conquestRenderer.showConquestDEBUG=!conquestRenderer.showConquestDEBUG));
+			addButton(new ExtendedSlider(width-100, 120, 100, 20, "Conquest Scale", 1, 5, 1, () -> conquestRenderer.conquestDebugScaleSize, (v)-> conquestRenderer.conquestDebugScaleSize =(int) v));
+			addButton(new ExtendedSlider(width-100, 140, 100, 20, "Conquest Res", 0.1f, 1f, 0.01f, () -> conquestRenderer.minConquestOpacity, (v)-> conquestRenderer.minConquestOpacity = (float) v));
+			addButton(new ExtendedSimpleButton(width-100, 160, 100, 20, new StringTextComponent("UnlockMap"), (button)-> unlockMapBounds=!unlockMapBounds));
 		}
+
 		factionSlider = addButton(new ExtendedSlider((this.width/2)-150, height-50, 300, 14, "", 0F, 1.0F, 0, () -> 0, conquestRenderer::handleFactionSlider)
 			.setSliderTexture(MAP_ICONS, 16).setDrawBackground(false).setSliderTextureUV(0, 14).setTextureSize(MAP_TEX_SIZE, MAP_TEX_SIZE).disableMessage());
 		regionButton = addButton(new ExtendedSimpleButton((this.width/2)-100, height-30, 200, 20, StringTextComponent.EMPTY, (button)-> conquestRenderer.rotateRegion()));
 		factionSlider.visible=showConquest;
 		regionButton.visible=showConquest;
 		conquestRenderer.init();
+	}
+
+	private void setZoomType() {
+		zoomType = (zoomType % 3) + 1;
+		zoomButton.setMessage(new StringTextComponent("Zoom Type: "+zoomType));
 	}
 
 	private void centerMapOnCords(double x, double z) {
@@ -238,19 +247,21 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	}
 
 	public boolean scrollByLevel(int addition, double mouseX, double mouseY) {
-		if(this.zoomTick > 0) {
-			return false;
-		}
 		int newZoomLevel = MathHelper.clamp(this.zoomLevel + addition, this.minZoomLevel, this.maxZoomLevel);
-		if(newZoomLevel == this.zoomLevel) {
+		if(newZoomLevel == this.zoomLevel && this.zoomTick == 0) {
 			return false;
 		}
 		float newTargetZoom = MathHelper.clamp((float) Math.pow(2.0, newZoomLevel), this.minZoom, this.maxZoom);
+		if(Math.abs(newTargetZoom - this.zoomTarget) < 0.0001f && this.zoomTick > 0) {
+			return true;
+		}
 		this.zoomStart = this.zoom;
 		this.zoomLevel = newZoomLevel;
 		this.zoomTarget = newTargetZoom;
 		this.zoomAnchorX = mouseX;
 		this.zoomAnchorY = mouseY;
+		this.zoomAnchorMapX = screenToMapPixelX(mouseX);
+		this.zoomAnchorMapZ = screenToMapPixelZ(mouseY);
 		this.zoomTick = 1;
 		return true;
 	}
@@ -276,6 +287,10 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 				this.zoomTick++;
 			} else {
 				this.zoomTick = 0;
+				if(zoomType==2) {
+					this.zoom = this.zoomTarget;
+					clearZoomAnchor();
+				}
 			}
 		}
 		if(conquestRenderer.selectedRegion!=null) {
@@ -286,26 +301,68 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	}
 
 	private void interpolateZoom(float partialTicks) {
-		if (this.zoomTick <= 0) {
+		if(this.zoomTick <= 0) {
 			return;
 		}
-		this.zoomOld = this.zoom;
-		float zoomProgress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
-		// https://blog.febucci.com/2018/08/easing-functions/#formula-breakdown-for-common-easing-curves
-		float interRef = 1.0f - zoomProgress;
-		float easedCubic = 1.0f - (interRef * interRef * interRef);
-		float nextZoom = MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget);
-		this.zoom = MathHelper.clamp(nextZoom, this.minZoom, this.maxZoom);
-		if(this.zoom != this.zoomOld && this.zoomOld > 0.0f) {
-			float ratio = this.zoom / this.zoomOld;
-			this.offsetX = this.zoomAnchorX - (this.zoomAnchorX - this.offsetX) * ratio;
-			this.offsetZ = this.zoomAnchorY - (this.zoomAnchorY - this.offsetZ) * ratio;
+		if(zoomType==1) {
+			this.zoomOld = this.zoom;
+			float zoomProgress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
+			// https://blog.febucci.com/2018/08/easing-functions/#formula-breakdown-for-common-easing-curves
+			float interRef = 1.0f - zoomProgress;
+			float easedCubic = 1.0f - (interRef * interRef * interRef);
+			float nextZoom = MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget);
+			this.zoom = MathHelper.clamp(nextZoom, this.minZoom, this.maxZoom);
+			if(this.zoom != this.zoomOld && this.zoomOld > 0.0f) {
+				float ratio = this.zoom / this.zoomOld;
+				this.offsetX = this.zoomAnchorX - (this.zoomAnchorX - this.offsetX) * ratio;
+				this.offsetZ = this.zoomAnchorY - (this.zoomAnchorY - this.offsetZ) * ratio;
+				clampMapBoundaries();
+			}
+			if(zoomProgress>=1) {
+				this.zoom = this.zoomTarget;
+				this.zoomTick = 0;
+				clearZoomAnchor();
+			}
+		}else if(zoomType==2) {
+			if(this.zoomTick <= 0) {
+				return;
+			}
+			float progress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
+			float interRef = 1.0f - progress;
+			float easedCubic = 1.0f - (interRef * interRef * interRef);
+			this.zoom = MathHelper.clamp(MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget), this.minZoom, this.maxZoom);
+			if (progress >= 1.0f) {
+				this.zoom = this.zoomTarget;
+				this.zoomTick = 0;
+			}
+			this.offsetX = this.zoomAnchorX - (this.zoomAnchorMapX * this.zoom);
+			this.offsetZ = this.zoomAnchorY - (this.zoomAnchorMapZ * this.zoom);
 			clampMapBoundaries();
-		}
-		if(zoomProgress>=1) {
-			this.zoom = this.zoomTarget;
-			this.zoomTick = 0;
-			clearZoomAnchor();
+			return;
+		}else if(zoomType==3) {
+			float progress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
+			// https://blog.febucci.com/2018/08/easing-functions/#formula-breakdown-for-common-easing-curves
+			float interRef = 1.0f - progress;
+			float easedCubic = 1.0f - (interRef * interRef * interRef);
+
+			float previousFrameZoom = this.zoom;
+			float desiredZoom = MathHelper.clamp(MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget), this.minZoom, this.maxZoom);
+			if(progress >= 1.0f) {
+				desiredZoom = this.zoomTarget;
+			}
+			if(previousFrameZoom > 0.0f && Math.abs(desiredZoom - previousFrameZoom) > 1e-6f) {
+				float ratio = desiredZoom / previousFrameZoom;
+				this.offsetX = this.zoomAnchorX - (this.zoomAnchorX - this.offsetX) * ratio;
+				this.offsetZ = this.zoomAnchorY - (this.zoomAnchorY - this.offsetZ) * ratio;
+				this.zoom = desiredZoom;
+				clampMapBoundaries();
+			} else {
+				this.zoom = desiredZoom;
+			}
+			if(progress >= 1.0f) {
+				this.zoomTick = 0;
+				clearZoomAnchor();
+			}
 		}
 	}
 
@@ -379,6 +436,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 				String.format("Selected Faction: %s", conquestRenderer.selectedFaction!=null ? conquestRenderer.selectedFaction.getName().toString() : "NULL"),
 				String.format("Loaded Conquest Regions: %d", conquestRenderer.conquestData.getConquestMap().size()),
 				String.format("Min conquest res: %.2f", conquestRenderer.minConquestOpacity),
+				String.format("Zoom Type: %d", zoomType),
 
 		};
 		for(int i = 0; i < debugLines.length; i++) {
