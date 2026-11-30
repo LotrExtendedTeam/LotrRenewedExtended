@@ -32,6 +32,8 @@ import net.minecraft.util.text.TranslationTextComponent;
 public class ExtendedConquestMapRenderer {
 	public final static ResourceLocation MAP_CONQUEST_OVERLAY = new ResourceLocation("lotrextended", "textures/gui/map_overlay_conquest.png");
 	public final static ResourceLocation MAP_CONQUEST_OVERLAY_BOTTOM = new ResourceLocation("lotrextended", "textures/gui/map_overlay_conquest_bottom.png");
+	private static final long CONQUEST_REQUEST_COOLDOWN = 5L * 60L * 1000L;
+	private static long lastConquestRequestTime = 0L;
 	private ExtendedMapScreen mapScreen;
 	// Factions
 	protected @Nullable Faction selectedFaction;
@@ -57,6 +59,7 @@ public class ExtendedConquestMapRenderer {
 
 	public void init() {
 		rotateRegion();
+		sendRequestPacket();
 	}
 
 	public void handleFactionSlider(double percent) {
@@ -71,7 +74,15 @@ public class ExtendedConquestMapRenderer {
 		Faction oldFaction = selectedFaction;
 		this.selectedFaction = pFaction;
 		if(selectedFaction!=null && oldFaction!=selectedFaction) {
-			ExtendedPacketHandler.sendToServer(new ExtendedCRequestConquestDataPacket(selectedFaction.getName()));
+			sendRequestPacket();
+		}
+	}
+
+	public void sendRequestPacket() {
+		long now = System.currentTimeMillis();
+		if (now - lastConquestRequestTime >= CONQUEST_REQUEST_COOLDOWN) {
+			lastConquestRequestTime = now;
+			ExtendedPacketHandler.sendToServer(new ExtendedCRequestConquestDataPacket());
 		}
 	}
 
@@ -101,7 +112,7 @@ public class ExtendedConquestMapRenderer {
 	}
 
 	public void renderConquest(MatrixStack matrixStack, int mouseX, int mouseY) {
-		if(selectedFaction==null) {
+		if(selectedFaction==null || conquestData.isConquestMapEmpty() || !conquestData.isPledged()) {
 			return;
 		}
 		matrixStack.pushPose();
@@ -110,9 +121,6 @@ public class ExtendedConquestMapRenderer {
 		this.hoveredConquestEntry = null;
 		this.highestConquestlevel = 1.0f;
 		this.lowestConquestlevel = 0.0f;
-		if(conquestData.isConquestMapEmpty()) {
-			return;
-		}
 		int conquestPixels = conquestData.getConquestSizeInMapPixels();
 		double minVisibleMapX = mapScreen.screenToMapPixelX(0);
 		double maxVisibleMapX = mapScreen.screenToMapPixelX(mapScreen.width);
@@ -185,6 +193,10 @@ public class ExtendedConquestMapRenderer {
 	}
 
 	public void renderConquestOverlay(MatrixStack matrixStack, int mouseX, int mouseY) {
+		if(!conquestData.isPledged()) {
+			renderNotPledgedOverlay(matrixStack);
+			return;
+		}
 		if(selectedFaction==null) {
 			return;
 		}
@@ -203,6 +215,31 @@ public class ExtendedConquestMapRenderer {
 		renderFactionScrollBar(matrixStack);
 		renderConquestVisualizer(matrixStack);
 		renderConquestTooltip(matrixStack, mouseX, mouseY);
+		matrixStack.popPose();
+	}
+
+	private void renderNotPledgedOverlay(MatrixStack matrixStack) {
+		matrixStack.pushPose();
+		RenderSystem.enableBlend();
+		RenderSystem.defaultBlendFunc();
+		ExtendedMapScreen.fill(matrixStack, 0, 0, mapScreen.width, mapScreen.height, 0x80FFFFFF);
+		RenderSystem.disableBlend();
+		ITextComponent message = new TranslationTextComponent("gui.lotrextended.map.conquest.not_pledged");
+		int textWidth = mapScreen.getFont().width(message);
+		int textHeight = mapScreen.getFont().lineHeight;
+		int paddingX = 16;
+		int paddingY = 10;
+		int boxWidth = textWidth + (paddingX * 2);
+		int boxHeight = textHeight + (paddingY * 2);
+		int boxLeft = (mapScreen.width - boxWidth) / 2;
+		int boxTop = (mapScreen.height - boxHeight) / 2;
+		int boxRight = boxLeft + boxWidth;
+		int boxBottom = boxTop + boxHeight;
+		ExtendedMapScreen.fill(matrixStack, boxLeft - 1, boxTop - 1, boxRight + 1, boxBottom + 1, 0xFFFFFFFF);
+		ExtendedMapScreen.fill(matrixStack, boxLeft, boxTop, boxRight, boxBottom, 0xE01A1A1A);
+		int textX = boxLeft + paddingX;
+		int textY = boxTop + paddingY + 1;
+		mapScreen.getFont().drawShadow(matrixStack, message, textX, textY, 16777215);
 		matrixStack.popPose();
 	}
 
@@ -279,10 +316,11 @@ public class ExtendedConquestMapRenderer {
 			List<ITextComponent> tooltips = new ArrayList<>();
 			tooltips.add(new TranslationTextComponent("gui.lotrextended.map.conquest.strength", String.format("%.2f", hoveredConquestLevel)));
 			if(hoveredConquestLevel>1) {
-				tooltips.add(new TranslationTextComponent("gui.lotrextended.map.conquest.benefit.low").withStyle(TextFormatting.GRAY));
+				//TODO change rendering to take into account spawning of friendly and non-friendly factions
+				//tooltips.add(new TranslationTextComponent("gui.lotrextended.map.conquest.benefit.low").withStyle(TextFormatting.GRAY));
 				//tooltips.add(new TranslationTextComponent("gui.lotrextended.map.conquest.benefit.spawning", 100).withStyle(TextFormatting.GRAY));
-				if(hoveredConquestLevel>500) {
-					tooltips.add(new TranslationTextComponent("gui.lotrextended.map.conquest.benefit.crafting", 500).withStyle(TextFormatting.GRAY));
+				if(hoveredConquestLevel>750) {
+					tooltips.add(new TranslationTextComponent("gui.lotrextended.map.conquest.benefit.crafting", 750).withStyle(TextFormatting.GRAY));
 				}
 			}else {
 				tooltips.add(new TranslationTextComponent("gui.lotrextended.map.conquest.benefit.none").withStyle(TextFormatting.GRAY));

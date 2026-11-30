@@ -63,7 +63,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private boolean showMapOverlay = true;
 	private boolean showGUI = true;
 	private boolean unlockMapBounds = false;
-	private int zoomType=1;
+	private static int zoomType=1;
 	// Buttons
 	private ExtendedSlider factionSlider;
 	private ExtendedSimpleButton regionButton;
@@ -97,10 +97,10 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			centerMapOnCords(this.minecraft.player.getX(), this.minecraft.player.getZ());
 		}
 		clampMapBoundaries();
-		addButton(new ExtendedSimpleButton(width-100, 0, 100, 20, new StringTextComponent("GUI"), (button)-> showGUI=!showGUI));
+		zoomButton = addButton(new ExtendedSimpleButton(width-100, 0, 100, 20, new StringTextComponent("Zoom Type: 1"), (button)-> setZoomType()));
 		addButton(new ExtendedSimpleButton(width-100, 20, 100, 20, new StringTextComponent("MapOVERLAY"), (button)-> showMapOverlay=!showMapOverlay));
-		zoomButton = addButton(new ExtendedSimpleButton(width-100, 40, 100, 20, new StringTextComponent("Zoom Type: 1"), (button)-> setZoomType()));
 		if(ExtendedClientConfig.isDevMode()) {
+			addButton(new ExtendedSimpleButton(width-100, 40, 100, 20, new StringTextComponent("GUI"), (button)-> showGUI=!showGUI));
 			addButton(new ExtendedSimpleButton(width-100, 60, 100, 20, new StringTextComponent("Debug"), (button)-> showDebug=!showDebug));
 			addButton(new ExtendedSimpleButton(width-100, 80, 100, 20, new StringTextComponent("Conquest"), (button)-> showConquest=!showConquest));
 			addButton(new ExtendedSimpleButton(width-100, 100, 100, 20, new StringTextComponent("ConquestDEBUG"), (button)-> conquestRenderer.showConquestDEBUG=!conquestRenderer.showConquestDEBUG));
@@ -118,7 +118,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	}
 
 	private void setZoomType() {
-		zoomType = (zoomType % 3) + 1;
+		zoomType = (zoomType % 2) + 1;
 		zoomButton.setMessage(new StringTextComponent("Zoom Type: "+zoomType));
 	}
 
@@ -188,7 +188,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
-		if(super.mouseClicked(mouseX, mouseY, button)) {
+		if(isConquestPledgeBlocked() || super.mouseClicked(mouseX, mouseY, button)) {
 			return true;
 		}else if (button == 0) {
 			this.isDraggingMap = true;
@@ -202,7 +202,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 
 	@Override
 	public boolean mouseReleased(double mouseX, double mouseY, int button) {
-		if(super.mouseReleased(mouseX, mouseY, button)) {
+		if(isConquestPledgeBlocked() || super.mouseReleased(mouseX, mouseY, button)) {
 			return true;
 		}else if (button == 0) {
 			this.isDraggingMap = false;
@@ -216,7 +216,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 
 	@Override
 	public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-		if(super.mouseDragged(mouseX, mouseY, button, dragX, dragY)) {
+		if(isConquestPledgeBlocked() || super.mouseDragged(mouseX, mouseY, button, dragX, dragY)) {
 			return true;
 		}else if (this.isDraggingMap) {
 			this.offsetX += (mouseX - this.lastMouseXDragging);
@@ -232,7 +232,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
-		if(super.mouseScrolled(mouseX, mouseY, delta)) {
+		if(isConquestPledgeBlocked() || super.mouseScrolled(mouseX, mouseY, delta)) {
 			return true;
 		}else {
 			if (delta != 0) {
@@ -240,6 +240,28 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			}
 			return false;
 		}
+	}
+
+	@Override
+	public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
+		if (pKeyCode == 256 && this.shouldCloseOnEsc()) {
+			this.onClose();
+			return true;
+		}else if(this.isConquestPledgeBlocked()) {
+			this.onClose();
+			return true;
+		}else if(LOTRKeyHandler.KEY_BIND_MAP_TELEPORT.matches(pKeyCode, pScanCode) && this.hasCheatsEnabled()) {
+			int mouseWorldX = (int) screenToCordX(lastMouseXPosition);
+			int mouseWorldZ = (int) screenToCordZ(lastMouseYPosition);
+			ExtendedPacketHandler.sendToServer(new ExtendedCServerControlledTeleportPacket(mouseWorldX, mouseWorldZ));
+			this.onClose();
+			return true;
+		}
+		return super.keyPressed(pKeyCode, pScanCode, pModifiers);
+	}
+
+	public boolean isConquestPledgeBlocked() {
+		return this.showConquest && !this.conquestRenderer.conquestData.isPledged();
 	}
 
 	public boolean scrollByLevel(int addition) {
@@ -267,19 +289,6 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	}
 
 	@Override
-	public boolean keyPressed(int pKeyCode, int pScanCode, int pModifiers) {
-		if(LOTRKeyHandler.KEY_BIND_MAP_TELEPORT.matches(pKeyCode, pScanCode) && this.hasCheatsEnabled()) {
-			int mouseWorldX = (int) screenToCordX(lastMouseXPosition);
-			int mouseWorldZ = (int) screenToCordZ(lastMouseYPosition);
-			ExtendedPacketHandler.sendToServer(new ExtendedCServerControlledTeleportPacket(mouseWorldX, mouseWorldZ));
-			this.onClose();
-			return true;
-		}
-		return super.keyPressed(pKeyCode, pScanCode, pModifiers);
-
-	}
-
-	@Override
 	public void tick() {
 		super.tick();
 		if (this.zoomTick > 0) {
@@ -287,10 +296,6 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 				this.zoomTick++;
 			} else {
 				this.zoomTick = 0;
-				if(zoomType==2) {
-					this.zoom = this.zoomTarget;
-					clearZoomAnchor();
-				}
 			}
 		}
 		if(conquestRenderer.selectedRegion!=null) {
@@ -310,8 +315,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			// https://blog.febucci.com/2018/08/easing-functions/#formula-breakdown-for-common-easing-curves
 			float interRef = 1.0f - zoomProgress;
 			float easedCubic = 1.0f - (interRef * interRef * interRef);
-			float nextZoom = MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget);
-			this.zoom = MathHelper.clamp(nextZoom, this.minZoom, this.maxZoom);
+			this.zoom = MathHelper.clamp(MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget), this.minZoom, this.maxZoom);
 			if(this.zoom != this.zoomOld && this.zoomOld > 0.0f) {
 				float ratio = this.zoom / this.zoomOld;
 				this.offsetX = this.zoomAnchorX - (this.zoomAnchorX - this.offsetX) * ratio;
@@ -324,30 +328,13 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 				clearZoomAnchor();
 			}
 		}else if(zoomType==2) {
-			if(this.zoomTick <= 0) {
-				return;
-			}
-			float progress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
-			float interRef = 1.0f - progress;
-			float easedCubic = 1.0f - (interRef * interRef * interRef);
-			this.zoom = MathHelper.clamp(MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget), this.minZoom, this.maxZoom);
-			if (progress >= 1.0f) {
-				this.zoom = this.zoomTarget;
-				this.zoomTick = 0;
-			}
-			this.offsetX = this.zoomAnchorX - (this.zoomAnchorMapX * this.zoom);
-			this.offsetZ = this.zoomAnchorY - (this.zoomAnchorMapZ * this.zoom);
-			clampMapBoundaries();
-			return;
-		}else if(zoomType==3) {
-			float progress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
+			float zoomProgress = MathHelper.clamp(((this.zoomTick - 1) + partialTicks) / (float) ZOOM_DURATION_TICKS, 0.0f, 1.0f);
 			// https://blog.febucci.com/2018/08/easing-functions/#formula-breakdown-for-common-easing-curves
-			float interRef = 1.0f - progress;
+			float interRef = 1.0f - zoomProgress;
 			float easedCubic = 1.0f - (interRef * interRef * interRef);
-
 			float previousFrameZoom = this.zoom;
 			float desiredZoom = MathHelper.clamp(MathHelper.lerp(easedCubic, this.zoomStart, this.zoomTarget), this.minZoom, this.maxZoom);
-			if(progress >= 1.0f) {
+			if(zoomProgress >= 1.0f) {
 				desiredZoom = this.zoomTarget;
 			}
 			if(previousFrameZoom > 0.0f && Math.abs(desiredZoom - previousFrameZoom) > 1e-6f) {
@@ -359,7 +346,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			} else {
 				this.zoom = desiredZoom;
 			}
-			if(progress >= 1.0f) {
+			if(zoomProgress >= 1.0f) {
 				this.zoomTick = 0;
 				clearZoomAnchor();
 			}
@@ -397,13 +384,15 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		}
 		renderPlayerPosition(matrixStack);
 		matrixStack.popPose();// Pop scaled pose, render static non-zoomable/movable components
-
+		if(showConquest) {
+			conquestRenderer.renderConquestOverlay(matrixStack, mouseX, mouseY);
+		}
+		if(isConquestPledgeBlocked()) {
+			return;
+		}
 		// Render static components
 		if(showGUI && !showConquest) {
 			renderTeleportMessage(matrixStack);
-		}
-		if(showConquest) {
-			conquestRenderer.renderConquestOverlay(matrixStack, mouseX, mouseY);
 		}
 		if(showDebug) {
 			renderDebugInfo(matrixStack, mouseX, mouseY);
