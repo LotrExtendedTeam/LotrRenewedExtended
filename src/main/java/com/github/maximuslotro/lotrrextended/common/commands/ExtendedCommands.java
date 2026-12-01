@@ -18,5 +18,6 @@ public class ExtendedCommands {
 		ExtendedTriggerCommand.register(dispatcher);
 		ExtendedSummonCommand.register(dispatcher);
 		ExtendedDebugCommand.register(dispatcher);
+		ExtendedServerProtectionComamnd.register(dispatcher);
 	}
 }
