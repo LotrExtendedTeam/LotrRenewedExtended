@@ -219,6 +219,13 @@ public class ExtendedWorldEventHandlers {
 	@SubscribeEvent
 	public static void handleLivingDamage$Extended(LivingDamageEvent event) {
 		if(ExtendedServerConfig.enableStaffServer.get() && event.getEntityLiving() instanceof ServerPlayerEntity) {
+			PlayerEntity sourcePlayer = event.getSource().getEntity()!=null && event.getSource().getEntity() instanceof PlayerEntity ? (PlayerEntity)event.getSource().getEntity() : null;
+			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), sourcePlayer, true, true, false)) {
+				event.setCanceled(true);
+				return;
+			}
+		}
+		if(ExtendedServerConfig.enableStaffServer.get() && event.getEntityLiving() instanceof ServerPlayerEntity) {
 			if(ExtendedServerProtectionManager.isProtected(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), ((ServerPlayerEntity)event.getSource().getEntity()))) {
 				event.setCanceled(true);
 				return;
@@ -457,9 +464,8 @@ public class ExtendedWorldEventHandlers {
 
 	@SubscribeEvent
 	public static void onLivingAttacked$Extended(LivingAttackEvent event) {
-		if(ExtendedServerConfig.enableStaffServer.get() && event.getSource().getEntity() instanceof ServerPlayerEntity && event.getEntityLiving() instanceof ServerPlayerEntity) {
-			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), 
-					event.getEntityLiving().blockPosition(), ((ServerPlayerEntity)event.getSource().getEntity()), true, true, false)) {
+		if(ExtendedServerConfig.enableStaffServer.get() && event.getSource().getEntity() instanceof PlayerEntity && event.getEntityLiving() instanceof PlayerEntity) {
+			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), (PlayerEntity)event.getSource().getEntity(), true, true, false)) {
 				event.setCanceled(true);
 				return;
 			}
