@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import javax.annotation.Nullable;
+
 import com.github.maximuslotro.lotrrextended.ExtendedLog;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedBlocks;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
@@ -28,12 +30,11 @@ import net.minecraftforge.registries.IForgeRegistryEntry;
 @SuppressWarnings("deprecation")
 public class ExtendedMissingMappings {
 	private static final String MODID = "lotrextended";
-	public static final Map<ResourceLocation, Block> BLOCKS = new HashMap<>();
-	public static final Map<ResourceLocation, Item> ITEMS = new HashMap<>();
-	public static final Map<ResourceLocation, EntityType<?>> ENTITIES = new HashMap<>();
-	public static final Map<String, String> BLOCK_ENTITIES = new HashMap<>();
-	public static final List<ResourceLocation> IGNORE_MAPPINGS = new ArrayList<>();
-
+	private static final Map<ResourceLocation, Block> BLOCKS = new HashMap<>();
+	private static final Map<ResourceLocation, Item> ITEMS = new HashMap<>();
+	private static final Map<ResourceLocation, EntityType<?>> ENTITIES = new HashMap<>();
+	private static final Map<String, String> BLOCK_ENTITIES = new HashMap<>();
+	private static final List<ResourceLocation> IGNORE_MAPPINGS = new ArrayList<>();
 	private static boolean hasMappingsBeenCreated = false;
 
 	public static void ensureMappingsCreated() {
@@ -47,14 +48,76 @@ public class ExtendedMissingMappings {
 		ExtendedMissingMappings.fixMappings(event, ExtendedMissingMappings.BLOCKS, ForgeRegistries.BLOCKS, "block");
 	}
 
+	@Nullable
+	public static Block resolveBlock(ResourceLocation oldId) {
+		ensureMappingsCreated();
+		if (BLOCKS.containsKey(oldId)) {
+			return BLOCKS.get(oldId);
+		}
+		if (IGNORE_MAPPINGS.contains(oldId)) {
+			return null;
+		}
+		// Handle dynamic Namespace Fallback: Remap lotr:x -> lotrextended:x
+		if (oldId.getNamespace().equals("lotr") || oldId.getNamespace().equals(MODID)) {
+			ResourceLocation fallbackId = new ResourceLocation(MODID, oldId.getPath());
+			if (ForgeRegistries.BLOCKS.containsKey(fallbackId)) {
+				return ForgeRegistries.BLOCKS.getValue(fallbackId);
+			}
+		}
+		return null;
+	}
 	public static void onMissingItemMappings(RegistryEvent.MissingMappings<Item> event) {
 		ExtendedMissingMappings.fixMappings(event, ExtendedMissingMappings.ITEMS, ForgeRegistries.ITEMS, "item");
+	}
+
+	@Nullable
+	public static Item resolveItem(ResourceLocation oldId) {
+		ensureMappingsCreated();
+		if (ITEMS.containsKey(oldId)) {
+			return ITEMS.get(oldId);
+		}
+		if (IGNORE_MAPPINGS.contains(oldId)) {
+			return null;
+		}
+		// Handle dynamic Namespace Fallback: Remap lotr:x -> lotrextended:x
+		if (oldId.getNamespace().equals("lotr") || oldId.getNamespace().equals(MODID)) {
+			ResourceLocation fallbackId = new ResourceLocation(MODID, oldId.getPath());
+			if (ForgeRegistries.ITEMS.containsKey(fallbackId)) {
+				return ForgeRegistries.ITEMS.getValue(fallbackId);
+			}
+		}
+		return null;
 	}
 
 	public static void onMissingEntityMappings(RegistryEvent.MissingMappings<EntityType<?>> event) {
 		ExtendedMissingMappings.fixMappings(event, ExtendedMissingMappings.ENTITIES, ForgeRegistries.ENTITIES, "entity");
 	}
 
+	@Nullable
+	public static EntityType<?> resolveEntity(ResourceLocation oldId) {
+		ensureMappingsCreated();
+		if (ENTITIES.containsKey(oldId)) {
+			return ENTITIES.get(oldId);
+		}
+		if (IGNORE_MAPPINGS.contains(oldId)) {
+			return null;
+		}
+		// Handle dynamic Namespace Fallback: Remap lotr:x -> lotrextended:x
+		if (oldId.getNamespace().equals("lotr") || oldId.getNamespace().equals(MODID)) {
+			ResourceLocation fallbackId = new ResourceLocation(MODID, oldId.getPath());
+			if (ForgeRegistries.ENTITIES.containsKey(fallbackId)) {
+				return ForgeRegistries.ENTITIES.getValue(fallbackId);
+			}
+		}
+		return null;
+	}
+
+	@Nullable
+	public static String resolveBlockEntity(String oldId) {
+		ensureMappingsCreated();
+		// All Block Entity remaps are Hardcoded
+		return BLOCK_ENTITIES.getOrDefault(oldId, oldId);
+	}
 
 	public static <T extends IForgeRegistryEntry<T>> void fixMappings(MissingMappings<T> event, Map<ResourceLocation, T> explicitOverrides, IForgeRegistry<T> registry, String typeName) {
 		ensureMappingsCreated();
@@ -188,15 +251,8 @@ public class ExtendedMissingMappings {
 
 		//Beta 1.11.0 Renamed Large Pot Morgul Flower id path
 		addRemapBlock("large_pot_morgum_flower", "lotr", ExtendedBlocks.LARGE_FLOWER_POT_MORGUL_FLOWER);
-		//BEta 1.11.0 Remaped tile entities
+		//Beta 1.11.0 Remapped tile entities
 		addRemapBlockEntity("stone_chest_tileentity", "lotr", ExtendedTileEntities.STONE_CHEST);
-		addRemapBlockEntity("straw_bed_tileentity", "lotr", ExtendedTileEntities.STRAW_BED);
-		addRemapBlockEntity("orc_bed_tileentity", "lotr", ExtendedTileEntities.ORC_BED);
-		addRemapBlockEntity("black_fur_bed_tileentity", "lotr", ExtendedTileEntities.BLACK_FUR_BED);
-		addRemapBlockEntity("fur_bed_tileentity", "lotr", ExtendedTileEntities.FUR_BED);
-		addRemapBlockEntity("gray_fur_bed_tileentity", "lotr", ExtendedTileEntities.GRAY_FUR_BED);
-		addRemapBlockEntity("silver_fur_bed_tileentity", "lotr", ExtendedTileEntities.SILVER_FUR_BED);
-		addRemapBlockEntity("white_fur_bed_tileentity", "lotr", ExtendedTileEntities.WHITE_FUR_BED);
 		addRemapBlockEntity("no_render_tileentity", "lotr", ExtendedTileEntities.NORENDER);
 		addRemapBlockEntity("bookshelf_tileentity", "lotr", ExtendedTileEntities.BOOKSHELF);
 		addRemapBlockEntity("weapon_rack_tileentity", "lotr", ExtendedTileEntities.WEAPON_RACK);
@@ -207,12 +263,30 @@ public class ExtendedMissingMappings {
 		addRemapBlockEntity("banner_h_tileentity", "lotr", ExtendedTileEntities.BANNER_HANGING);
 		addRemapBlockEntity("grass_void_tileentity", "lotr", ExtendedTileEntities.GRASS_VOID);
 		addRemapBlockEntity("stone_engraving", "lotr", ExtendedTileEntities.STONE_SIGN);
-		addRemapBlockEntity("dwarven_bed_tileentity", "lotr", ExtendedTileEntities.DWARVEN_BED);
 		addRemapBlockEntity("hoist_tileentity", "lotr", ExtendedTileEntities.HOIST);
 		addRemapBlockEntity("large_pot_tileentity", "lotr", ExtendedTileEntities.LARGE_POT);
 		addRemapBlockEntity("chimney_pot_tileentity", "lotr", ExtendedTileEntities.CHIMNEY_POT);
-		addRemapBlockEntity("high_elven_bed_tileentity", "lotr", ExtendedTileEntities.HIGH_ELVEN_BED);
 		addRemapBlockEntity("crucible_tileentity", "lotr", ExtendedTileEntities.CRUCIBLE);
+		//Beta 1.11.0 Remapped Beds
+		addRemapBlockEntity("straw_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("orc_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("black_fur_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("fur_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("gray_fur_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("silver_fur_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("white_fur_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("dwarven_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		addRemapBlockEntity("high_elven_bed_tileentity", "lotr", ExtendedTileEntities.BED);
+		//Beta 1.11.0 Flattened beds before alpha 1
+		addRemapBlockEntity("straw_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("orc_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("black_fur_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("fur_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("gray_fur_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("silver_fur_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("white_fur_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("dwarven_bed", "lotrextended", ExtendedTileEntities.BED);
+		addRemapBlockEntity("high_elven_bed", "lotrextended", ExtendedTileEntities.BED);
 	}
 
 	private static void addIgnoreRemap(String previousMapping, String previousNamespace) {

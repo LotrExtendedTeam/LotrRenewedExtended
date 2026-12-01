@@ -1280,12 +1280,35 @@ ExtendedShapedRecipeBuilder.shaped(objectToBeCrafted.get(), 3)
 			.pattern("X  ")
 			.define('X', STICKS)
 			.define('#', Ingredient.of(resource))
-			.unlockedBy("has_" + resourceName,has(resource))
+			.unlockedBy("has_" + resourceName, has(resource))
 			.save(consumer, itemToBeCrafted);
 		} else {
 			ExtendedFactionShapedRecipeBuilder.shaped(itemToBeCrafted.get(), table)
 			.pattern("  #")
 			.pattern(" X ")
+			.pattern("X  ")
+			.define('X', STICKS)
+			.define('#', Ingredient.of(resource))
+			.unlockedBy("has_" + resourceName, has(resource))
+			.save(consumer, itemToBeCrafted);
+		}
+	}
+
+	protected void makeLongSpearPikeRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> itemToBeCrafted, ITag<Item> resource, String resourceName, @Nullable FactionBasedRecipeType<ICraftingRecipe> table) {
+		GENERATEDRECIPES.add(itemToBeCrafted.get().getRegistryName().getPath());
+		if (table == null) {
+			ExtendedShapedRecipeBuilder.shaped(itemToBeCrafted.get())
+			.pattern("  #")
+			.pattern(" X#")
+			.pattern("X  ")
+			.define('X', STICKS)
+			.define('#', Ingredient.of(resource))
+			.unlockedBy("has_" + resourceName, has(resource))
+			.save(consumer, itemToBeCrafted);
+		} else {
+			ExtendedFactionShapedRecipeBuilder.shaped(itemToBeCrafted.get(), table)
+			.pattern("  #")
+			.pattern(" X#")
 			.pattern("X  ")
 			.define('X', STICKS)
 			.define('#', Ingredient.of(resource))
@@ -1711,6 +1734,20 @@ ExtendedShapedRecipeBuilder.shaped(objectToBeCrafted.get(), 3)
 			.define('W', Ingredient.of(Items.WHEAT))
 			.unlockedBy("has_"+resource.get().getRegistryName().getPath(), has(resource.get()))
 			.save(consumer, itemToBeCrafted);
+		}
+	}
+
+	protected void makeDyeRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> itemToBeCrafted, Supplier<? extends Item> resource, @Nullable FactionBasedRecipeType<ICraftingRecipe> table) {
+		if (table == null) {
+			ShapelessRecipeBuilder.shapeless(itemToBeCrafted.get())
+			.requires(resource.get())
+			.unlockedBy("has_"+resource.get().getRegistryName().getPath(), has(resource.get()))
+			.save(consumer, itemToBeCrafted.get().getRegistryName().toString()+"_from_"+resource.get().getRegistryName().getPath());
+		} else {
+			ExtendedFactionShapelessRecipeBuilder.shapeless(itemToBeCrafted.get(), table)
+			.requires(resource.get())
+			.unlockedBy("has_"+resource.get().getRegistryName().getPath(), has(resource.get()))
+			.save(consumer, new ResourceLocation(itemToBeCrafted.get().getRegistryName().toString()+"_from_"+resource.get().getRegistryName().getPath()));
 		}
 	}
 

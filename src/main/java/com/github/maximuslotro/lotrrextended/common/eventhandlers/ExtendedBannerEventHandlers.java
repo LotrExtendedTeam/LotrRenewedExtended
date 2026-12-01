@@ -1,4 +1,4 @@
- package com.github.maximuslotro.lotrrextended.common.eventhandlers;
+package com.github.maximuslotro.lotrrextended.common.eventhandlers;
 
 import java.util.List;
 
@@ -10,6 +10,7 @@ import com.github.maximuslotro.lotrrextended.common.block.containers.ExtendedBoo
 import com.github.maximuslotro.lotrrextended.common.block.containers.ExtendedWeaponRackBlock;
 import com.github.maximuslotro.lotrrextended.common.enums.ExtendedBannerPermissions;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedBoatItem;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedFangornRiverWeedItem;
 import com.github.maximuslotro.lotrrextended.common.tileentity.ExtendedMEBannerTileEntity;
 
 import lotr.common.block.FactionCraftingTableBlock;
@@ -52,6 +53,7 @@ import net.minecraft.item.BoatItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.LilyPadItem;
+import net.minecraft.network.play.server.SChangeBlockPacket;
 import net.minecraft.state.properties.DoubleBlockHalf;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
@@ -72,7 +74,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class ExtendedBannerEventHandlers {
 	@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void handleBlockBreak(BlockEvent.BreakEvent event) {
+	public static void handleBlockBreak$Extended(BlockEvent.BreakEvent event) {
 		if (!event.getWorld().isClientSide()) {
 			BlockState state = event.getWorld().getBlockState(event.getPos());
 			if(state.getBlock() instanceof ExtendedMEBannerBlock) {
@@ -102,23 +104,24 @@ public class ExtendedBannerEventHandlers {
 	}
 
 	@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void handleBlucketFill(FillBucketEvent event) {
+	public static void handleBlucketFill$Extended(FillBucketEvent event) {
 		World world = event.getWorld();
 		if (!world.isClientSide() && event.getTarget().getType() == Type.BLOCK) {
 			BlockPos pos = ((BlockRayTraceResult) event.getTarget()).getBlockPos();
 			if (ExtendedBannerProtectionManager.getProtectionStatus(world, pos, new ProtectionInstance.PlayerProtection(event.getPlayer())).isNotAllowed()) {
 				event.setCanceled(true);
-				BlockState state = world.getBlockState(pos);
-				world.sendBlockUpdated(pos, state, state, 2);
 				if (event.getPlayer() instanceof ServerPlayerEntity) {
-					((ServerPlayerEntity)event.getPlayer()).refreshContainer(event.getPlayer().inventoryMenu);
+					ServerPlayerEntity serverPlayer = (ServerPlayerEntity) event.getPlayer();
+					BlockState actualState = world.getBlockState(pos);
+					serverPlayer.connection.send(new SChangeBlockPacket(pos, actualState));
+					serverPlayer.refreshContainer(serverPlayer.inventoryMenu);
 				}
 			}
 		}
 	}
 
 	@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void fallOnBlockEvent(BlockEvent.FarmlandTrampleEvent event){
+	public static void fallOnBlockEvent$Extended(BlockEvent.FarmlandTrampleEvent event){
 		if (event.getFallDistance() < 0.5) // Permission checks only for at least 1-block high fall events
 			return;
 		if (!event.getWorld().isClientSide() && ExtendedBannerProtectionManager.getProtectionStatus(event.getWorld(), event.getPos(), new ProtectionInstance.AnyProtection()).isNotAllowed()) {
@@ -127,7 +130,7 @@ public class ExtendedBannerEventHandlers {
 	}
 	// Already handled by NPC checkSpawnRules for NPCs, regular creatures should always spawn
 	//@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void handleEntitySpawn(LivingSpawnEvent.CheckSpawn event) {
+	public static void handleEntitySpawn$Extended(LivingSpawnEvent.CheckSpawn event) {
 		IWorld world = event.getWorld();
 		LivingEntity entity = event.getEntityLiving();
 		if (!world.isClientSide() && entity instanceof MobEntity) {
@@ -139,7 +142,7 @@ public class ExtendedBannerEventHandlers {
 	}
 
 	@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void handleBlockLeftInteract(PlayerInteractEvent.LeftClickBlock event) {
+	public static void handleBlockLeftInteract$Extended(PlayerInteractEvent.LeftClickBlock event) {
 		World world = event.getWorld();
 		if (!world.isClientSide()) {
 			if (world.getBlockState(event.getPos()).getBlock() instanceof FireBlock) {
@@ -151,21 +154,31 @@ public class ExtendedBannerEventHandlers {
 		}
 	}
 	@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void handleBlockRightClick(PlayerInteractEvent.RightClickItem event) {
+	public static void handleBlockRightClick$Extended(PlayerInteractEvent.RightClickItem event) {
 		World world = event.getWorld();
 		if(!world.isClientSide()) {
 			ItemStack itemstack = event.getPlayer().getItemInHand(event.getHand());
 			if(!itemstack.isEmpty() && (itemstack.getItem() instanceof BoatItem 
 				|| itemstack.getItem() instanceof ExtendedBoatItem 
 				|| itemstack.getItem() instanceof LOTRBoatItem
-				|| itemstack.getItem() instanceof LilyPadItem)){
+				|| itemstack.getItem() instanceof LilyPadItem
+				|| itemstack.getItem() instanceof ExtendedFangornRiverWeedItem)){
 				if (ExtendedBannerProtectionManager.getProtectionStatus(event.getWorld(), event.getPos(), new ProtectionInstance.PlayerProtection(event.getPlayer(), ExtendedBannerPermissions.EVERYTHING)).isNotAllowed()) {
 					event.setCanceled(true);
-					if(itemstack.getItem() instanceof LilyPadItem) {
+					if(itemstack.getItem() instanceof LilyPadItem || itemstack.getItem() instanceof ExtendedFangornRiverWeedItem) {
 						BlockRayTraceResult blockraytraceresult = Item.getPlayerPOVHitResult(world, event.getPlayer(), RayTraceContext.FluidMode.SOURCE_ONLY);
-						BlockPos lilyPos = blockraytraceresult.getBlockPos().above();
-						BlockState state = world.getBlockState(lilyPos);
-						world.sendBlockUpdated(lilyPos, state, state, 2);
+						if (blockraytraceresult.getType() == BlockRayTraceResult.Type.BLOCK) {
+							BlockPos waterPos = blockraytraceresult.getBlockPos();
+							BlockPos lilyPos = waterPos.above();
+							// Ensure the position is within build height and the chunk is loaded
+							if (World.isInWorldBounds(lilyPos) && world.hasChunkAt(lilyPos) && event.getPlayer() instanceof ServerPlayerEntity) {
+								ServerPlayerEntity serverPlayer = (ServerPlayerEntity) event.getPlayer();
+								BlockState actualStateWater = world.getBlockState(waterPos);
+								serverPlayer.connection.send(new SChangeBlockPacket(waterPos, actualStateWater));
+								BlockState actualState = world.getBlockState(lilyPos);
+								serverPlayer.connection.send(new SChangeBlockPacket(lilyPos, actualState));
+							}
+						}
 					}
 					if (event.getPlayer() instanceof ServerPlayerEntity) {
 						((ServerPlayerEntity)event.getPlayer()).refreshContainer(event.getPlayer().inventoryMenu);
@@ -176,7 +189,7 @@ public class ExtendedBannerEventHandlers {
 	}
 
 	@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void handleBlockRightInteract(PlayerInteractEvent.RightClickBlock event) {
+	public static void handleBlockRightInteract$Extended(PlayerInteractEvent.RightClickBlock event) {
 		if(!event.getWorld().isClientSide()) {
 			World world = event.getWorld();
 			BlockPos eventPos = event.getPos();
@@ -212,15 +225,16 @@ public class ExtendedBannerEventHandlers {
 			}
 			if (ExtendedBannerProtectionManager.getProtectionStatus(world, eventPos, new ProtectionInstance.PlayerProtection(event.getPlayer(), perm)).isNotAllowed()) {
 				event.setCanceled(true);
-				BlockState state = world.getBlockState(eventPos);
-				world.sendBlockUpdated(eventPos, state, state, 10);
-				BlockPos above = eventPos.above();
-				BlockState stateAbove = world.getBlockState(above);
-				world.sendBlockUpdated(above, stateAbove, stateAbove, 10);
-				BlockState stateTop = world.getBlockState(above.above());
-				world.sendBlockUpdated(above.above(), stateTop, stateTop, 10);
 				if (event.getPlayer() instanceof ServerPlayerEntity) {
-					((ServerPlayerEntity)event.getPlayer()).refreshContainer(event.getPlayer().inventoryMenu);
+					ServerPlayerEntity serverPlayer = (ServerPlayerEntity) event.getPlayer();
+					BlockState state = world.getBlockState(eventPos);
+					BlockPos above = eventPos.above();
+					BlockState stateAbove = world.getBlockState(above);
+					BlockState stateTop = world.getBlockState(above.above());
+					serverPlayer.connection.send(new SChangeBlockPacket(eventPos, state));
+					serverPlayer.connection.send(new SChangeBlockPacket(above, stateAbove));
+					serverPlayer.connection.send(new SChangeBlockPacket(above.above(), stateTop));
+					serverPlayer.refreshContainer(serverPlayer.inventoryMenu);
 				}
 				return;
 			}
@@ -228,7 +242,7 @@ public class ExtendedBannerEventHandlers {
 	}
 
 	@SubscribeEvent(priority=EventPriority.HIGH)
-	public static void handleDetonateEvent(ExplosionEvent.Detonate event) {
+	public static void handleDetonateEvent$Extended(ExplosionEvent.Detonate event) {
 		Explosion explosion = event.getExplosion();
 		World world = event.getWorld();
 		LivingEntity exploder = event.getExplosion().getSourceMob();

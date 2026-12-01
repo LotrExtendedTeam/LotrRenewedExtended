@@ -5,24 +5,16 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
-import com.github.maximuslotro.lotrrextended.client.render.item.ExtendedItemRenderHelper;
+import com.github.maximuslotro.lotrrextended.client.render.item.ExtendedItemStackTileEntityRenderer;
 import com.github.maximuslotro.lotrrextended.common.datagen.DataGenValueHolder;
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedBoatEntity;
+import com.github.maximuslotro.lotrrextended.common.enums.ExtendedBowMaterial;
 import com.github.maximuslotro.lotrrextended.common.enums.ExtendedCoinType;
 import com.github.maximuslotro.lotrrextended.common.enums.ExtendedCrossbowMaterial;
-import com.github.maximuslotro.lotrrextended.common.enums.ExtendedBowMaterial;
 import com.github.maximuslotro.lotrrextended.common.item.*;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedMountedArmorItem.MountType;
+import com.github.maximuslotro.lotrrextended.common.loot.ExtendedLootTables;
 import com.github.maximuslotro.lotrrextended.common.modifiers.ExtendedModifierType;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedBlackFurBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedDwarvenBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedFurBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedGrayFurBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedHighElvenBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedOrcBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedSilverFurBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedStrawBedTileEntity;
-import com.github.maximuslotro.lotrrextended.common.tileentity.beds.ExtendedWhiteFurBedTileEntity;
 
 import lotr.common.init.LOTRItemGroups;
 import lotr.common.init.LOTRItems;
@@ -546,16 +538,16 @@ public class ExtendedItems {
 	public static RegistryObject<Item> SMOOTH_STONE_STAIRS = regBlockItem(ExtendedBlocks.SMOOTH_STONE_STAIRS, LOTRItemGroups.BLOCKS);
 
 	//############################################################DECORATION##############################################################
-	public static RegistryObject<Item> STRAW_BED = regBedItem(ExtendedBlocks.STRAW_BED, LOTRItemGroups.DECO, ()->strawBedRenderer());
-	public static RegistryObject<Item> ORC_BED = regBedItem(ExtendedBlocks.ORC_BED, LOTRItemGroups.DECO, ()->orcBedRenderer());
-	public static RegistryObject<Item> BLACK_FUR_BED = regBedItem(ExtendedBlocks.BLACK_FUR_BED, LOTRItemGroups.DECO, ()->blackFurBedRenderer());
-	public static RegistryObject<Item> FUR_BED = regBedItem(ExtendedBlocks.FUR_BED, LOTRItemGroups.DECO, ()->furBedRenderer());
-	public static RegistryObject<Item> GRAY_FUR_BED = regBedItem(ExtendedBlocks.GRAY_FUR_BED, LOTRItemGroups.DECO, ()->grayFurBedRenderer());
-	public static RegistryObject<Item> SILVER_FUR_BED = regBedItem(ExtendedBlocks.SILVER_FUR_BED, LOTRItemGroups.DECO, ()->silverFurBedRenderer());
-	public static RegistryObject<Item> WHITE_FUR_BED = regBedItem(ExtendedBlocks.WHITE_FUR_BED, LOTRItemGroups.DECO, ()->whiteFurBedRenderer());
+	public static RegistryObject<Item> STRAW_BED = regBedItemTRender(ExtendedBlocks.STRAW_BED, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> ORC_BED = regBedItemTRender(ExtendedBlocks.ORC_BED, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> BLACK_FUR_BED = regBedItemTRender(ExtendedBlocks.BLACK_FUR_BED, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> FUR_BED = regBedItemTRender(ExtendedBlocks.FUR_BED, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> GRAY_FUR_BED = regBedItemTRender(ExtendedBlocks.GRAY_FUR_BED, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> SILVER_FUR_BED = regBedItemTRender(ExtendedBlocks.SILVER_FUR_BED, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> WHITE_FUR_BED = regBedItemTRender(ExtendedBlocks.WHITE_FUR_BED, LOTRItemGroups.DECO);
 	public static RegistryObject<Item> BEDROLL = regBedItem(ExtendedBlocks.BEDROLL, LOTRItemGroups.DECO);
-	public static RegistryObject<Item> DWARVEN_BED = regBedItem(ExtendedBlocks.DWARVEN_BED, LOTRItemGroups.DECO, ()->dwarvenBedRenderer());
-	public static RegistryObject<Item> HIGH_ELVEN_BED = regBedItem(ExtendedBlocks.HIGH_ELVEN_BED, LOTRItemGroups.DECO, ()->highElvenBedRenderer());
+	public static RegistryObject<Item> DWARVEN_BED = regBedItemTRender(ExtendedBlocks.DWARVEN_BED, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> HIGH_ELVEN_BED = regBedItemTRender(ExtendedBlocks.HIGH_ELVEN_BED, LOTRItemGroups.DECO);
 	//Bushes
 	public static RegistryObject<Item> RASPBERRY_HEDGE = regBlockItem(ExtendedBlocks.RASPBERRY_HEDGE, LOTRItemGroups.DECO);
 	public static RegistryObject<Item> BLUEBERRY_HEDGE = regBlockItem(ExtendedBlocks.BLUEBERRY_HEDGE, LOTRItemGroups.DECO);
@@ -577,12 +569,12 @@ public class ExtendedItems {
 	public static RegistryObject<Item> SILVER_FUR_CARPET = regBlockItem(ExtendedBlocks.SILVER_FUR_CARPET, LOTRItemGroups.DECO);
 	public static RegistryObject<Item> WHITE_FUR_CARPET = regBlockItemProps(ExtendedBlocks.WHITE_FUR_CARPET, LOTRItemGroups.DECO, (props) -> props.rarity(Rarity.UNCOMMON));
 
-	public static RegistryObject<Item> WOODEN_BIRDCAGE = regBlockItem(ExtendedBlocks.WOODEN_BIRDCAGE, LOTRItemGroups.DECO);
-	public static RegistryObject<Item> BRONZE_BIRDCAGE = regBlockItem(ExtendedBlocks.BRONZE_BIRDCAGE, LOTRItemGroups.DECO);
-	public static RegistryObject<Item> IRON_BIRDCAGE = regBlockItem(ExtendedBlocks.IRON_BIRDCAGE, LOTRItemGroups.DECO);
-	public static RegistryObject<Item> SILVER_BIRDCAGE = regBlockItem(ExtendedBlocks.SILVER_BIRDCAGE, LOTRItemGroups.DECO);
-	public static RegistryObject<Item> GOLDEN_BIRDCAGE = regBlockItem(ExtendedBlocks.GOLDEN_BIRDCAGE, LOTRItemGroups.DECO);
-	public static RegistryObject<Item> MITHRIL_BIRDCAGE = regBlockItem(ExtendedBlocks.MITHRIL_BIRDCAGE, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> WOODEN_BIRDCAGE = regGenericBlockItem(ExtendedBlocks.WOODEN_BIRDCAGE, () -> new ExtendedBirdcageItem(ExtendedBlocks.WOODEN_BIRDCAGE.get(), new Properties().tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> BRONZE_BIRDCAGE = regGenericBlockItem(ExtendedBlocks.BRONZE_BIRDCAGE, () -> new ExtendedBirdcageItem(ExtendedBlocks.BRONZE_BIRDCAGE.get(), new Properties().tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> IRON_BIRDCAGE = regGenericBlockItem(ExtendedBlocks.IRON_BIRDCAGE, () -> new ExtendedBirdcageItem(ExtendedBlocks.IRON_BIRDCAGE.get(), new Properties().tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> SILVER_BIRDCAGE = regGenericBlockItem(ExtendedBlocks.SILVER_BIRDCAGE, () -> new ExtendedBirdcageItem(ExtendedBlocks.SILVER_BIRDCAGE.get(), new Properties().tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> GOLDEN_BIRDCAGE = regGenericBlockItem(ExtendedBlocks.GOLDEN_BIRDCAGE, () -> new ExtendedBirdcageItem(ExtendedBlocks.GOLDEN_BIRDCAGE.get(), new Properties().tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> MITHRIL_BIRDCAGE = regGenericBlockItem(ExtendedBlocks.MITHRIL_BIRDCAGE, () -> new ExtendedBirdcageItem(ExtendedBlocks.MITHRIL_BIRDCAGE.get(), new Properties().tab(LOTRItemGroups.DECO)));
 
 	public static RegistryObject<Item> MORGUL_TORCH = regWallOrFloorItem(ExtendedBlocks.MORGUL_TORCH, ExtendedBlocks.MORGUL_WALL_TORCH, LOTRItemGroups.DECO);
 	public static RegistryObject<Item> MORGUL_BRAZIER = regBlockItem(ExtendedBlocks.MORGUL_BRAZIER, LOTRItemGroups.DECO);
@@ -642,6 +634,16 @@ public class ExtendedItems {
 	public static RegistryObject<Item> ROHAN_BANNER = regItem("rohan_banner", () -> new ExtendedMCBannerItem(ExtendedBlocks.ROHAN_BANNER.get(), ExtendedBlocks.ROHAN_WALL_BANNER.get(), new Properties().stacksTo(16).tab(LOTRItemGroups.DECO)));
 	public static RegistryObject<Item> WOODLAND_REALM_BANNER = regItem("woodland_realm_banner", () -> new ExtendedMCBannerItem(ExtendedBlocks.WOODLAND_REALM_BANNER.get(), ExtendedBlocks.WOODLAND_REALM_WALL_BANNER.get(), new Properties().stacksTo(16).tab(LOTRItemGroups.DECO)));
 
+	public static RegistryObject<Item> ELFSONG = regBlockItem(ExtendedBlocks.ELFSONG, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> FANGORNS_BEARD = regBlockItem(ExtendedBlocks.FANGORNS_BEARD, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> HOURN_LEAF = regBlockItem(ExtendedBlocks.HOURN_LEAF, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> MOONFLOWER = regBlockItem(ExtendedBlocks.MOONFLOWER, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> RIVERWEED = regGenericBlockItem(ExtendedBlocks.RIVERWEED, () -> new ExtendedFangornRiverWeedItem(ExtendedBlocks.RIVERWEED.get(), new Properties().tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> SPRINGLEAF = regBlockItem(ExtendedBlocks.SPRINGLEAF, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> STONEROOT = regBlockItem(ExtendedBlocks.STONEROOT, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> SUNFRUIT = regBlockItem(ExtendedBlocks.SUNFRUIT, LOTRItemGroups.DECO);
+	public static RegistryObject<Item> TEARS_OF_YAVANNA = regBlockItem(ExtendedBlocks.TEARS_OF_YAVANNA, LOTRItemGroups.DECO);
+
 	//###################################################################MATERIALS########################################################
 	//Misc
 	public static RegistryObject<Item> OBSIDIAN_SHARD = regItem("obsidian_shard", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
@@ -660,6 +662,19 @@ public class ExtendedItems {
 	public static RegistryObject<Item> GILDED_IRON_INGOT = regItem("gilded_iron_ingot", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
 	public static RegistryObject<Item> MORGUL_STEEL_INGOT = regItem("morgul_steel_ingot", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
 	public static RegistryObject<Item> ORC_STEEL_NUGGET = regItem("orc_steel_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+
+	//Nuggets - Sahib
+
+	public static RegistryObject<Item> COPPER_NUGGET = regItem("copper_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> TIN_NUGGET = regItem("tin_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> DWARVEN_STEEL_NUGGET = regItem("dwarven_steel_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> ELVEN_STEEL_NUGGET = regItem("elven_steel_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> URUK_STEEL_NUGGET = regItem("uruk_steel_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> GALVORN_NUGGET = regItem("galvorn_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> BLACK_URUK_STEEL_NUGGET = regItem("black_uruk_steel_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> GILDED_IRON_NUGGET = regItem("gilded_iron_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+	public static RegistryObject<Item> MORGUL_STEEL_NUGGET = regItem("morgul_steel_nugget", () -> new Item(new Properties().tab(LOTRItemGroups.MATERIALS)));
+
 	//Gems
 	public static RegistryObject<Item> TOPAZ = regItem("topaz", () -> new ExtendedColoringItem(new Properties().tab(LOTRItemGroups.MATERIALS), TextFormatting.GOLD));
 	public static RegistryObject<Item> AMETHYST = regItem("amethyst", () -> new ExtendedColoringItem(new Properties().tab(LOTRItemGroups.MATERIALS), TextFormatting.LIGHT_PURPLE));
@@ -698,18 +713,16 @@ public class ExtendedItems {
 	public static RegistryObject<Item> DOL_GULDUR_AXE = regItem("dol_guldur_axe", () -> new AxeItem(LOTRMaterial.valueOf("DOL_GULDUR").asTool(), 6.0F, -3.1F, new Properties().tab(LOTRItemGroups.TOOLS)));
 	public static RegistryObject<Item> DOL_GULDUR_HOE = regItem("dol_guldur_hoe", () -> new LOTRHoeItem(LOTRMaterial.valueOf("DOL_GULDUR")));
 
-	public static RegistryObject<Item> BRANDING_IRON = regItem("branding_iron", ExtendedBrandingIronItem::new);
-	public static RegistryObject<Item> CHISEL = regItem("chisel", () -> new ExtendedChiselItem(ExtendedBlocks.STONE_SIGN.get(), new Properties().tab(LOTRItemGroups.TOOLS).defaultDurability(100)));
+	public static RegistryObject<Item> BRANDING_IRON = regItem("branding_iron", () -> new ExtendedBrandingIronItem(new Properties().stacksTo(1).tab(LOTRItemGroups.TOOLS).durability(100)));
+	public static RegistryObject<Item> CHISEL = regItem("chisel", () -> new ExtendedChiselItem(ExtendedBlocks.STONE_SIGN.get(), new Properties().tab(LOTRItemGroups.TOOLS).defaultDurability(100), false));
+	public static RegistryObject<Item> MOON_CHISEL = regItem("moon_chisel", () -> new ExtendedChiselItem(ExtendedBlocks.STONE_SIGN.get(), new Properties().tab(LOTRItemGroups.TOOLS).defaultDurability(100), true));
 
 	public static RegistryObject<Item> DWARVEN_MATTOCK = regItem("dwarven_mattock", () -> new ExtendedMattockItem(LOTRMaterial.DWARVEN.asTool(), new Properties().tab(LOTRItemGroups.TOOLS)));
 	public static RegistryObject<Item> BLUE_DWARVEN_MATTOCK = regItem("blue_dwarven_mattock", () -> new ExtendedMattockItem(LOTRMaterial.BLUE_DWARVEN.asTool(), new Properties().tab(LOTRItemGroups.TOOLS)));
 	public static RegistryObject<Item> MITHRIL_MATTOCK = regItem("mithril_mattock", () -> new ExtendedMattockItem(LOTRMaterial.MITHRIL.asTool(), new Properties().tab(LOTRItemGroups.TOOLS)));
 
-	public static RegistryObject<Item> IRON_THROWABLE_AXE = regItem("iron_throwing_axe", () -> new ExtendedThrowableAxeItem(ItemTier.IRON));
-	public static RegistryObject<Item> BRONZE_THROWABLE_AXE = regItem("bronze_throwing_axe", () -> new ExtendedThrowableAxeItem(LOTRMaterial.BRONZE));
 	public static RegistryObject<Item> LOSSARNACH_THROWABLE_AXE = regItem("lossarnach_throwing_axe", () -> new ExtendedThrowableAxeItem(LOTRMaterial.GONDOR));
 	public static RegistryObject<Item> DWARVEN_THROWABLE_AXE = regItem("dwarven_throwing_axe", () -> new ExtendedThrowableAxeItem(LOTRMaterial.DWARVEN));
-	public static RegistryObject<Item> BLUE_DWARVEN_THROWABLE_AXE = regItem("blue_dwarven_throwing_axe", () -> new ExtendedThrowableAxeItem(LOTRMaterial.BLUE_DWARVEN));
 	//######################################################################FOOD########################################################
 	//Berries
 	public static RegistryObject<Item> BLACKBERRY = regItem("blackberry", () -> new ExtendedBerryItem(ExtendedBlocks.BLACKBERRY_BUSH.get(), new Properties().tab(LOTRItemGroups.FOOD).food(ExtendedFoods.BLACKBERRY)));
@@ -754,6 +767,12 @@ public class ExtendedItems {
 
 	public static RegistryObject<Item> BANANA_BEER = regItem("banana_beer", () -> VesselDrinkItem.newAlcohol(0.5F, 4, 0.6F));
 	public static RegistryObject<Item> PLUM_KVASS = regItem("plum_kvass", () -> VesselDrinkItem.newAlcohol(0.2F, 4, 0.4F));
+	public static RegistryObject<Item> BLACKBERRY_JUICE = regItem("blackberry_juice", () -> VesselDrinkItem.newBasic(5, 0.5F));
+	public static RegistryObject<Item> BLUEBERRY_JUICE = regItem("blueberry_juice", () -> VesselDrinkItem.newBasic(5, 0.5F));
+	public static RegistryObject<Item> CRANBERRY_JUICE = regItem("cranberry_juice", () -> VesselDrinkItem.newBasic(5, 0.5F));
+	public static RegistryObject<Item> ELDERBERRY_JUICE = regItem("elderberry_juice", () -> VesselDrinkItem.newBasic(5, 0.5F));
+	public static RegistryObject<Item> RASPBERRY_JUICE = regItem("raspberry_juice", () -> VesselDrinkItem.newBasic(5, 0.5F));
+	public static RegistryObject<Item> WILDBERRY_JUICE = regItem("wildberry_juice", () -> VesselDrinkItem.newBasic(5, 0.5F));
 
 	
 	public static RegistryObject<Item> LEEK = regItem("leek", () -> new BlockNamedItem(ExtendedBlocks.LEEKS.get(), new Properties().tab(LOTRItemGroups.FOOD).food(ExtendedFoods.LEEK)));
@@ -762,6 +781,12 @@ public class ExtendedItems {
 	public static RegistryObject<Item> LEATHER_WARG_ARMOR = regItem("leather_warg_armor", () -> new ExtendedMountedDyeableArmorItem(8, "leather", MountType.WARG, new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
 	public static RegistryObject<Item> MAIL_WARG_ARMOR = regItem("mail_warg_armor", () -> new ExtendedMountedArmorItem(10, "mail", MountType.WARG, new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
 
+	// Generic
+	public static RegistryObject<Item> IRON_THROWABLE_AXE = regItem("iron_throwing_axe", () -> new ExtendedThrowableAxeItem(ItemTier.IRON));
+	public static RegistryObject<Item> IRON_PIKE = regItem("iron_pike", () -> new ExtendedPikeItem(ItemTier.IRON, LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> BRONZE_THROWABLE_AXE = regItem("bronze_throwing_axe", () -> new ExtendedThrowableAxeItem(LOTRMaterial.BRONZE));
+	public static RegistryObject<Item> BRONZE_PIKE = regItem("bronze_pike", () -> new ExtendedPikeItem(LOTRMaterial.BRONZE.asTool(), LOTRItemGroups.COMBAT));
+	
 	//Generic Orc Equipment
 	public static RegistryObject<Item> ORC_BOW = regItem("orc_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.ORC));
 	public static RegistryObject<Item> ORC_BOMB = regGenericBlockItem(ExtendedBlocks.ORC_BOMB, () -> new ExtendedOrcBombItem(ExtendedBlocks.ORC_BOMB, new Properties().tab(LOTRItemGroups.COMBAT)));
@@ -854,11 +879,13 @@ public class ExtendedItems {
 	public static RegistryObject<Item> GUNDABAD_URUK_DAGGER = regItem("gundabad_uruk_dagger",() -> new ExtendedDaggerItem(LOTRMaterial.valueOf("GUNDABAD_URUK").asTool(), LOTRItemGroups.COMBAT));
 	public static RegistryObject<Item> GUNDABAD_URUK_BOW = regItem("gundabad_uruk_bow",() -> new ExtendedBowItem(ExtendedBowMaterial.GUNDABAD_URUK));
 	public static RegistryObject<Item> GUNDABAD_WARG_ARMOR = regItem("gundabad_warg_armor", () -> new ExtendedMountedArmorItem(10, "gundabad", MountType.WARG, new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
+	public static RegistryObject<Item> GUNDABAD_URUK_PIKE = regItem("gundabad_uruk_pike",() -> new ExtendedPikeItem(LOTRMaterial.valueOf("GUNDABAD_URUK").asTool(), LOTRItemGroups.COMBAT));
 
 	//Isengard
 	public static RegistryObject<Item> ISENGARD_WARG_ARMOR = regItem("isengard_warg_armor", () -> new ExtendedMountedArmorItem(13, "isengard", MountType.WARG, new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
 	public static RegistryObject<Item> URUK_SHIELD = regItem("uruk_shield", () -> new LOTRShieldItem(LOTRMaterial.URUK));
 	public static RegistryObject<Item> URUK_CROSSBOW = regItem("uruk_crossbow", () -> new ExtendedCrossbowItem(ExtendedCrossbowMaterial.URUK));
+	public static RegistryObject<Item> URUK_PIKE = regItem("uruk_pike", () -> new ExtendedPikeItem(LOTRMaterial.URUK.asTool(), LOTRItemGroups.COMBAT));
 
 	// Dunland
 	public static RegistryObject<Item> DUNLENDING_SHIELD = regItem("dunlending_shield", () -> new LOTRShieldItem(LOTRMaterial.DUNLENDING));
@@ -888,26 +915,33 @@ public class ExtendedItems {
 	//Blue Mountains equipment
 	public static RegistryObject<Item> DWARVEN_SHIELD = regItem("dwarven_shield", () -> new LOTRShieldItem(LOTRMaterial.DWARVEN));
 	public static RegistryObject<Item> BLUE_DWARVEN_SHIELD = regItem("blue_dwarven_shield", () -> new LOTRShieldItem(LOTRMaterial.BLUE_DWARVEN));
-
+	public static RegistryObject<Item> BLUE_DWARVEN_PIKE = regItem("blue_dwarven_pike", () -> new ExtendedPikeItem(LOTRMaterial.BLUE_DWARVEN.asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> BLUE_DWARVEN_THROWABLE_AXE = regItem("blue_dwarven_throwing_axe", () -> new ExtendedThrowableAxeItem(LOTRMaterial.BLUE_DWARVEN));
 	public static RegistryObject<Item> LEATHER_BOAR_ARMOR = regItem("leather_boar_armor", () -> new ExtendedMountedDyeableArmorItem(8, "leather", MountType.BOAR, new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
 	public static RegistryObject<Item> DWARVEN_BOAR_ARMOR = regItem("dwarven_boar_armor", () -> new ExtendedMountedArmorItem(13, "dwarven", MountType.BOAR, new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
 	public static RegistryObject<Item> BLUE_DWARVEN_BOAR_ARMOR = regItem("blue_dwarven_boar_armor", () -> new ExtendedMountedArmorItem(13, "blue_dwarven", MountType.BOAR, new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
 
 	// High Elven Equipment
+	// Rivendell
 	public static RegistryObject<Item> RIVENDELL_SHIELD = regItem("rivendell_shield", () -> new LOTRShieldItem(LOTRMaterial.RIVENDELL));
 	public static RegistryObject<Item> RIVENDELL_BOW = regItem("rivendell_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.RIVENDELL));
+	public static RegistryObject<Item> RIVENDELL_LONGSPEAR = regItem("rivendell_longspear", () -> new ExtendedPikeItem(LOTRMaterial.RIVENDELL.asTool(), LOTRItemGroups.COMBAT));
 	public static RegistryObject<Item> IMLADRIS_GUARD_HELMET = regItem("imladris_guard_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("IMLADRIS_GUARD"), EquipmentSlotType.HEAD));
 	public static RegistryObject<Item> IMLADRIS_GUARD_CHESTPLATE = regItem("imladris_guard_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("IMLADRIS_GUARD"), EquipmentSlotType.CHEST));
 	public static RegistryObject<Item> IMLADRIS_GUARD_LEGGINGS = regItem("imladris_guard_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("IMLADRIS_GUARD"), EquipmentSlotType.LEGS));
 	public static RegistryObject<Item> IMLADRIS_GUARD_BOOTS = regItem("imladris_guard_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("IMLADRIS_GUARD"), EquipmentSlotType.FEET));
 	public static RegistryObject<Item> IMLADRIS_GUARD_SHIELD = regItem("imladris_guard_shield", () -> new LOTRShieldItem(LOTRMaterial.valueOf("IMLADRIS_GUARD")));
+	// Eregion
 	public static RegistryObject<Item> EREGION_HELMET = regItem("eregion_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("EREGION"), EquipmentSlotType.HEAD));
 	public static RegistryObject<Item> EREGION_CHESTPLATE = regItem("eregion_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("EREGION"), EquipmentSlotType.CHEST));
 	public static RegistryObject<Item> EREGION_LEGGINGS = regItem("eregion_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("EREGION"), EquipmentSlotType.LEGS));
 	public static RegistryObject<Item> EREGION_BOOTS = regItem("eregion_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("EREGION"), EquipmentSlotType.FEET));
 	public static RegistryObject<Item> EREGION_SHIELD = regItem("eregion_shield", () -> new LOTRShieldItem(LOTRMaterial.valueOf("EREGION")));
+	// Lindon
 	public static RegistryObject<Item> LINDON_SHIELD = regItem("lindon_shield", () -> new LOTRShieldItem(LOTRMaterial.LINDON));
 	public static RegistryObject<Item> LINDON_BOW = regItem("lindon_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.LINDON));
+	public static RegistryObject<Item> LINDON_LONGSPEAR = regItem("lindon_longspear", () -> new ExtendedPikeItem(LOTRMaterial.LINDON.asTool(), LOTRItemGroups.COMBAT));
+	// Galvorn
 	public static RegistryObject<Item> GALVORN_HELMET = regItem("galvorn_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.HEAD, "helmet"));
 	public static RegistryObject<Item> GALVORN_CHESTPLATE = regItem("galvorn_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.CHEST));
 	public static RegistryObject<Item> GALVORN_LEGGINGS = regItem("galvorn_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.LEGS));
@@ -915,7 +949,18 @@ public class ExtendedItems {
 	// misc equipment
 	public static RegistryObject<Item> LEATHER_HAT = regItem("leather_hat", ExtendedLeatherHatItem::new);
 	public static RegistryObject<Item> BARROW_BLADE = regItem("barrow_blade", ()-> new ExtendedBarrowBlade(LOTRItemGroups.COMBAT));
-	public static RegistryObject<Item> COMMANDHORN = regItem("horn_of_command", ExtendedCommandHornItem::new);
+	public static RegistryObject<Item> COMMANDHORN = regItem("horn_of_command", ()-> new ExtendedCommandHornItem(new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
+
+	public static RegistryObject<Item> ANCIENT_ARMOR_PLATE = regItem("ancient_armor_plate", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
+	public static RegistryObject<Item> ANCIENT_HELMET = regItem("ancient_helmet", () -> new ExtendedAncientItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedLootTables.ANCIENT_ARMOR_HELMET));
+	public static RegistryObject<Item> ANCIENT_CHESTPLATE = regItem("ancient_chestplate", () -> new ExtendedAncientItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedLootTables.ANCIENT_ARMOR_CHESTPLATE));
+	public static RegistryObject<Item> ANCIENT_LEGGINGS = regItem("ancient_leggings", () -> new ExtendedAncientItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedLootTables.ANCIENT_ARMOR_LEGGINGS));
+	public static RegistryObject<Item> ANCIENT_BOOTS = regItem("ancient_boots", () -> new ExtendedAncientItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedLootTables.ANCIENT_ARMOR_BOOTS));
+	public static RegistryObject<Item> ANCIENT_TIP = regItem("ancient_tip", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
+	public static RegistryObject<Item> ANCIENT_BLADE = regItem("ancient_blade", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
+	public static RegistryObject<Item> ANCIENT_HILT = regItem("ancient_hilt", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
+	public static RegistryObject<Item> ANCIENT_SWORD = regItem("ancient_sword", () -> new ExtendedAncientItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedLootTables.ANCIENT_ARMOR_SWORD));
+	public static RegistryObject<Item> ANCIENT_DAGGER = regItem("ancient_dagger", () -> new ExtendedAncientItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedLootTables.ANCIENT_ARMOR_DAGGER));
 
 	//########################################################################UTIL##########################################################
 	public static RegistryObject<Item> ORC_STEEL_DOOR = regTallBlockItem(ExtendedBlocks.ORC_STEEL_DOOR, LOTRItemGroups.UTIL);
@@ -983,13 +1028,13 @@ public class ExtendedItems {
 		ITEMS.register(bus);
 	}
 
-	private static RegistryObject<Item> regItem(String name, Supplier<? extends Item> sup) {
-		RegistryObject<Item> item = ITEMS.register(name, sup);
+	private static <I extends Item> RegistryObject<I> regItem(String name, Supplier<I> sup) {
+		RegistryObject<I> item = ITEMS.register(name, sup);
 		LOTRItems.putItemInCreativeTabOrder(item.getId());
 		return item;
 	}
-	private static RegistryObject<Item> regBannerPaternItem(String name, BannerPattern bannerPattern, Supplier<? extends Item> sup)  {
-		RegistryObject<Item> item = regItem(name, sup);
+	private static <I extends Item> RegistryObject<I> regBannerPaternItem(String name, BannerPattern bannerPattern, Supplier<I> sup)  {
+		RegistryObject<I> item = regItem(name, sup);
 		if(DatagenModLoader.isRunningDataGen()) {
 			DataGenValueHolder.bannerPatternItemNameHolders.put(name, bannerPattern.getFilename());
 		}
@@ -1002,15 +1047,15 @@ public class ExtendedItems {
 		}
 		return item;
 	}
-	private static RegistryObject<Item> regGenericBlockItem(RegistryObject<Block> blockSup, Supplier<? extends BlockItem> sup) {
-		return regItem(blockSup.getId().getPath(), sup);
+	private static <I extends Item, B extends Block> RegistryObject<I> regGenericBlockItem(RegistryObject<B> blockSup, Supplier<I> sup) {
+	    return regItem(blockSup.getId().getPath(), sup);
 	}
-	private static RegistryObject<Item> regBlockItemProps(RegistryObject<Block> blockSup, ItemGroup group, Consumer<Properties> props) {
+	private static <B extends Block> RegistryObject<Item> regBlockItemProps(RegistryObject<B> blockSup, ItemGroup group, Consumer<Properties> props) {
 		Properties properties =  new Properties().tab(group);
 		props.accept(properties);
 		return regGenericBlockItem(blockSup, () -> new BlockItem(blockSup.get(), properties));
 	}
-	private static RegistryObject<Item> regBlockItem(RegistryObject<Block> blockSup, ItemGroup group) {
+	private static <B extends Block> RegistryObject<Item> regBlockItem(RegistryObject<B> blockSup, ItemGroup group) {
 		return regBlockItemProps(blockSup, group, props -> {});
 	}
 	private static RegistryObject<Item> regCakeItem(RegistryObject<Block> blockSup, ItemGroup group) {
@@ -1022,8 +1067,12 @@ public class ExtendedItems {
 	private static RegistryObject<Item> regBedItem(RegistryObject<Block> blockSup, ItemGroup group) {
 		return regGenericBlockItem(blockSup, () -> new ExtendedBedItem(blockSup.get(), new Properties().stacksTo(1).tab(group)));
 	}
-	private static RegistryObject<Item> regBedItem(RegistryObject<Block> blockSup, ItemGroup group, Supplier<Callable<ItemStackTileEntityRenderer>> ister) {
-		return regGenericBlockItem(blockSup, () -> new ExtendedBedItem(blockSup.get(), new Properties().stacksTo(1).tab(group).setISTER(ister)));
+	private static RegistryObject<Item> regBedItemTRender(RegistryObject<Block> blockSup, ItemGroup group) {
+		return regGenericBlockItem(blockSup, () -> new ExtendedBedItem(blockSup.get(), new Properties().stacksTo(1).tab(group).setISTER(()->bedRenderer())));
+	}
+	@OnlyIn(Dist.CLIENT)
+	private static Callable<ItemStackTileEntityRenderer> bedRenderer() {
+		return () -> ExtendedItemStackTileEntityRenderer.INSTANCE;
 	}
 	private static RegistryObject<Item> regFallenLeavesItem(RegistryObject<Block> blockSup, ItemGroup group) {
 		return regGenericBlockItem(blockSup, () -> new FallenLeavesItem(blockSup.get(), new Properties().tab(group)));
@@ -1039,78 +1088,5 @@ public class ExtendedItems {
 	}
 	private static RegistryObject<Item> regEmptyVesselBlockItem(RegistryObject<Block> blockSup, VesselType vesselType) {
 		return regGenericBlockItem(blockSup, () -> new EmptyVesselBlockItem(blockSup.get(), vesselType));
-	}
-
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> blackFurBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedBlackFurBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> furBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedFurBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> grayFurBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedGrayFurBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> silverFurBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedSilverFurBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> whiteFurBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedWhiteFurBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> dwarvenBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedDwarvenBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> orcBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedOrcBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> strawBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedStrawBedTileEntity::new);
-	}
-	/**
-	 * Supplier for getting bed tileEntity renderers
-	 * @return A ItemStackTileEntityRenderer
-	 * */
-	@OnlyIn(Dist.CLIENT)
-	private static Callable<ItemStackTileEntityRenderer> highElvenBedRenderer() {
-		return () -> new ExtendedItemRenderHelper<>(ExtendedHighElvenBedTileEntity::new);
 	}
 }

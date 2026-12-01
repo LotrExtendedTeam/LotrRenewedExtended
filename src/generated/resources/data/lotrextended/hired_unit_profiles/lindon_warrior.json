@@ -8,8 +8,8 @@
     "entity_unit_type": "entity.lotr.lindon_warrior"
   },
   "hiring": {
-    "hiringCost": 45,
-    "hiringRequiresPledge": false,
+    "hiringCost": 100,
+    "hiringRequiresPledge": true,
     "hiringAlignmentRequired": 400
   },
   "attack_type": "ranged",
@@ -98,6 +98,13 @@
         "weight": 1,
         "equipmentItem": {
           "item": "lotr:lindon_axe",
+          "nbt": "{langTitle:\"item.lotrextended.base_gear.weapon\",Damage:0,IsBaseArmor:1b}"
+        }
+      },
+      {
+        "weight": 3,
+        "equipmentItem": {
+          "item": "lotrextended:lindon_longspear",
           "nbt": "{langTitle:\"item.lotrextended.base_gear.weapon\",Damage:0,IsBaseArmor:1b}"
         }
       }

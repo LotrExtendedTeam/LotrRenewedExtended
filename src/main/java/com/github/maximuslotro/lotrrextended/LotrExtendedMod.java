@@ -10,7 +10,7 @@ import com.github.maximuslotro.lotrrextended.common.datafixers.ExtendedMissingMa
 import com.github.maximuslotro.lotrrextended.common.datagen.DataGeneratorExtended;
 import com.github.maximuslotro.lotrrextended.common.eventhandlers.*;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedCaptainProfileManager;
-import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedServerHiredUnitProfileManager;
+import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfileManager;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedAttributes;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedBlockStateProviderTypes;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedBlocks;
@@ -32,14 +32,16 @@ import com.github.maximuslotro.lotrrextended.common.modifiers.ExtendedModifiers;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
 import com.github.maximuslotro.lotrrextended.common.recipe.ExtendedRecipeSerializers;
 import com.github.maximuslotro.lotrrextended.common.recipe.ExtendedRecipeTypes;
-import com.github.maximuslotro.lotrrextended.common.serialization.ExtendedDataSerializers;
+import com.github.maximuslotro.lotrrextended.common.serialization.ExtendedIDataSerializerSerializers;
 import com.github.maximuslotro.lotrrextended.common.signprocessors.ExtendedSignTextProcessorManager;
 import com.github.maximuslotro.lotrrextended.common.spawners.ExtendedStructureEntitySpawnManager;
 import com.github.maximuslotro.lotrrextended.common.staffserver.ExtendedServerData;
 import com.github.maximuslotro.lotrrextended.common.staffserver.ExtendedStaffEvents;
 import com.github.maximuslotro.lotrrextended.common.traders.ExtendedTraderProfileManager;
+import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedBiomeInformationManager;
 import com.github.maximuslotro.lotrrextended.common.world.gen.feature.BiomeFeatureAdder;
 import com.github.maximuslotro.lotrrextended.common.world.gen.feature.ExtendedFeature;
+import com.github.maximuslotro.lotrrextended.common.world.gen.feature.ExtendedFeatures;
 import com.github.maximuslotro.lotrrextended.common.world.gen.structure.processor.ExtendedStructureProcessors;
 import com.github.maximuslotro.lotrrextended.common.world.gen.structureV5.BiomeStructureAdder;
 import com.github.maximuslotro.lotrrextended.common.world.gen.structureV5.ExtendedConfiguredStructuresV5;
@@ -82,7 +84,6 @@ public class LotrExtendedMod{
 	public static HackyChairDatabase hackyChairManager;
 
 	public LotrExtendedMod() {
-		ExtendedLog.make();
 		INSTANCE = this;
 		DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> ExtendedClientProxy::staticClientSetup);
 		modBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -107,7 +108,7 @@ public class LotrExtendedMod{
 		// Mod bus
 		modBus.addListener(this::extendedCommonSetup);
 		modBus.addListener(DataGeneratorExtended::gatherData);
-		ExtendedDataSerializers.register(modBus);
+		ExtendedIDataSerializerSerializers.register(modBus);
 		ExtendedServerConfig.register();
 		ExtendedBlocks.register(modBus);
 		ExtendedItems.register(modBus);
@@ -144,6 +145,7 @@ public class LotrExtendedMod{
 			ExtendedStructuresV5.setupStructures();
 			ExtendedConfiguredStructuresV5.registerConfiguredStructures();
 			ExtendedDeferredComposterInjector.registerCompostables();
+			ExtendedFeatures.init();
 		});
 	}
 
@@ -153,10 +155,11 @@ public class LotrExtendedMod{
 
 	public void extendedRegisterDataPackListeners(AddReloadListenerEvent event) {
 		event.addListener(ExtendedStructureEntitySpawnManager.INSTANCE);
-		event.addListener(ExtendedServerHiredUnitProfileManager.INSTANCE);
+		event.addListener(ExtendedHiredUnitProfileManager.INSTANCE);
 		event.addListener(ExtendedCaptainProfileManager.INSTANCE);
 		event.addListener(ExtendedSignTextProcessorManager.INSTANCE);
 		event.addListener(ExtendedTraderProfileManager.INSTANCE);
+		event.addListener(ExtendedBiomeInformationManager.INSTANCE);
 	}
 
 	public void extendedRegisterCommands(RegisterCommandsEvent event) {

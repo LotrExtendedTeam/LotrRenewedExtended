@@ -8,11 +8,14 @@ import java.util.Set;
 
 import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.client.render.item.ExtendedItemModelsProperties;
+import com.github.maximuslotro.lotrrextended.client.render.model.ExtendedTransformWrapperModelBuilder;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedBarsBlock;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedBirdcageBlock;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedCakeBlock;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedChainBlock;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedCrystalChandelierBlock;
+import com.github.maximuslotro.lotrrextended.common.block.ExtendedFlowerBlock;
+import com.github.maximuslotro.lotrrextended.common.block.ExtendedFlowerEffectlessBlock;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedLanternElvenBlock;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedLargeFlowerPotBlock;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedNarsilShardsBlock;
@@ -35,6 +38,7 @@ import com.github.maximuslotro.lotrrextended.common.item.ExtendedMattockItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedCoinItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedSwordItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedModifierScrollItem;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedPikeItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedStaffItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedThrowableAxeItem;
 import com.google.common.collect.ImmutableSet;
@@ -74,6 +78,7 @@ import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.client.model.generators.ModelBuilder;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.fml.RegistryObject;
+import net.minecraftforge.registries.ForgeRegistryEntry;
 
 public class ExtendedItemModelGenerator extends ItemModelProvider {
 	private static final Set<String> DIVERTED_MODELS = ImmutableSet.of(
@@ -106,6 +111,15 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 		}
 	}
 
+	public ResourceLocation blockLocation(ForgeRegistryEntry<?> object) {
+		return new ResourceLocation(object.getRegistryName().getNamespace(), "block/"+object.getRegistryName().getPath());
+	}
+	public ResourceLocation itemLocation(ForgeRegistryEntry<?> object) {
+		return itemLocation(object, "");
+	}
+	public ResourceLocation itemLocation(ForgeRegistryEntry<?> object, String suffex) {
+		return new ResourceLocation(object.getRegistryName().getNamespace(), "item/"+object.getRegistryName().getPath()+suffex);
+	}
 	public ResourceLocation lotrExtendedLoc(String name) {
 		return new ResourceLocation("lotrextended", name);
 	}
@@ -115,11 +129,14 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 	}
 
 	public void registerOverrides() {
-		genGenerated(ExtendedItems.MORGUL_BRAZIER.get(), lotrExtendedLoc("item/"+ExtendedItems.MORGUL_BRAZIER.getId().getPath()));
-		genGenerated(ExtendedItems.WEAPON_RACK.get(), lotrExtendedLoc("item/"+ExtendedItems.WEAPON_RACK.get()));
+		genGenerated(ExtendedItems.MORGUL_BRAZIER.get(), itemLocation(ExtendedItems.MORGUL_BRAZIER.get()));
+		genGenerated(ExtendedItems.WEAPON_RACK.get(), itemLocation(ExtendedItems.WEAPON_RACK.get()));
 		genGenerated(ExtendedItems.ENTITY_SPAWNER.get(), lotrExtendedLoc("block/spawner_block"));
-		genGenerated(ExtendedItems.ROPE.get(), lotrExtendedLoc("item/"+ExtendedItems.ROPE.get()));
-		genGenerated(ExtendedItems.GRASS_VOID.get(), lotrExtendedLoc("item/"+ExtendedItems.GRASS_VOID.getId().getPath()));
+		genGenerated(ExtendedItems.ROPE.get(), itemLocation(ExtendedItems.ROPE.get()));
+		genGenerated(ExtendedItems.GRASS_VOID.get(), itemLocation(ExtendedItems.GRASS_VOID.get()));
+		genGenerated(ExtendedItems.RIVERWEED.get(), blockLocation(ExtendedItems.RIVERWEED.get()));
+		genGenerated(ExtendedItems.STONEROOT.get(), blockLocation(ExtendedItems.STONEROOT.get()));
+		genGenerated(ExtendedItems.SPRINGLEAF.get(), itemLocation(ExtendedItems.SPRINGLEAF.get()));
 	}
 	@Override
 	protected void registerModels() {
@@ -127,76 +144,85 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 			if(item.get() instanceof BlockItem) {
 				if((((BlockItem)item.get()).getBlock() instanceof LOTRDoorBlock) || (((BlockItem)item.get()).getBlock() instanceof DoorBlock)
 					|| (((BlockItem)item.get()).getBlock() instanceof ChandelierBlock)) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedSaplingBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("block/"+item.getId().getPath()));
+					genGenerated(item.get(), blockLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedLargePotBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedLargeFlowerPotBlock && !item.getId().getPath().contains("large_pot_")) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedStandingSignBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedBirdcageBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof VesselDrinkBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedChainBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedCakeBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedCrystalChandelierBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedLanternElvenBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedChainBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedBarsBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("block/"+item.getId().getPath()));
+					genGenerated(item.get(), blockLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedLOTRTorchBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("block/"+item.getId().getPath()));
+					genGenerated(item.get(), blockLocation(item.get()));
+					continue;
+				}
+				if(((BlockItem)item.get()).getBlock() instanceof ExtendedFlowerBlock) {
+					genGenerated(item.get(), blockLocation(item.get()));
+					continue;
+				}
+				if(((BlockItem)item.get()).getBlock() instanceof ExtendedFlowerEffectlessBlock) {
+					genGenerated(item.get(), blockLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedNarsilShardsBlock) {
-					genHandheld(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
-					genSwordLarge(item.get());
+					ItemModelBuilder guiModel = genHandheld(item.get(), "_gui", itemLocation(item.get()));
+					ItemModelBuilder heldModel = genSwordHeld(item.get());
+					genTransformWrapper(item.get(), guiModel, heldModel);
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof CropsBlock) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(((BlockItem)item.get()).getBlock() instanceof ExtendedVineBlock) {
 					if(item.getId().getPath().contains(ExtendedItems.DEAD_MOSS_VINES.get().getRegistryName().getPath())) {
-						genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()+"_hand"));
+						genGenerated(item.get(), itemLocation(item.get(), "_hand"));
 						continue;
 					}else {
-						genGenerated(item.get(), lotrExtendedLoc("block/"+item.getId().getPath()));
+						genGenerated(item.get(), blockLocation(item.get()));
 					}
 					continue;
 				}
@@ -213,11 +239,11 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 					continue;
 				}
 				if(item.get() instanceof ExtendedBerryItem) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				if(item.get() instanceof ExtendedChiselItem) {
-					genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+					genGenerated(item.get(), itemLocation(item.get()));
 					continue;
 				}
 				continue;
@@ -226,19 +252,19 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 				continue;
 			}
 			if(item.get() instanceof ExtendedLeatherHatItem) {
-				genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()), lotrExtendedLoc("item/"+item.getId().getPath()+"_overlay"));
+				genGenerated(item.get(), itemLocation(item.get()), itemLocation(item.get(), "_overlay"));
 				continue;
 			}
 			if(item.getId().getPath().contains("torch")) {
-				genGenerated(item.get(), lotrExtendedLoc("block/"+item.getId().getPath()));
+				genGenerated(item.get(), blockLocation(item.get()));
 				continue;
 			}
 			if(item.get() instanceof LOTRArmorItem) {
-				genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+				genGenerated(item.get(), itemLocation(item.get()));
 				continue;
 			}
 			if(item.get() instanceof VesselDrinkItem) {
-				genDrink(item.get(), "item/"+item.getId().getPath());
+				genDrink(item.get());
 				continue;
 			}
 			if(item.get() instanceof BannerPatternItem) {
@@ -252,29 +278,31 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 				}
 				continue;
 			}
-			if(item.get() instanceof SpearItem) {
-				genHandheld(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
-				genSpear(item.get());
-				continue;
-			}
-			if(item.get() instanceof ExtendedStaffItem) {
-				genHandheld(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
-				genStaff(item.get());
-				continue;
-			}
 			if(item.get() instanceof ExtendedDaggerItem) {
-				genDagger(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()), lotrExtendedLoc("item/"+item.getId().getPath()+"_poisoned"), false);
+				genDagger(item.get(), itemLocation(item.get()), itemLocation(item.get(), "_poisoned"), false);
 				continue;
 			}
-			if(item.get() instanceof ExtendedSwordItem || item.get() instanceof HammerItem) {
-				genHandheld(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
-				genSwordLarge(item.get());
+			if(item.get() instanceof SpearItem ||item.get() instanceof ExtendedStaffItem || item.get() instanceof ExtendedSwordItem || item.get() instanceof HammerItem) {
+				ItemModelBuilder guiModel = genHandheld(item.get(), "_gui", itemLocation(item.get()));
+				ItemModelBuilder heldModel = null;
+				if(item.get() instanceof ExtendedPikeItem) {
+					heldModel = genPikeHeld(item.get());
+				}else if(item.get() instanceof SpearItem){
+					heldModel = genSpearHeld(item.get());
+				}else if(item.get() instanceof ExtendedStaffItem) {
+					heldModel = genStaffHeld(item.get());
+				}else if(item.get() instanceof ExtendedSwordItem || item.get() instanceof HammerItem) {
+					heldModel = genSwordHeld(item.get());
+				}
+				if(heldModel!=null) {
+					genTransformWrapper(item.get(), guiModel, heldModel);
+				}
 				continue;
 			}
 			if(item.get() instanceof LOTRShieldItem) {
 				try {
-					getExistingFile(lotrExtendedLoc("item/"+item.getId().getPath()));
-					getExistingFile(lotrExtendedLoc("item/"+item.getId().getPath()+"_blocking"));
+					getExistingFile(itemLocation(item.get()));
+					getExistingFile(itemLocation(item.get(), "_blocking"));
 				}catch(IllegalStateException e) {
 					System.out.println("Missing shield model: "+item.getId().getPath());
 					System.out.println("Missing shield model: "+item.getId().getPath()+"_blocking");
@@ -292,19 +320,19 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 				|| (item.get() instanceof LOTRHoeItem)
 				|| (item.get() instanceof ExtendedMattockItem)
 				|| (item.get() instanceof ExtendedThrowableAxeItem)) {
-				genHandheld(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+				genHandheld(item.get(), itemLocation(item.get()));
 				continue;
 			}
 			if(item.get() instanceof ExtendedCommandHornItem) {
-				genCommandHorn(item.get(), "item/"+item.getId().getPath());
+				genCommandHorn(item.get());
 				continue;
 			}
 			if(item.get() instanceof ExtendedBrandingIronItem) {
-				genBrandingIron(item.get(), "item/"+item.getId().getPath());
+				genBrandingIron(item.get());
 				continue;
 			}
 			if(item.get() instanceof ExtendedModifierScrollItem) {
-				genModifierScroll(item.get(), "item/"+item.getId().getPath());
+				genModifierScroll(item.get());
 				continue;
 			}
 			if(item.get() instanceof ExtendedCrossbowItem) {
@@ -317,7 +345,7 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 				continue;
 			}
 			try {
-				genGenerated(item.get(), lotrExtendedLoc("item/"+item.getId().getPath()));
+				genGenerated(item.get(), itemLocation(item.get()));
 				continue;
 			}catch(Exception e) {
 				e.printStackTrace();
@@ -351,48 +379,52 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 		return "Renewed Extended Item Model Provider";
 	}
 
+	// TODO fix bows not being drawn in the inventory 
 	private void genBow(Item item) {
-		//		String bowPulling0 = name+"_pulling_0";
-		//		String bowPulling1 = name+"_pulling_1";
-		//		String bowPulling2 = name+"_pulling_2";
-		
-		String bowhandheld = item.getRegistryName().getNamespace()+":item/"+item.getRegistryName().getPath()+"_handheld";
-		ItemModelBuilder builder_bow_handleld = gen(withExistingParent(bowhandheld, "lotrextended:item/template_bow"), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_handheld"));
-		ItemModelBuilder builder_bow_handleld_p0 = gen(withExistingParent(item.getRegistryName().getNamespace()+":item/"+item.getRegistryName().getPath()+"_handheld_pulling_0", bowhandheld), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_handheld_pulling_0"));
-		ItemModelBuilder builder_bow_handleld_p1 = gen(withExistingParent(item.getRegistryName().getNamespace()+":item/"+item.getRegistryName().getPath()+"_handheld_pulling_1", bowhandheld), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_handheld_pulling_1"));
-		ItemModelBuilder builder_bow_handleld_p2 = gen(withExistingParent(item.getRegistryName().getNamespace()+":item/"+item.getRegistryName().getPath()+"_handheld_pulling_2", bowhandheld), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_handheld_pulling_2"));
-		ItemModelBuilder builder_bow = gen(withExistingParent(item.getRegistryName().toString(), "lotrextended:item/template_bow"), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()));
-		//		ItemModelBuilder builder_bow_p0 = gen(withExistingParent("lotr:item/"+bowPulling0, bow), false, lotrExtendedLoc("item/"+name+"_pulling_0"));
-		//		ItemModelBuilder builder_bow_p1 = gen(withExistingParent("lotr:item/"+bowPulling1, bow), false, lotrExtendedLoc("item/"+name+"_pulling_1"));
-		//		ItemModelBuilder builder_bow_p2 = gen(withExistingParent("lotr:item/"+bowPulling2, bow), false, lotrExtendedLoc("item/"+name+"_pulling_2"));
-		builder_bow_handleld.override().model(builder_bow_handleld_p0).predicate(ExtendedItemModelsProperties.pulling, 1);
-		builder_bow_handleld.override().model(builder_bow_handleld_p1).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.65F);
-		builder_bow_handleld.override().model(builder_bow_handleld_p2).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.9F);
-		//		builder_bow.override().model(getExistingFile(lotrLoc(bowPulling0))).predicate(ExtendedItemModelsProperties.pulling, 1);
-		//		builder_bow.override().model(getExistingFile(lotrLoc(bowPulling1))).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.65F);
-		//		builder_bow.override().model(getExistingFile(lotrLoc(bowPulling2))).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.9F);
+		String bowhandheldFileName = item.getRegistryName().getNamespace()+":item/"+item.getRegistryName().getPath()+"_held";
+		ItemModelBuilder builder_bow_held = gen(withExistingParent(bowhandheldFileName, "lotrextended:item/template_bow"), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_large"));
+		ItemModelBuilder builder_bow_held_p0 = gen(withExistingParent(bowhandheldFileName+"_pulling_0", bowhandheldFileName), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_large_pulling_0"));
+		ItemModelBuilder builder_bow_held_p1 = gen(withExistingParent(bowhandheldFileName+"_pulling_1", bowhandheldFileName), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_large_pulling_1"));
+		ItemModelBuilder builder_bow_held_p2 = gen(withExistingParent(bowhandheldFileName+"_pulling_2", bowhandheldFileName), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_large_pulling_2"));
+		builder_bow_held.override().model(builder_bow_held_p0).predicate(ExtendedItemModelsProperties.pulling, 1);
+		builder_bow_held.override().model(builder_bow_held_p1).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.65F);
+		builder_bow_held.override().model(builder_bow_held_p2).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.9F);
+		String bowFileName = item.getRegistryName().getNamespace()+":item/"+item.getRegistryName().getPath()+"_gui";
+		ItemModelBuilder builder_bow_gui = gen(withExistingParent(bowFileName, "lotrextended:item/template_bow"), new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()));
+		ItemModelBuilder builder_bow_gui_p0 = gen(withExistingParent(bowFileName+"_pulling_0", bowFileName), false, new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_pulling_0"));
+		ItemModelBuilder builder_bow_gui_p1 = gen(withExistingParent(bowFileName+"_pulling_1", bowFileName), false, new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_pulling_1"));
+		ItemModelBuilder builder_bow_gui_p2 = gen(withExistingParent(bowFileName+"_pulling_2", bowFileName), false, new ResourceLocation(item.getRegistryName().getNamespace(), "item/"+item.getRegistryName().getPath()+"_pulling_2"));
+		builder_bow_gui.override().model(builder_bow_gui_p0).predicate(ExtendedItemModelsProperties.pulling, 1);
+		builder_bow_gui.override().model(builder_bow_gui_p1).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.65F);
+		builder_bow_gui.override().model(builder_bow_gui_p1).predicate(ExtendedItemModelsProperties.pulling, 1).predicate(ExtendedItemModelsProperties.pull, 0.9F);
+		genTransformWrapper(item, builder_bow_gui, builder_bow_held);
 	}
 
-	private ItemModelBuilder genDrink(Item item, String location) {
+	private ItemModelBuilder genDrink(Item item) {
 		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString(), "item/generated");
-		builder.texture("liquid", new ResourceLocation(item.getRegistryName().getNamespace(), location+"_liquid"));
+		builder.texture("liquid", itemLocation(item, "_liquid"));
 		builder.customLoader(ExtendedVesselModelBuilder::new);
 		return builder;
 	}
 
-	private ItemModelBuilder genSwordLarge(Item item) {
-		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString()+"_handheld", "lotr:item/handheld_large");
+	private ItemModelBuilder genSwordHeld(Item item) {
+		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString()+"_held", "lotr:item/handheld_large");
 		return gen(builder, new ResourceLocation(item.getRegistryName().getNamespace(),"item/"+item.getRegistryName().getPath()+"_large"));
 	}
 
-	private ItemModelBuilder genStaff(Item item) {
-		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString()+"_handheld", "lotr:item/handheld_spear");
+	private ItemModelBuilder genPikeHeld(Item item) {
+		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString()+"_held", "lotrextended:item/template_pike");
 		return gen(builder, new ResourceLocation(item.getRegistryName().getNamespace(),"item/"+item.getRegistryName().getPath()+"_large"));
 	}
 
-	private ItemModelBuilder genSpear(Item item) {
-		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString()+"_handheld", "lotr:item/handheld_spear");
-		ItemModelBuilder builderPulling = withExistingParent(item.getRegistryName().toString()+"_handheld_pulling", "lotr:item/handheld_spear_pulling");
+	private ItemModelBuilder genStaffHeld(Item item) {
+		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString()+"_held", "lotr:item/handheld_spear");
+		return gen(builder, new ResourceLocation(item.getRegistryName().getNamespace(),"item/"+item.getRegistryName().getPath()+"_large"));
+	}
+
+	private ItemModelBuilder genSpearHeld(Item item) {
+		ItemModelBuilder builder = withExistingParent(item.getRegistryName().toString()+"_held", "lotr:item/handheld_spear");
+		ItemModelBuilder builderPulling = withExistingParent(item.getRegistryName().toString()+"_held_pulling", "lotr:item/handheld_spear_pulling");
 		builder.override().model(builderPulling).predicate(mcLoc("pulling"), 1);
 		return gen(builder, new ResourceLocation(item.getRegistryName().getNamespace(),"item/"+item.getRegistryName().getPath()+"_large"));
 	}
@@ -461,23 +493,23 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 		return gen(builder, layers);
 	}
 
-	private ItemModelBuilder genCommandHorn(Item item, String location) {
-		ItemModelBuilder builder = genGenerated(item, lotrExtendedLoc(location));
-		ItemModelBuilder builder_halt = genGenerated(item, "_halt", lotrExtendedLoc(location+"_halt"));
-		ItemModelBuilder builder_reddy = genGenerated(item, "_reddy", lotrExtendedLoc(location+"_ready"));
-		ItemModelBuilder builder_summon = genGenerated(item, "_summon", lotrExtendedLoc(location+"_summon"));
+	private ItemModelBuilder genCommandHorn(Item item) {
+		ItemModelBuilder builder = genGenerated(item, itemLocation(item));
+		ItemModelBuilder builder_halt = genGenerated(item, "_halt", itemLocation(item, "_halt"));
+		ItemModelBuilder builder_reddy = genGenerated(item, "_reddy", itemLocation(item, "_ready"));
+		ItemModelBuilder builder_summon = genGenerated(item, "_summon", itemLocation(item, "_summon"));
 		builder.override().model(builder_halt).predicate(ExtendedItemModelsProperties.hornType, 1);
 		builder.override().model(builder_reddy).predicate(ExtendedItemModelsProperties.hornType, 2);
 		builder.override().model(builder_summon).predicate(ExtendedItemModelsProperties.hornType, 3);
 		return builder;
 	}
 
-	private ItemModelBuilder genModifierScroll(Item item, String location) {
-		ItemModelBuilder builder = genGenerated(item, lotrExtendedLoc(location+"_wooden"));//TODO maybe have a "basic" modifier scroll texture in the future?
-		ItemModelBuilder builder_wooden = genGenerated(item, "_wooden", lotrExtendedLoc(location+"_wooden"));
-		ItemModelBuilder builder_bronze = genGenerated(item, "_bronze", lotrExtendedLoc(location+"_bronze"));
-		ItemModelBuilder builder_silver = genGenerated(item, "_silver", lotrExtendedLoc(location+"_silver"));
-		ItemModelBuilder builder_golden = genGenerated(item, "_golden", lotrExtendedLoc(location+"_golden"));
+	private ItemModelBuilder genModifierScroll(Item item) {
+		ItemModelBuilder builder = genGenerated(item, itemLocation(item, "_wooden"));//TODO maybe have a "basic" modifier scroll texture in the future?
+		ItemModelBuilder builder_wooden = genGenerated(item, "_wooden", itemLocation(item, "_wooden"));
+		ItemModelBuilder builder_bronze = genGenerated(item, "_bronze", itemLocation(item, "_bronze"));
+		ItemModelBuilder builder_silver = genGenerated(item, "_silver", itemLocation(item, "_silver"));
+		ItemModelBuilder builder_golden = genGenerated(item, "_golden", itemLocation(item, "_golden"));
 		builder.override().model(builder_wooden).predicate(ExtendedItemModelsProperties.scroll_type, 0);
 		builder.override().model(builder_bronze).predicate(ExtendedItemModelsProperties.scroll_type, 1);
 		builder.override().model(builder_silver).predicate(ExtendedItemModelsProperties.scroll_type, 2);
@@ -500,9 +532,9 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 		return builder;
 	}
 
-	private ItemModelBuilder genBrandingIron(Item item, String location) {
-		ItemModelBuilder builder = genHandheld(item, lotrExtendedLoc(location));
-		ItemModelBuilder builder_iron_hot = genHandheld(item, "_hot", lotrExtendedLoc(location+"_hot"));
+	private ItemModelBuilder genBrandingIron(Item item) {
+		ItemModelBuilder builder = genHandheld(item, itemLocation(item));
+		ItemModelBuilder builder_iron_hot = genHandheld(item, "_hot", itemLocation(item, "_hot"));
 		builder.override().model(builder_iron_hot).predicate(ExtendedItemModelsProperties.heated, 1);
 		return builder;
 	}
@@ -531,6 +563,12 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 				throw e;
 			}
 		}
+		return builder;
+	}
+
+	private ItemModelBuilder genTransformWrapper(Item item, ItemModelBuilder guiModel, ItemModelBuilder heldModel) {
+		ItemModelBuilder builder = getBuilder(item.getRegistryName().toString());
+		builder.customLoader(ExtendedTransformWrapperModelBuilder::begin).guiModel(guiModel).heldModel(heldModel);
 		return builder;
 	}
 }

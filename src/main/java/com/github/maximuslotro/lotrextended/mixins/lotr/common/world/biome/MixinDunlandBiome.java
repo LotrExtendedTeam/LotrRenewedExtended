@@ -6,6 +6,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedDefaultBiomeFeatures;
+import com.github.maximuslotro.lotrrextended.common.world.gen.feature.ExtendedFeatures;
+
 import lotr.common.init.ExtendedEntities;
 import lotr.common.world.biome.DunlandBiome;
 import lotr.common.world.biome.ExtendedBiomeFeatures;
@@ -20,7 +23,7 @@ import net.minecraft.world.biome.MobSpawnInfo.Spawners;
 public class MixinDunlandBiome {
 	@Inject(method = "addAnimals(Lnet/minecraft/world/biome/MobSpawnInfo$Builder;)V", at = @At("TAIL"), remap = false)
 	protected void addAnimalsExtended(MobSpawnInfo.Builder builder, CallbackInfo ci) {
-		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.CRABAN.get(), 1, 1, 1));
+		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.CRABAN.get(), 10, 2, 6));
 	}
 
 	/**
@@ -43,7 +46,9 @@ public class MixinDunlandBiome {
 		LOTRBiomeFeatures.addTreesAboveTreeline((DunlandBiome)(Object)this, builder, 6, 0.1F, 85, weightedTrees);
 		LOTRBiomeFeatures.addGrass((DunlandBiome)(Object)this, builder, 6, GrassBlends.STANDARD);
 		LOTRBiomeFeatures.addDoubleGrass(builder, 1, GrassBlends.DOUBLE_STANDARD);
-		LOTRBiomeFeatures.addForestFlowers(builder, 2);
+		// Extended Start
+		ExtendedDefaultBiomeFeatures.addFlowers(builder, ExtendedFeatures.FLOWER_FOREST2);
+		// Extended End
 		LOTRBiomeFeatures.addFoxBerryBushes(builder);
 	}
 }

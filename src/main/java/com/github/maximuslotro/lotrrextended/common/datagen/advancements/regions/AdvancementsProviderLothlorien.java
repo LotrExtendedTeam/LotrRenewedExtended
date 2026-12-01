@@ -4,22 +4,23 @@ package com.github.maximuslotro.lotrrextended.common.datagen.advancements.region
 import java.util.List;
 
 import com.github.maximuslotro.lotrrextended.common.datagen.advancements.ExtendedBaseAdvancementType;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedBiomePointers;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.google.common.collect.ImmutableList;
 
 import lotr.common.fac.FactionPointers;
 import lotr.common.init.ExtendedEntities;
-import lotr.common.init.LOTRBiomes;
 import lotr.common.init.LOTRBlocks;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.init.PreRegisteredLOTRBiome;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
+import net.minecraft.util.RegistryKey;
+import net.minecraft.world.biome.Biome;
 
 
 public class AdvancementsProviderLothlorien extends ExtendedBaseAdvancementType{
-	private static final List<PreRegisteredLOTRBiome> LOTHLORIEN_BIOMES = ImmutableList.of(LOTRBiomes.LOTHLORIEN, LOTRBiomes.LOTHLORIEN_EAVES);
+	private static final List<RegistryKey<Biome>> LOTHLORIEN_BIOMES = ImmutableList.of(ExtendedBiomePointers.LOTHLORIEN, ExtendedBiomePointers.LOTHLORIEN_EAVES);
 
 	@Override
 	public void generateAdvancements() {
@@ -29,7 +30,8 @@ public class AdvancementsProviderLothlorien extends ExtendedBaseAdvancementType{
 
 		Advancement elf_slayer = build(true, data(LOTRItems.ELF_BONE.get(), "elf_slayer", FrameType.TASK)
 				.setTitle("Elf Slayer").setDescription("Kill a Galadhrim elf."),
-				addKillEntityTriggers(make(), LOTREntities.GALADHRIM_ELF.get(), LOTREntities.GALADHRIM_WARRIOR.get()).parent(lothlorien));
+				addKillEntityTriggers(make(), LOTREntities.GALADHRIM_ELF.get(), LOTREntities.GALADHRIM_WARRIOR.get(), 
+					ExtendedEntities.GALADHRIM_LORD.get()).parent(lothlorien));
 
 		Advancement galadhrim_armor = build(true, data(LOTRItems.GALADHRIM_CHESTPLATE.get(), "galadhrim_armor", FrameType.TASK)
 				.setTitle("Golden Wood Warrior").setDescription("Equip a full suit of Galadhrim armor."),
@@ -72,6 +74,10 @@ public class AdvancementsProviderLothlorien extends ExtendedBaseAdvancementType{
 		Advancement elven_crafter = build(true, data(LOTRItems.GALADHRIM_CRAFTING_TABLE.get(), "elven_crafter", FrameType.TASK)
 			.setTitle("Elven Crafter").setDescription("Craft an item on the Galadhrim Crafting Table."),
 			addCraftingTrigger(make(), LOTRBlocks.GALADHRIM_CRAFTING_TABLE.get()).parent(lothlorien));
+
+		Advancement hire_lothlorian = build(true, data(LOTRItems.MALLORN_SWORD.get(), "loriens_finest", FrameType.TASK)
+			.setTitle("Lórien's Finest").setDescription("Hire a unit from a Galadhrim Lord."),
+			addUnitHireTrigger(make(), ExtendedEntities.GALADHRIM_LORD.get()).parent(lothlorien));
 	}
 
 	@Override
