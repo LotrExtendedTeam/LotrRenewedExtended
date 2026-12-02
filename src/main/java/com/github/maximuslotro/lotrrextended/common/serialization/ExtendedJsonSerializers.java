@@ -10,6 +10,7 @@ import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.nbt.JsonToNBT;
 import net.minecraft.util.JSONUtils;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.ChunkPos;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public class ExtendedJsonSerializers {
@@ -45,5 +46,16 @@ public class ExtendedJsonSerializers {
 			}
 		}
 	    return returning;
+	}
+	public static JsonObject serializeChunkPos(ChunkPos pos) {
+	    JsonObject json = new JsonObject();
+	    json.addProperty("x", pos.x);
+	    json.addProperty("z", pos.z);
+	    return json;
+	}
+	public static ChunkPos deserializeChunkPos(JsonObject json) {
+		int x = json.get("x").getAsInt();
+		int z = json.get("z").getAsInt();
+	    return new ChunkPos(x, z);
 	}
 }
