@@ -1869,6 +1869,7 @@
   "command.lotrextended.fellowship.player.setowner": "Transfered ownership of the fellowship to %s",
   "command.lotrextended.fellowship.pvp": "pvp",
   "command.lotrextended.fellowship.renamed": "Successfully renamed fellowship: %s to %s",
+  "command.lotrextended.fellowshipmessage.message": "[%1$s] %2$s: %3$s",
   "command.lotrextended.generic_error.only_player": "This command can only be run by a player",
   "command.lotrextended.info.bane_progress": "Bane Progress (for item in your main hand):",
   "command.lotrextended.info.listPatches": "Injected patches:",

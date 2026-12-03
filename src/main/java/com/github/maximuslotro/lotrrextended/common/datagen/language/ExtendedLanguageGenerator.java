@@ -813,6 +813,7 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("command.lotrextended.fellowship.data.admins", "Admins: ");
 		addD("command.lotrextended.fellowship.data.members", "Members: ");
 		addD("command.lotrextended.fellowship.changecolor", "Faction color updated!");
+		addD("command.lotrextended.fellowshipmessage.message", "[%1$s] %2$s: %3$s");
 		// config command
 		addD("command.lotrextended.config.cant", "can only be edited in server config while server is off!");
 		addD("command.lotrextended.config.current_value", "Current %1$s value: %2$s");
