@@ -19,7 +19,6 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Hand;
 import net.minecraft.util.text.ITextComponent;
-import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.util.text.TranslationTextComponent;
 
@@ -51,7 +50,7 @@ public class ExtendedModifierCommand {
 
 	public static int modifyModifiers(CommandSource source, String enchantName, boolean add) {
 		if (!ExtendedServerConfig.enableExtendedModifiers.get() && ExtendedServerConfig.removeExtendedModifiers.get()) {
-			source.sendFailure(new StringTextComponent("Modifiers are disabled"));
+			source.sendFailure(new TranslationTextComponent("command.lotrextended.modifiers.disabled"));
 			return 0;
 		}
 		if (!ExtendedModifiers.MODIFIER_MAP.containsKey(enchantName)) {
@@ -128,7 +127,7 @@ public class ExtendedModifierCommand {
 			return 0;
 		}
 		if (!ExtendedServerConfig.enableExtendedModifiers.get() && ExtendedServerConfig.removeExtendedModifiers.get()) {
-			source.sendFailure(new StringTextComponent("Modifiers are disabled"));
+			source.sendFailure(new TranslationTextComponent("command.lotrextended.modifiers.disabled"));
 			return 0;
 		}
 		ItemStack stack = ((PlayerEntity) source.getEntity()).getItemInHand(Hand.MAIN_HAND);
@@ -137,7 +136,7 @@ public class ExtendedModifierCommand {
 			source.sendSuccess(new TranslationTextComponent("command.lotrextended.enchant.generated"), true);
 			return Command.SINGLE_SUCCESS;
 		}
-		source.sendFailure(new StringTextComponent("Item not applicable for Modifiers"));
+		source.sendFailure(new TranslationTextComponent("command.lotrextended.modifiers.not_applicable"));
 		return 0;
 	}
 }
