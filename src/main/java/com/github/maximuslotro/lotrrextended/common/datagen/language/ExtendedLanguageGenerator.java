@@ -608,7 +608,27 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		// Chisels
 		addD("gui.lotrextended.chisel.moon", "Moon Runes");
 
-		//Extended containers
+		// item names for base gear
+		addD("item.lotrextended.base_gear.chestplate", "Base Chestplate");
+		addD("item.lotrextended.base_gear.helmet", "Base Helmet");
+		addD("item.lotrextended.base_gear.leggings", "Base Leggings");
+		addD("item.lotrextended.base_gear.boots", "Base Boots");
+		addD("item.lotrextended.base_gear.weapon", "Base Melee Weapon");
+		addD("item.lotrextended.base_gear.weapon_ranged", "Base Ranged Weapon");
+		addD("item.lotrextended.base_gear.weapon_mounted", "Base Mounted Weapon");
+		addD("item.lotrextended.base_gear.weapon_idle", "Base Idle Weapon");
+		addD("item.lotrextended.base_gear.weapon_idle_mounted", "Base Idle Mounted Weapon");
+		addD("item.lotrextended.base_gear.shield", "Base Shield");
+		addD("item.lotrextended.base_gear.tool", "Base Tool");
+	
+		addCommandLocalizations();
+		addContainerLocalizations();
+		addDeathLocalizations();
+		addDisconnectLocalizations();
+		addModifierLocalizations();
+	}
+
+	public void addContainerLocalizations() {
 		addD("container.lotrextended.reed_basket", "Reed Basket");
 		addD("container.lotrextended.stone_chest", "Stone Chest");
 		addD("container.lotrextended.orc_barrel", "Orc Barrel");
@@ -625,21 +645,9 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("container.lotrextended.repair.info.modifier_maxed", "Modifier is maxed!");
 		addD("container.lotrextended.repair.info.invalid_material", "Invalid Material!");
 		addD("container.lotrextended.repair.info.missing_material", "Missing Materials!");
+	}
 
-		// item names for base gear
-		addD("item.lotrextended.base_gear.chestplate", "Base Chestplate");
-		addD("item.lotrextended.base_gear.helmet", "Base Helmet");
-		addD("item.lotrextended.base_gear.leggings", "Base Leggings");
-		addD("item.lotrextended.base_gear.boots", "Base Boots");
-		addD("item.lotrextended.base_gear.weapon", "Base Melee Weapon");
-		addD("item.lotrextended.base_gear.weapon_ranged", "Base Ranged Weapon");
-		addD("item.lotrextended.base_gear.weapon_mounted", "Base Mounted Weapon");
-		addD("item.lotrextended.base_gear.weapon_idle", "Base Idle Weapon");
-		addD("item.lotrextended.base_gear.weapon_idle_mounted", "Base Idle Mounted Weapon");
-		addD("item.lotrextended.base_gear.shield", "Base Shield");
-		addD("item.lotrextended.base_gear.tool", "Base Tool");
-
-		// custom enchantments
+	public void addModifierLocalizations() {
 		addD("enchant.lotrextended.baneorc", "Orcbane");
 		addD("enchant.lotrextended.baneorc.race", "Orcs");
 		addD("enchant.lotrextended.banedwarf", "Dwarfbane");
@@ -743,16 +751,11 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("enchant.lotrextended.toughness.two", "Thick");
 		addD("enchant.lotrextended.toughness.three", "Unwavering");
 		addD("enchant.lotrextended.toughness.disc", "toughness");
-
 		addD("enchant.lotrextended.draw_speed.slow_one", "Heavy");
 		addD("enchant.lotrextended.draw_speed.one", "Light");
 		addD("enchant.lotrextended.draw_speed.two", "Brisk");
 		addD("enchant.lotrextended.draw_speed.three", "Breakneck");
 		addD("enchant.lotrextended.draw_speed.disc", "nominal draw time");
-	
-		addCommandLocalizations();
-		addDeathLocalizations();
-		addDisconnectLocalizations();
 	}
 
 	public void addDeathLocalizations() {

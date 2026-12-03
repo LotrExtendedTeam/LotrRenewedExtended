@@ -28,7 +28,7 @@ public class ExtendedDeleteChunkCommand {
 			.then(Commands.literal("undelete_chunk")
 					.then(Commands.argument("position", Vec3Argument.vec3())
 					.executes(context -> undeleteChunk(context.getSource(), context.getSource().getLevel(), Vec3Argument.getVec3(context, "position")))))
-			.then(Commands.literal("delete_area")
+			.then(Commands.literal("undelete_area")
 				.then(Commands.argument("position1", Vec3Argument.vec3())
 					.then(Commands.argument("position2", Vec3Argument.vec3())
 						.executes(context -> undeleteArea(context.getSource(), context.getSource().getLevel(), Vec3Argument.getVec3(context, "position1"), Vec3Argument.getVec3(context, "position2"))))))
