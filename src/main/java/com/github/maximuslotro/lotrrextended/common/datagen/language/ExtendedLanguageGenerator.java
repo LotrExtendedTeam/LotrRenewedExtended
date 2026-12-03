@@ -607,104 +607,6 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.branding_iron.named", "Branded Name: %s");
 		// Chisels
 		addD("gui.lotrextended.chisel.moon", "Moon Runes");
-		// Generic command strings
-		addD("command.lotrextended.generic_error.only_player", "This command can only be run by a player");
-
-		// Command strings
-		addD("command.lotrextended.info.listPatches", "Injected patches:");
-		addD("command.lotrextended.info.bane_progress", "Bane Progress (for item in your main hand):");
-		addD("command.lotrextended.info.server_timeUntilTrader", "Server timeUntilTrader: ");
-		addD("command.lotrextended.info.your_trader_cooldown", "Your trader cooldown (seconds): ");
-		addD("command.lotrextended.info.your_bandit_cooldown", "Your Bandit Spawn Attempt Cooldown (seconds): ");
-		addD("command.lotrextended.fellowship.error", "Fellowship does not exist or you are missing permissions!");
-		addD("command.lotrextended.fellowship.error.noexists", "No fellowship by that name exists!");
-		addD("command.lotrextended.fellowship.error.exists", "Fellowship with the name [%s] already exists!");
-		addD("command.lotrextended.fellowship.error.ownercant", "Owners can't leave Fellowships! You must disband or transfer ownership to leave!");
-		addD("command.lotrextended.fellowship.notexists", "No fellowship by that name exists!");
-		addD("command.lotrextended.fellowship.player.added", "Added %s to the fellowship");
-		addD("command.lotrextended.fellowship.player.removed", "Removed %s from the fellowship");
-		addD("command.lotrextended.fellowship.player.invited", "Invited %s to the fellowship");
-		addD("command.lotrextended.fellowship.player.setowner", "Transfered ownership of the fellowship to %s");
-		addD("command.lotrextended.fellowship.client.invite.recieved", "You have recieved a fellowship invite!");
-		addD("command.lotrextended.fellowship.client.invite.rejected", "You have rejected a fellowship invite!");
-		addD("command.lotrextended.fellowship.client.invite.accepted", "You have accepted a fellowship invite!");
-		addD("command.lotrextended.fellowship.client.admin.added", "You been promoted to fellowship admin in %s");
-		addD("command.lotrextended.fellowship.client.admin.removed", "You been demoted from fellowship admin in %s");
-		addD("command.lotrextended.fellowship.client.removed", "You been removed from the fellowship %s");
-		addD("command.lotrextended.fellowship.client.transfered", "You have been transfered ownership of the fellowship %s");
-		addD("command.lotrextended.fellowship.client.created", "Fellowship created!");
-		addD("command.lotrextended.fellowship.client.leave", "You have left the fellowship");
-		addD("command.lotrextended.fellowship.client.disbanded", "The fellowship %s has been disbanded");
-		addD("command.lotrextended.fellowship.icon.set", "Fellowship icon set");
-		addD("command.lotrextended.fellowship.icon.removed", "Fellowship icon reset!");
-		addD("command.lotrextended.fellowship.disband", "Fellowship disbanded");
-		addD("command.lotrextended.fellowship.disband.error", "Failed to disbanded the fellowship!");
-		addD("command.lotrextended.fellowship.acceptinvite.error", "Invalid invite!");
-		addD("command.lotrextended.fellowship.admin.added", "Added fellowship admin: %s");
-		addD("command.lotrextended.fellowship.admin.removed", "Removed fellowship admin: %s");
-		addD("command.lotrextended.fellowship.renamed", "Successfully renamed fellowship: %s to %s");
-		addD("command.lotrextended.fellowship.pvp", "pvp");
-		addD("command.lotrextended.fellowship.hiredunitff", "hired unit friendly fire");
-		addD("command.lotrextended.fellowship.maplocation", "Fellowship map location is now");
-		addD("command.lotrextended.fellowship.left", "You have left %s");
-		addD("command.lotrextended.fellowship.list", "Joined Fellowships: %s");
-		addD("command.lotrextended.fellowship.data.name", "Fellowship Name: ");
-		addD("command.lotrextended.fellowship.data.pvp", "PVP: ");
-		addD("command.lotrextended.fellowship.data.hupvp", "Hired Units PVP: ");
-		addD("command.lotrextended.fellowship.data.maploc", "MapLoccation: ");
-		addD("command.lotrextended.fellowship.data.icon", "Icon: ");
-		addD("command.lotrextended.fellowship.data.owner", "Owner: ");
-		addD("command.lotrextended.fellowship.data.admins", "Admins: ");
-		addD("command.lotrextended.fellowship.data.members", "Members: ");
-		addD("command.lotrextended.fellowship.changecolor", "Faction color updated!");
-
-		//Config Command Values
-		addD("command.lotrextended.config.cant", "can only be edited in server config while server is off!");
-		addD("command.lotrextended.config.current_value", "Current %1$s value: %2$s");
-
-		//Version strings
-		addD("command.lotrextended.version.left", "A new version");
-		addD("command.lotrextended.version.right", "was found");
-
-		//Enchant Command Values
-		addD("command.lotrextended.enchant.only_one_bane", "Only one bane can be applied to a weapon.");
-		addD("command.lotrextended.enchant.no_present_modifiers", "Your item does not have any modifiers.");
-		addD("command.lotrextended.enchant.modifier_invalid", "Invalid modifier: %s.");
-		addD("command.lotrextended.enchant.modifier_cant_item", "%s can not be applied to this item.");
-		addD("command.lotrextended.enchant.modifier_duplicate", "Your item already contains that modifier.");
-		addD("command.lotrextended.enchant.modifier_missing", "Your item does not have that modifier.");
-		addD("command.lotrextended.enchant.modifier_removed_all", "All modifiers removed from %s.");
-		addD("command.lotrextended.enchant.modifier_added", "%s added to %s.");
-		addD("command.lotrextended.enchant.modifier_removed", "%s removed from %s.");
-		addD("command.lotrextended.enchant.modifier_cant_modifier", "%s can not be applied as there is a conflicting modifier.");
-		addD("command.lotrextended.enchant.generated", "Generated random modifiers.");
-
-		// Trigger Commands
-		addD("command.lotrextended.trigger.trader.success", "Attempt to spawn wandering trader at %s was successful.");
-		addD("command.lotrextended.trigger.trader.failure", "Attempt to spawn wandering trader at %s was unsuccessful.");
-		addD("command.lotrextended.trigger.bandit.success", "Attempt to spawn bandit at %s was successful.");
-		addD("command.lotrextended.trigger.bandit.failure", "Attempt to spawn bandit at %s was unsuccessful.");
-		addD("command.lotrextended.trigger.invasion.success", "An invasion was successfully spawned near %s.");
-		addD("command.lotrextended.trigger.invasion.failure", "Could not find an invasion to spawn near %s.");
-
-		// Conquest command
-		addD("command.lotrextended.seen.rate.get", "Global conquest rate is %1$s");
-		addD("command.lotrextended.conquest.rate.set", "Set global conquest rate to %1$s");
-		addD("command.lotrextended.conquest.rate.get", "Global conquest rate is %1$s");
-		addD("command.lotrextended.conquest.scale.get", "Conquest grid scale is %1$s, which is %2$s map pixels across");
-		addD("command.lotrextended.conquest.scale.set", "Set conquest grid scale to %1$s, which is %2$s map pixels across");
-		addD("command.lotrextended.conquest.clear", "Cleared all conquest");
-		addD("command.lotrextended.conquest.get", "%1$s has %2$s conquest strength at %3$s");
-		addD("command.lotrextended.conquest.get.failure", "No %1$s conquest present at %2$s");
-		addD("command.lotrextended.conquest.modify.set", "Set %1$s conquest strength to %2$s at %3$s");
-		addD("command.lotrextended.conquest.modify.add", "Added %1$s to %2$s conquest strength at %3$s");
-		addD("command.lotrextended.conquest.toggle", "%s conquest");
-
-		// Player time commands
-		addD("command.lotrextended.seen.joined", "%1$s first joined on %2$s");
-		addD("command.lotrextended.seen.online", "%1$s is currently online");
-		addD("command.lotrextended.seen.never", "%1$s has never logged out");
-		addD("command.lotrextended.seen.last", "%1$s was last seen %2$s");
 
 		//Extended containers
 		addD("container.lotrextended.reed_basket", "Reed Basket");
@@ -847,12 +749,123 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("enchant.lotrextended.draw_speed.two", "Brisk");
 		addD("enchant.lotrextended.draw_speed.three", "Breakneck");
 		addD("enchant.lotrextended.draw_speed.disc", "nominal draw time");
+	
+		addCommandLocalizations();
+		addDeathLocalizations();
+		addDisconnectLocalizations();
+	}
 
-		//Damage types
+	public void addDeathLocalizations() {
 		addD("death.attack.lotrextended.thrownaxe", "%1$s was precision-axed by %2$s");
 		addD("death.attack.lotrextended.thrownaxe.item", "%1$s was precision-axed by %2$s using %3$s");
 		addD("death.attack.lotrextended.poison_drink", "%1$s drank the wrong drink");
 		addD("death.attack.lotrextended.poison_drink.player", "%1$s drank the wrong drink whilst fighting %2$s");
+	}
+
+	public void addCommandLocalizations() {
+		// Generic command
+		addD("command.lotrextended.generic_error.only_player", "This command can only be run by a player");
+		// Info command
+		addD("command.lotrextended.info.listPatches", "Injected patches:");
+		addD("command.lotrextended.info.bane_progress", "Bane Progress (for item in your main hand):");
+		addD("command.lotrextended.info.server_timeUntilTrader", "Server timeUntilTrader: ");
+		addD("command.lotrextended.info.your_trader_cooldown", "Your trader cooldown (seconds): ");
+		addD("command.lotrextended.info.your_bandit_cooldown", "Your Bandit Spawn Attempt Cooldown (seconds): ");
+		// Fellowship command
+		addD("command.lotrextended.fellowship.error", "Fellowship does not exist or you are missing permissions!");
+		addD("command.lotrextended.fellowship.error.noexists", "No fellowship by that name exists!");
+		addD("command.lotrextended.fellowship.error.exists", "Fellowship with the name [%s] already exists!");
+		addD("command.lotrextended.fellowship.error.ownercant", "Owners can't leave Fellowships! You must disband or transfer ownership to leave!");
+		addD("command.lotrextended.fellowship.notexists", "No fellowship by that name exists!");
+		addD("command.lotrextended.fellowship.player.added", "Added %s to the fellowship");
+		addD("command.lotrextended.fellowship.player.removed", "Removed %s from the fellowship");
+		addD("command.lotrextended.fellowship.player.invited", "Invited %s to the fellowship");
+		addD("command.lotrextended.fellowship.player.setowner", "Transfered ownership of the fellowship to %s");
+		addD("command.lotrextended.fellowship.client.invite.recieved", "You have recieved a fellowship invite!");
+		addD("command.lotrextended.fellowship.client.invite.rejected", "You have rejected a fellowship invite!");
+		addD("command.lotrextended.fellowship.client.invite.accepted", "You have accepted a fellowship invite!");
+		addD("command.lotrextended.fellowship.client.admin.added", "You been promoted to fellowship admin in %s");
+		addD("command.lotrextended.fellowship.client.admin.removed", "You been demoted from fellowship admin in %s");
+		addD("command.lotrextended.fellowship.client.removed", "You been removed from the fellowship %s");
+		addD("command.lotrextended.fellowship.client.transfered", "You have been transfered ownership of the fellowship %s");
+		addD("command.lotrextended.fellowship.client.created", "Fellowship created!");
+		addD("command.lotrextended.fellowship.client.leave", "You have left the fellowship");
+		addD("command.lotrextended.fellowship.client.disbanded", "The fellowship %s has been disbanded");
+		addD("command.lotrextended.fellowship.icon.set", "Fellowship icon set");
+		addD("command.lotrextended.fellowship.icon.removed", "Fellowship icon reset!");
+		addD("command.lotrextended.fellowship.disband", "Fellowship disbanded");
+		addD("command.lotrextended.fellowship.disband.error", "Failed to disbanded the fellowship!");
+		addD("command.lotrextended.fellowship.acceptinvite.error", "Invalid invite!");
+		addD("command.lotrextended.fellowship.admin.added", "Added fellowship admin: %s");
+		addD("command.lotrextended.fellowship.admin.removed", "Removed fellowship admin: %s");
+		addD("command.lotrextended.fellowship.renamed", "Successfully renamed fellowship: %s to %s");
+		addD("command.lotrextended.fellowship.pvp", "pvp");
+		addD("command.lotrextended.fellowship.hiredunitff", "hired unit friendly fire");
+		addD("command.lotrextended.fellowship.maplocation", "Fellowship map location is now");
+		addD("command.lotrextended.fellowship.left", "You have left %s");
+		addD("command.lotrextended.fellowship.list", "Joined Fellowships: %s");
+		addD("command.lotrextended.fellowship.data.name", "Fellowship Name: ");
+		addD("command.lotrextended.fellowship.data.pvp", "PVP: ");
+		addD("command.lotrextended.fellowship.data.hupvp", "Hired Units PVP: ");
+		addD("command.lotrextended.fellowship.data.maploc", "MapLoccation: ");
+		addD("command.lotrextended.fellowship.data.icon", "Icon: ");
+		addD("command.lotrextended.fellowship.data.owner", "Owner: ");
+		addD("command.lotrextended.fellowship.data.admins", "Admins: ");
+		addD("command.lotrextended.fellowship.data.members", "Members: ");
+		addD("command.lotrextended.fellowship.changecolor", "Faction color updated!");
+		// config command
+		addD("command.lotrextended.config.cant", "can only be edited in server config while server is off!");
+		addD("command.lotrextended.config.current_value", "Current %1$s value: %2$s");
+		//Version strings
+		addD("command.lotrextended.version.left", "A new version");
+		addD("command.lotrextended.version.right", "was found");
+		// Modifier command
+		addD("command.lotrextended.enchant.only_one_bane", "Only one bane can be applied to a weapon.");
+		addD("command.lotrextended.enchant.no_present_modifiers", "Your item does not have any modifiers.");
+		addD("command.lotrextended.enchant.modifier_invalid", "Invalid modifier: %s.");
+		addD("command.lotrextended.enchant.modifier_cant_item", "%s can not be applied to this item.");
+		addD("command.lotrextended.enchant.modifier_duplicate", "Your item already contains that modifier.");
+		addD("command.lotrextended.enchant.modifier_missing", "Your item does not have that modifier.");
+		addD("command.lotrextended.enchant.modifier_removed_all", "All modifiers removed from %s.");
+		addD("command.lotrextended.enchant.modifier_added", "%s added to %s.");
+		addD("command.lotrextended.enchant.modifier_removed", "%s removed from %s.");
+		addD("command.lotrextended.enchant.modifier_cant_modifier", "%s can not be applied as there is a conflicting modifier.");
+		addD("command.lotrextended.enchant.generated", "Generated random modifiers.");
+		addD("command.lotrextended.modifiers.disabled", "Modifiers are disabled");
+		addD("command.lotrextended.modifiers.not_applicable", "Item not applicable for modifiers");
+		// Trigger command
+		addD("command.lotrextended.trigger.trader.success", "Attempt to spawn wandering trader at %s was successful.");
+		addD("command.lotrextended.trigger.trader.failure", "Attempt to spawn wandering trader at %s was unsuccessful.");
+		addD("command.lotrextended.trigger.bandit.success", "Attempt to spawn bandit at %s was successful.");
+		addD("command.lotrextended.trigger.bandit.failure", "Attempt to spawn bandit at %s was unsuccessful.");
+		addD("command.lotrextended.trigger.invasion.success", "An invasion was successfully spawned near %s.");
+		addD("command.lotrextended.trigger.invasion.failure", "Could not find an invasion to spawn near %s.");
+		// Conquest command
+		addD("command.lotrextended.seen.rate.get", "Global conquest rate is %1$s");
+		addD("command.lotrextended.conquest.rate.set", "Set global conquest rate to %1$s");
+		addD("command.lotrextended.conquest.rate.get", "Global conquest rate is %1$s");
+		addD("command.lotrextended.conquest.scale.get", "Conquest grid scale is %1$s, which is %2$s map pixels across");
+		addD("command.lotrextended.conquest.scale.set", "Set conquest grid scale to %1$s, which is %2$s map pixels across");
+		addD("command.lotrextended.conquest.clear", "Cleared all conquest");
+		addD("command.lotrextended.conquest.get", "%1$s has %2$s conquest strength at %3$s");
+		addD("command.lotrextended.conquest.get.failure", "No %1$s conquest present at %2$s");
+		addD("command.lotrextended.conquest.modify.set", "Set %1$s conquest strength to %2$s at %3$s");
+		addD("command.lotrextended.conquest.modify.add", "Added %1$s to %2$s conquest strength at %3$s");
+		addD("command.lotrextended.conquest.toggle", "%s conquest");
+		// Player time command
+		addD("command.lotrextended.seen.joined", "%1$s first joined on %2$s");
+		addD("command.lotrextended.seen.online", "%1$s is currently online");
+		addD("command.lotrextended.seen.never", "%1$s has never logged out");
+		addD("command.lotrextended.seen.last", "%1$s was last seen %2$s");
+		// Prune World command
+		addD("command.lotrextended.prune.starting", "Started world pruning...");
+		addD("command.lotrextended.prune.running", "Prune already running");
+		addD("command.lotrextended.prune.canceled", "Canceled world prune");
+	}
+
+	public void addDisconnectLocalizations() {
+		addD("multiplayer.disconnect.lotrextended.pruning.start", "World prune is starting");
+		addD("multiplayer.disconnect.lotrextended.pruning.progress", "Server prune in progress");
 	}
 
 	@Override
