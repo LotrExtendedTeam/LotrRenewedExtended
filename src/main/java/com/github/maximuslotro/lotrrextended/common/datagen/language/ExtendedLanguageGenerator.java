@@ -857,6 +857,14 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("command.lotrextended.seen.online", "%1$s is currently online");
 		addD("command.lotrextended.seen.never", "%1$s has never logged out");
 		addD("command.lotrextended.seen.last", "%1$s was last seen %2$s");
+		// Chunk Delete command
+		addD("command.lotrextended.chunk_delete.delete", "Chunk %s queued for deletion");
+		addD("command.lotrextended.chunk_delete.delete_area", "Queued %s chunks for deletion");
+		addD("command.lotrextended.chunk_delete.undelete", "Chunk %s saved from deletion");
+		addD("command.lotrextended.chunk_delete.undelete.error", "Chunk %s is not queued for deletion");
+		addD("command.lotrextended.chunk_delete.undelete_area", "Removed %s chunks from deletion");
+		addD("command.lotrextended.chunk_delete.undelete_area.error", "No chunks in area queued for deletion");
+		addD("command.lotrextended.chunk_delete.save", "Confirmed %s chunks for deletion on next restart");
 		// Prune World command
 		addD("command.lotrextended.prune.starting", "Started world pruning...");
 		addD("command.lotrextended.prune.running", "Prune already running");

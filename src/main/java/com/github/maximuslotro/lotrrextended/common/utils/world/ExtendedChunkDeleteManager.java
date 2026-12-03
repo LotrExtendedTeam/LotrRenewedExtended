@@ -65,6 +65,16 @@ public class ExtendedChunkDeleteManager {
 		return queued == null ? new HashSet<>() : new HashSet<>(queued);
 	}
 
+	public static int getTotalQueuedChunks() {
+		int total = 0;
+		for (List<ChunkPos> queued : chunkDeleteMap.values()) {
+			if (queued != null) {
+				total += queued.size();
+			}
+		}
+		return total;
+	}
+
 	public static void onWorldStart(MinecraftServer pServer){
 		File queueFile = getDefaultQueueFile(pServer);
 		loadQueue(queueFile);
