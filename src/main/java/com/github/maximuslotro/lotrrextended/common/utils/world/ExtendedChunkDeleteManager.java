@@ -108,13 +108,13 @@ public class ExtendedChunkDeleteManager {
 
 	public static long deleteChunk(MinecraftServer pServer, ResourceLocation pDimension, ChunkPos pPos) {
 		File regionFolder = getRegionFolderForWorld(pServer, pDimension);
-		File regionFilePath = ExtendedDeleatableRegionFile.getRegionFilePath(regionFolder, pPos);
+		File regionFilePath = ExtendedDeletableRegionFile.getRegionFilePath(regionFolder, pPos);
 
 		if(!Files.exists(regionFilePath.toPath())) {
 			ExtendedLog.warn("Region file does not exist: {}", regionFilePath.getName());
 			return 0L;
 		}
-		try(ExtendedDeleatableRegionFile regionFile = new ExtendedDeleatableRegionFile(regionFilePath, regionFolder, false)) {
+		try(ExtendedDeletableRegionFile regionFile = new ExtendedDeletableRegionFile(regionFilePath, regionFolder, false)) {
 			if(!regionFile.hasChunk(pPos)) {
 				ExtendedLog.warn("Chunk {} does not exist in region storage.", pPos.toString());
 				return 0;

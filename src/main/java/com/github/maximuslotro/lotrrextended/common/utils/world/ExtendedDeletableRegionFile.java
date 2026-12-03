@@ -19,7 +19,7 @@ import org.apache.logging.log4j.Logger;
 /**
  * Modified version of {@link RegionFile} to support deleting chunks
  */
-public class ExtendedDeleatableRegionFile implements AutoCloseable {
+public class ExtendedDeletableRegionFile implements AutoCloseable {
 	private static final Logger LOGGER = LogManager.getLogger();
 	private static final ByteBuffer PADDING_BUFFER = ByteBuffer.allocateDirect(1);
 	private final FileChannel file;
@@ -29,11 +29,11 @@ public class ExtendedDeleatableRegionFile implements AutoCloseable {
 	private final IntBuffer timestamps;
 	protected final RegionBitmap usedSectors = new RegionBitmap();
 
-	public ExtendedDeleatableRegionFile(File pRegionFile, File pContainingFolder, boolean pSync) throws IOException {
+	public ExtendedDeletableRegionFile(File pRegionFile, File pContainingFolder, boolean pSync) throws IOException {
 		this(pRegionFile.toPath(), pContainingFolder.toPath(), pSync);
 	}
 
-	public ExtendedDeleatableRegionFile(Path pRegionFile, Path pContainingFolder, boolean pSync) throws IOException {
+	public ExtendedDeletableRegionFile(Path pRegionFile, Path pContainingFolder, boolean pSync) throws IOException {
 		if (!Files.isDirectory(pContainingFolder)) {
 			throw new IllegalArgumentException("Expected directory, got " + pContainingFolder.toAbsolutePath());
 		} else {

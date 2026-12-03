@@ -133,7 +133,7 @@ public class ExtendedModifierCommand {
 		ItemStack stack = ((PlayerEntity) source.getEntity()).getItemInHand(Hand.MAIN_HAND);
 		if(stack.isDamageableItem()) {
 			ExtendedModifierUtils.generateItemModifiersTagged(source.getEntity().random, stack, false, false);
-			source.sendSuccess(new TranslationTextComponent("command.lotrextended.modifiers.disabled"), true);
+			source.sendSuccess(new TranslationTextComponent("command.lotrextended.enchant.generated"), true);
 			return Command.SINGLE_SUCCESS;
 		}
 		source.sendFailure(new TranslationTextComponent("command.lotrextended.modifiers.not_applicable"));
