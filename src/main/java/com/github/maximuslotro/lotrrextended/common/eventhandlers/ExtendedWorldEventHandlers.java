@@ -219,14 +219,12 @@ public class ExtendedWorldEventHandlers {
 	@SubscribeEvent
 	public static void handleLivingDamage$Extended(LivingDamageEvent event) {
 		if(ExtendedServerConfig.enableStaffServer.get() && event.getEntityLiving() instanceof ServerPlayerEntity) {
+			ServerPlayerEntity damagedPlayer = (ServerPlayerEntity) event.getEntityLiving();
 			PlayerEntity sourcePlayer = event.getSource().getEntity()!=null && event.getSource().getEntity() instanceof PlayerEntity ? (PlayerEntity)event.getSource().getEntity() : null;
-			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), sourcePlayer, true, true, false)) {
+			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(damagedPlayer.getLevel(), damagedPlayer.blockPosition(), sourcePlayer, true, true, false)) {
 				event.setCanceled(true);
 				return;
-			}
-		}
-		if(ExtendedServerConfig.enableStaffServer.get() && event.getEntityLiving() instanceof ServerPlayerEntity) {
-			if(ExtendedServerProtectionManager.isProtected(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), ((ServerPlayerEntity)event.getSource().getEntity()))) {
+			}else if(ExtendedServerProtectionManager.isProtected(damagedPlayer.getLevel(), damagedPlayer.blockPosition(), sourcePlayer)) {
 				event.setCanceled(true);
 				return;
 			}
