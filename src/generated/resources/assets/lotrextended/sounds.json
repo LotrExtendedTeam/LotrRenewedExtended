@@ -401,5 +401,11 @@
       "lotrextended:entity/hedgehog/hurt3",
       "lotrextended:entity/hedgehog/hurt4"
     ]
+  },
+  "item.pocket_match.use": {
+    "subtitle": "subtitles.lotrextended.item.pocket_match.use",
+    "sounds": [
+      "fire/ignite"
+    ]
   }
 }

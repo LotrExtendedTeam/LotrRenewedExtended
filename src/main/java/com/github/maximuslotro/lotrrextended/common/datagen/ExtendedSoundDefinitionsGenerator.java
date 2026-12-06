@@ -75,6 +75,8 @@ public class ExtendedSoundDefinitionsGenerator extends SoundDefinitionsProvider{
 		add(ExtendedSounds.HEDGEHOG_DEATH, createMultipleSameWeight(ExtendedSounds.HEDGEHOG_DEATH, 2, true));
 		//add(ExtendedSounds.HEDGEHOG_EAT, createMultipleSameWeight(ExtendedSounds.HEDGEHOG_EAT, 3, true));
 		add(ExtendedSounds.HEDGEHOG_HURT, createMultipleSameWeight(ExtendedSounds.HEDGEHOG_HURT, 4, true));
+		
+		add(ExtendedSounds.MATCH_USE, createCustomPathSound(ExtendedSounds.MATCH_USE, new ResourceLocation("fire/ignite")));
 	}
 
 	public static SoundDefinition createSimple(RegistryObject<SoundEvent> sound) {

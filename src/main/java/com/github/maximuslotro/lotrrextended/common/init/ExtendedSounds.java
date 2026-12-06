@@ -62,6 +62,7 @@ public class ExtendedSounds {
 		if(DatagenModLoader.isRunningDataGen() && defaultName!=null) {
 			DataGenValueHolder.soundEventHolder.put("subtitles."+LotrExtendedMod.MODID+"."+name, defaultName);
 		}
+	public static final RegistryObject<SoundEvent> MATCH_USE = register("item.pocket_match.use", "Match Strikes");
 		return SOUNDS.register(name, () -> new SoundEvent(new ResourceLocation(LotrExtendedMod.MODID, name)));
 	}
 
