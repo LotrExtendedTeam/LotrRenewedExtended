@@ -141,7 +141,7 @@ public class ExtendedWorldEventHandlers {
 	public static void onPlayerLogin$Extended(PlayerEvent.PlayerLoggedInEvent event) {
 		if (ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE != null && !ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE.isFinished() 
 			&& !event.getPlayer().getUUID().equals(ExtendedWorldRegenEngineWatcher.ACTIVE_PLAYER)) {
-		    ((ServerPlayerEntity)event.getPlayer()).connection.disconnect(new StringTextComponent("Server pruning in progress"));
+		    ((ServerPlayerEntity)event.getPlayer()).connection.disconnect(new TranslationTextComponent("multiplayer.disconnect.lotrextended.pruning.progress"));
 		    return;
 		}
 		if (event.getPlayer() instanceof ServerPlayerEntity) {

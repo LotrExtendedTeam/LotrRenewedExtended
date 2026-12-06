@@ -133,17 +133,18 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 		return null;
 	}
 
+	@Deprecated // TODO re-write container handling
 	public Inventory getDisplayInventory() {
 		Inventory result = new Inventory(18);
 
-		int max = Math.min(getBuys().size(), 9);
+		int max = Math.min(getSells().size(), 9);
 		for (int i = 0; i < max; i++) {
-			result.setItem(i, getBuys().get(i).getStack());
+			result.setItem(i, getSells().get(i).getStack());
 		}
 
-		max = Math.min(getSells().size(), 9);
+		max = Math.min(getBuys().size(), 9);
 		for (int i = 0; i < max; i++) {
-			result.setItem(9 + i, getSells().get(i).getStack());
+			result.setItem(9 + i, getBuys().get(i).getStack());
 		}
 
 		return result;
