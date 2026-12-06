@@ -20,7 +20,7 @@ on:
         required: false
         type: string
       alpha_changes:
-        description: 'Alpha changelog (separate items with | or newlines; ignored for releases)'
+        description: 'Alpha changelog (separate items with | characters; ignored for releases)'
         required: false
         type: string
 
@@ -118,7 +118,7 @@ jobs:
               echo ">"
               echo "> - **Unstable & Subject to Change:** Features, mechanics, and content are incomplete and may change or break at any time."
               echo "> - **Do NOT Open Existing Worlds:** Always test on a brand-new world or a separate backup copy. Loading existing saves can cause world corruption or permanent data loss."
-              echo "> - **Report Issues:** Please report any bugs, crashes, or feedback on the [Issues](https://github.com/${REPO_SLUG}/issues) tracker."
+              echo "> - **Report Issues:** Please report any bugs, crashes, or feedback on our discord server."
               echo ""
               echo "### Changes in this Alpha"
               printf "%s" "$FORMATTED_CHANGES"
