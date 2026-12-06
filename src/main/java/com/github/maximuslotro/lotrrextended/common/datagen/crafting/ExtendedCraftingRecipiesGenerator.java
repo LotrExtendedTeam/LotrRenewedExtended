@@ -1973,9 +1973,9 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeStoneGrinderRecipe(consumer, ExtendedItems.TAURETHRIM_BRICK_STAIRS, ExtendedItems.CRACKED_TAURETHRIM_BRICK_STAIRS);
 		makeStoneGrinderRecipe(consumer, ExtendedItems.TAURETHRIM_BRICK_WALL, ExtendedItems.CRACKED_TAURETHRIM_BRICK_WALL);
 		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK, ExtendedItems.CRACKED_RED_ANGMAR_BRICK);
-		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_SLAB, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_STAIRS);
+		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_SLAB, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_SLAB);
 		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_STAIRS, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_STAIRS);
-		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_WALL, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_STAIRS);
+		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_WALL, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_WALL);
 	}
 
 	private void buildStonecutterRecipes(Consumer<IFinishedRecipe> consumer) {
