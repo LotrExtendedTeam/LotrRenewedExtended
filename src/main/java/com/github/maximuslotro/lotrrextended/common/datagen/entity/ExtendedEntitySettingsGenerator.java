@@ -150,7 +150,7 @@ public class ExtendedEntitySettingsGenerator extends ExtendedEntitySettingsProvi
 		make(LOTREntities.MORDOR_ORC.get(), FactionPointers.MORDOR).setBonus(1).setBank("mordor/orc").save(pConsumer);
 		make(LOTREntities.MORDOR_ORC_ARCHER.get(), FactionPointers.MORDOR).setBonus(1).setBank("mordor/orc").save(pConsumer);
 		make(LOTREntities.MORDOR_WARG.get(), FactionPointers.MORDOR).setBonus(2).save(pConsumer);
-		make(ExtendedEntities.MORDOR_ORC_COMMANDER.get(), FactionPointers.NEAR_HARAD).setBonus(5).setBankE("mordor/commander").save(pConsumer);
+		make(ExtendedEntities.MORDOR_ORC_COMMANDER.get(), FactionPointers.MORDOR).setBonus(5).setBankE("mordor/commander").save(pConsumer);
 		// Rohan
 		make(LOTREntities.ROHAN_MAN.get(), FactionPointers.ROHAN).setBonus(1).setBank("rohan/man").save(pConsumer);
 		make(LOTREntities.ROHIRRIM_BOWMAN.get(), FactionPointers.ROHAN).setBonus(2).setBank("rohan/warrior").save(pConsumer);
