@@ -157,10 +157,10 @@ public class ExtendedEntitySettingsGenerator extends ExtendedEntitySettingsProvi
 		make(LOTREntities.ROHIRRIM_WARRIOR.get(), FactionPointers.ROHAN).setBonus(2).setBank("rohan/warrior").save(pConsumer);
 		make(ExtendedEntities.ROHIRRIM_MARSHAL.get(), FactionPointers.ROHAN).setBonus(5).setBankE("rohan/marshal").save(pConsumer);
 		// Umbar
-		make(LOTREntities.UMBAR_MAN.get(), FactionPointers.ROHAN).setBonus(1).setBankE("near_harad/umbar/man").save(pConsumer);
-		make(LOTREntities.UMBAR_ARCHER.get(), FactionPointers.ROHAN).setBonus(2).setBankE("near_harad/umbar/soldier").save(pConsumer);
-		make(LOTREntities.UMBAR_SOLDIER.get(), FactionPointers.ROHAN).setBonus(2).setBankE("near_harad/umbar/soldier").save(pConsumer);
-		make(ExtendedEntities.UMBAR_CAPTAIN.get(), FactionPointers.ROHAN).setBonus(5).setBankE("near_harad/umbar/captain").save(pConsumer);
+		make(LOTREntities.UMBAR_MAN.get(), FactionPointers.NEAR_HARAD).setBonus(1).setBankE("near_harad/umbar/man").save(pConsumer);
+		make(LOTREntities.UMBAR_ARCHER.get(), FactionPointers.NEAR_HARAD).setBonus(2).setBankE("near_harad/umbar/soldier").save(pConsumer);
+		make(LOTREntities.UMBAR_SOLDIER.get(), FactionPointers.NEAR_HARAD).setBonus(2).setBankE("near_harad/umbar/soldier").save(pConsumer);
+		make(ExtendedEntities.UMBAR_CAPTAIN.get(), FactionPointers.NEAR_HARAD).setBonus(5).setBankE("near_harad/umbar/captain").save(pConsumer);
 		// Wood Elf
 		make(LOTREntities.WOOD_ELF.get(), FactionPointers.WOODLAND_REALM).setBonus(1).setBankE("woodland_realm/elf").save(pConsumer);
 		make(LOTREntities.WOOD_ELF_WARRIOR.get(), FactionPointers.WOODLAND_REALM).setBonus(2).setBankE("woodland_realm/warrior").save(pConsumer);
