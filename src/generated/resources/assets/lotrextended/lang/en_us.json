@@ -2998,7 +2998,7 @@
   "stat.lotrextended.traders_traded": "Times Traded With Traders",
   "subtitles.lotrextended.block.cheese_wheel.slice": "Cheese Wheel sliced",
   "subtitles.lotrextended.block.reed_basket.close": "Reed basket closes",
-  "subtitles.lotrextended.block.reed_basket.open": "Reed basket ppens",
+  "subtitles.lotrextended.block.reed_basket.open": "Reed basket opens",
   "subtitles.lotrextended.block.stone_chest.close": "Stone chest closes",
   "subtitles.lotrextended.block.stone_chest.open": "Stone chest opens",
   "subtitles.lotrextended.block.stone_grinder.grinding": "Stone Grinder grinds",
@@ -3021,6 +3021,7 @@
   "subtitles.lotrextended.entity.wight.spawn": "Wight spawns",
   "subtitles.lotrextended.event.trade": "Coins jingle",
   "subtitles.lotrextended.item.horn_blow": "Horn blows",
+  "subtitles.lotrextended.item.pocket_match.use": "Match Strikes",
   "tooltip.lotrextended.birdcage.held_bird": "Held bird: %s",
   "waypoint.lotrextended.uruk_highlands": "Uruk Highlands",
   "waypoint.lotrextended.uruk_highlands.lore": "These lands in the foothills of the Mountains once belonged to Rohan, but are now desolate and burnt by the servants of the White Hand."
