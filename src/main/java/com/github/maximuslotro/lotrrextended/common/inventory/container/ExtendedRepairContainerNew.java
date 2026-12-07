@@ -394,8 +394,9 @@ public class ExtendedRepairContainerNew extends Container {
 					}
 					/*************CHECK_TIER*******************/
 					// Use the lowest tier value if the modifier does not exist on the original item, so that the new item can override this lowest possible value.
+					boolean isUpgradable = mergingModifier.getModifierType().isUpgradable();
 					ExtendedModifier existingModifier = inputModifiers.stream()
-							.filter(m -> m.getModifierType() == mergingModifier.getModifierType())
+							.filter(m -> isUpgradable ? m.getModifierType() == mergingModifier.getModifierType() : m == mergingModifier)
 							.findFirst().orElse(ExtendedModifiers.UNKNOWN);// UNKNOWN's tier is 0 
 					int outputSlotLevel = 0;
 					// Split logic so a tier one modifier + unknown that defaults to lowest tier does trigger (slot1Level + 1)
@@ -409,8 +410,12 @@ public class ExtendedRepairContainerNew extends Container {
 							info("P4.3: Discarding invalid scroll tier modifier, rejecting");
 							break; // atomic merge rule
 						}
-						// If same then increase level, otherwise get the max of the two levels
-						outputSlotLevel = (slot0Level == slot1Level) ? slot1Level + 1 : Math.max(slot1Level, slot0Level);
+						if(!isUpgradable) {
+							outputSlotLevel = Math.max(slot0Level, slot1Level);
+						} else {
+							// If same then increase level, otherwise get the max of the two levels
+							outputSlotLevel = (slot0Level == slot1Level) ? slot1Level + 1 : Math.max(slot1Level, slot0Level);
+						}
 					}else {
 						outputSlotLevel = mergingModifier.getModifierTeir();
 					}
@@ -445,18 +450,24 @@ public class ExtendedRepairContainerNew extends Container {
 					}
 					/*************CHECK_MODIFIER_CAP***********/
 					// If modifier does not exist yet, and we are at max count, reject recipe
-					if (existingModifier.isUnknown() && mergingModifier.getRarity().countsTowardsLimit() && currentModifierCount >= 3) {
+					if(existingModifier.isUnknown() && mergingModifier.getRarity().countsTowardsLimit() && currentModifierCount >= 3) {
 						maximumModifiersReached = true;
 						info("P4.6: Rejecting to many modifers, rejecting");
 						break; // atomic merge rule
 					}
 					/*************GET_NEW_TIER*****************/
-					// Get the list of modifiers for this type
-					List<ExtendedModifier> list = ExtendedModifiers.MODIFIERS_BY_TYPE.get(mergingModifier.getModifierType());
-					// Find the modifier with the desired level
-					final int outputSlotLevelEffectiveFinal = outputSlotLevel;
-					ExtendedModifier result = list.stream().filter(m -> m.getModifierTeir() == outputSlotLevelEffectiveFinal).findFirst()
+					ExtendedModifier result;
+					if(!isUpgradable) {
+						result = mergingModifier;
+					} else {
+						// Get the list of modifiers for this type
+						List<ExtendedModifier> list = ExtendedModifiers.MODIFIERS_BY_TYPE.get(mergingModifier.getModifierType());
+						// Find the modifier with the desired level
+						final int outputSlotLevelEffectiveFinal = outputSlotLevel;
+						result = list.stream().filter(m -> m.getModifierTeir() == outputSlotLevelEffectiveFinal)
+							.findFirst()
 							.orElse(ExtendedModifiers.UNKNOWN); // fallback if no exact match
+					}
 					if(result.isUnknown()) {
 						info("P4.7: Found unknown modifer, rejecting");
 						// Should never happen because we checked tiers above, sanity check
