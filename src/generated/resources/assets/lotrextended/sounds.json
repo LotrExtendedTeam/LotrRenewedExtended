@@ -346,9 +346,9 @@
   "entity.boar.eat": {
     "subtitle": "subtitles.lotrextended.entity.boar.eat",
     "sounds": [
-      "lotrextended:entity/boar/chew1",
-      "lotrextended:entity/boar/chew2",
-      "lotrextended:entity/boar/chew3"
+      "lotrextended:entity/boar/eat1",
+      "lotrextended:entity/boar/eat2",
+      "lotrextended:entity/boar/eat3"
     ]
   },
   "entity.boar.hurt": {
@@ -363,7 +363,7 @@
       "mob/horse/jump"
     ]
   },
-  "entity.boar.footsteps": {
+  "entity.boar.step": {
     "subtitle": "subtitles.block.generic.footsteps",
     "sounds": [
       "lotrextended:entity/boar/step1",
