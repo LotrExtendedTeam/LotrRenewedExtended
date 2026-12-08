@@ -8,11 +8,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedCoinExchangeScreen;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 import lotr.client.gui.inv.PouchScreen;
 import lotr.common.inv.PouchContainer;
-import lotr.common.util.CoinUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 import net.minecraft.entity.player.PlayerInventory;
@@ -51,7 +51,7 @@ public abstract class MixinPouchScreen extends ContainerScreen<PouchContainer> {
 	protected void renderLabels(MatrixStack matStack, int mouseX, int mouseY, CallbackInfo ci) {
 		Minecraft mc = Minecraft.getInstance();
 
-		int chestAmount = CoinUtils.totalValueInInventory(menu.getPouchInventory());
+		int chestAmount = ExtendedCoinUtils.totalValueInInventory(menu.getPouchInventory());
 		if (chestAmount > 0) {
 			String chestStr = String.valueOf(chestAmount);
 			fill(matStack, 180, 14, 180 + 19 + mc.font.width(chestStr), 29, 0x99000000);
@@ -60,7 +60,7 @@ public abstract class MixinPouchScreen extends ContainerScreen<PouchContainer> {
 			blit(matStack, 179, 13, 176, 77, 18, 18);
 		}
 
-		int amount = CoinUtils.totalValueInPlayerInventory(mc.player.inventory);
+		int amount = ExtendedCoinUtils.totalValueInInventory(mc.player.inventory);
 		if (amount > 0) {
 			String amountStr = String.valueOf(amount);
 			fill(matStack, 180, 14 + 81, 180 + 19 + mc.font.width(amountStr), 29 + 81, 0x99000000);

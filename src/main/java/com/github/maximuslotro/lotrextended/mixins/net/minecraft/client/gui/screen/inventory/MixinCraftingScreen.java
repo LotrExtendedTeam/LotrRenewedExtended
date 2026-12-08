@@ -3,9 +3,9 @@ package com.github.maximuslotro.lotrextended.mixins.net.minecraft.client.gui.scr
 import org.spongepowered.asm.mixin.Mixin;
 
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedCoinExchangeScreen;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
-import lotr.common.util.CoinUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.recipebook.IRecipeShownListener;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
@@ -35,7 +35,7 @@ public abstract class MixinCraftingScreen extends ContainerScreen<WorkbenchConta
        super.renderLabels(p_230451_1_, p_230451_2_, p_230451_3_);
         Minecraft mc = Minecraft.getInstance();
 
-        int amount = CoinUtils.totalValueInPlayerInventory(mc.player.inventory);
+        int amount = ExtendedCoinUtils.totalValueInInventory(mc.player.inventory);
         if (amount > 0) {
             String amountStr = String.valueOf(amount);
             fill(p_230451_1_, 180, 14 + (4 * 18), 180 + 19 + mc.font.width(amountStr),

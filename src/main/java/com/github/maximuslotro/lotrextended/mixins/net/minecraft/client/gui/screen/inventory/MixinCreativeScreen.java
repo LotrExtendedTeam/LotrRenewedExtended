@@ -6,9 +6,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedCoinExchangeScreen;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
-import lotr.common.util.CoinUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.DisplayEffectsScreen;
 import net.minecraft.client.gui.screen.inventory.CreativeScreen;
@@ -38,7 +38,7 @@ public abstract class MixinCreativeScreen extends DisplayEffectsScreen<CreativeS
             CreativeScreen screen = (CreativeScreen) mc.screen;
 
             if (mc.player != null && screen.getSelectedTab() == 11) {
-                int amount = CoinUtils.totalValueInPlayerInventory(mc.player.inventory);
+                int amount = ExtendedCoinUtils.totalValueInInventory(mc.player.inventory);
                 if (amount == 0) return;
 
                 String amountStr = String.valueOf(amount);

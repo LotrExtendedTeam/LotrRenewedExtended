@@ -6,11 +6,11 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedCoinExchangeScreen;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
 import lotr.client.gui.inv.FactionCraftingScreen;
 import lotr.common.inv.FactionCraftingContainer;
-import lotr.common.util.CoinUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.inventory.ContainerScreen;
 import net.minecraft.entity.player.PlayerInventory;
@@ -45,7 +45,7 @@ public abstract class MixinFactionCraftingScreen extends ContainerScreen<Faction
 	protected void renderLabels(MatrixStack matStack, int x, int y, CallbackInfo ci) {
 		Minecraft mc = Minecraft.getInstance();
 
-		int amount = CoinUtils.totalValueInPlayerInventory(mc.player.inventory);
+		int amount = ExtendedCoinUtils.totalValueInInventory(mc.player.inventory);
 		if (amount > 0) {
 			String amountStr = String.valueOf(amount);
 			fill(matStack, 180, 14 + (4 * 18), 180 + 19 + mc.font.width(amountStr), 29 + (4 * 18), 0x99000000);

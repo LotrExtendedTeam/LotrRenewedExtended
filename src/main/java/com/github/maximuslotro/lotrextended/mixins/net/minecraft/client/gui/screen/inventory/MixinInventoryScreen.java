@@ -6,9 +6,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedCoinExchangeScreen;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
-import lotr.common.util.CoinUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.DisplayEffectsScreen;
 import net.minecraft.client.gui.recipebook.IRecipeShownListener;
@@ -35,7 +35,7 @@ public abstract class MixinInventoryScreen extends DisplayEffectsScreen<PlayerCo
     @Inject(method = "renderLabels", at = @At("TAIL"))
     protected void renderLabels(MatrixStack p_230451_1_, int p_230451_2_, int p_230451_3_, CallbackInfo info) {
         Minecraft mc = Minecraft.getInstance();
-            int amount = CoinUtils.totalValueInPlayerInventory(mc.player.inventory);
+            int amount = ExtendedCoinUtils.totalValueInInventory(mc.player.inventory);
             if (amount == 0) return;
 
             String amountStr = String.valueOf(amount);

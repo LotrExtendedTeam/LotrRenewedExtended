@@ -1,6 +1,7 @@
 package com.github.maximuslotro.lotrrextended.common.inventory.container;
 
-import lotr.common.util.CoinUtils;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
+
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.container.Slot;
@@ -51,7 +52,7 @@ public class ExtendedCoinExchangeSlots {
 
 		@Override
 		public boolean mayPlace(ItemStack stack) {
-			return CoinUtils.isValidCoin(stack);
+			return ExtendedCoinUtils.isValidCoin(stack);
 		}
 	}
 }
