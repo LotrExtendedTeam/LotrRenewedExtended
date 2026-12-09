@@ -3,7 +3,6 @@ package com.github.maximuslotro.lotrrextended.common.inventory.container;
 import java.util.List;
 
 import com.github.maximuslotro.lotrextended.api.registries.ExtendedCoinRegistry;
-import com.github.maximuslotro.lotrrextended.ExtendedLog;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedContainerTypes;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeSlots.ExtendedInputCoinSlot;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeSlots.ExtendedOutputCoinSlot;
@@ -131,16 +130,15 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		ItemStack inputStack = inputSlot.getItem();
 		// Check for valid input item during exchange
 		if(!trader.level.isClientSide() && ExtendedCoinUtils.isValidCoin(inputStack)) {
-			Item inputItem = inputStack.getItem();
-			if(!convertDown) {
-				Item higherCoin = getNextHigherCoin(inputItem);
-				if (higherCoin != null) {
-					converted = convertCurrencyUp(inputItem, higherCoin, false);
+			if(convertDown) {
+				Item lowerCoin = getNextLowerCoin(inputStack.getItem());
+				if(lowerCoin != null) {
+					converted = convertCurrencyDown(lowerCoin, false);
 				}
 			} else {
-				Item lowerCoin = getNextLowerCoin(inputItem);
-				if(lowerCoin != null) {
-					converted = convertCurrencyDown(inputItem, lowerCoin, false);
+				Item higherCoin = getNextHigherCoin(inputStack.getItem());
+				if (higherCoin != null) {
+					converted = convertCurrencyUp(higherCoin, false);
 				}
 			}
 			if(converted) {
@@ -160,93 +158,85 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		if(inputStack.isEmpty() || !ExtendedCoinUtils.isValidCoin(inputStack)) {
 			return;
 		}
-		Item inputItem = inputStack.getItem();
 		int inputCount = inputStack.getCount();
-		int inputValue = ExtendedCoinUtils.getValueFromItem(inputItem);
+		int inputValue = ExtendedCoinUtils.getValueFromItem(inputStack);
 		if(inputValue <= 0 || inputCount <= 0) {
 			return;
 		}
 
-		Item higherCoin = getNextHigherCoin(inputItem);
+		Item higherCoin = getNextHigherCoin(inputStack.getItem());
 		if(higherCoin != null) {
 			int higherValue = ExtendedCoinUtils.getValueFromItem(higherCoin);
 			if(higherValue > inputValue && inputCount >= (higherValue / inputValue)) {
-				convertCurrencyUp(inputItem, higherCoin, true);
+				convertCurrencyUp(higherCoin, true);
 			}
 		}
 
-		Item lowerCoin = getNextLowerCoin(inputItem);
+		Item lowerCoin = getNextLowerCoin(inputStack.getItem());
 		if(lowerCoin != null) {
 			int lowerValue = ExtendedCoinUtils.getValueFromItem(lowerCoin);
-			if(lowerValue > 0 && inputValue > lowerValue && (lowerCoin.getMaxStackSize() / (inputValue / lowerValue)) > 0) {
-				convertCurrencyDown(inputItem, lowerCoin, true);
+			if(lowerValue > 0 && lowerValue < inputValue) {
+				convertCurrencyDown(lowerCoin, true);
 			}
 		}
 	}
 
 	/**
 	 * Converts a higher denomination currency into a lower denomination currency
-	 * @param fromItem The Item to convert from
 	 * @param toItem The Item to convert to
 	 * @param virtual Should calculations only update the virtual slot
 	 * @return True if currency was converted
 	 * */
-	public boolean convertCurrencyDown(Item fromItem, Item toItem, boolean virtual){
-		int fromValue = ExtendedCoinUtils.getValueFromItem(fromItem);
+	public boolean convertCurrencyDown(Item toItem, boolean virtual){
+		ItemStack inputStack = inputSlot.getItem();
+		int fromValue = ExtendedCoinUtils.getValueFromItem(inputStack);
 		int toValue = ExtendedCoinUtils.getValueFromItem(toItem);
 		if(fromValue <= 0 || toValue <= 0 || fromValue <= toValue) {
 			return false;
 		}
 
 		int ratio = fromValue / toValue;
-		if(ratio <= 0) {
-			return false;
-		}
-		int maxStackSize = toItem.getMaxStackSize();
+		int maxStackSize = Math.max(1, new ItemStack(toItem).getMaxStackSize());
 		int maxHigherFromStackCap = maxStackSize / ratio;
 		if(maxHigherFromStackCap <= 0) {
+			// Even one coin can't be broken down
 			return false;
 		}
 
-		int inputCount = inputSlot.getItem().getCount();
-		int consumedHigher = Math.min(inputCount, maxHigherFromStackCap);
-		int newLowerCoins = consumedHigher * ratio;
+		int inputCount = inputStack.getCount();
+
+		if(!virtual) {
+			rightVisualOutputSlot.set(ItemStack.EMPTY);
+			leftVisualOutputSlot.set(ItemStack.EMPTY);
+		}
 
 		if(leftOutputSlot.getItem().isEmpty()) {
+			int consumedHigher = Math.min(inputCount, maxHigherFromStackCap);
+			int newLowerCoins = consumedHigher * ratio;
 			if(virtual) {
 				if(newLowerCoins > 0) {
 					leftVisualOutputSlot.set(new ItemStack(toItem, newLowerCoins));
 				}
 				return false;
-			} else {
-				rightVisualOutputSlot.set(ItemStack.EMPTY);
-				leftVisualOutputSlot.set(ItemStack.EMPTY);
 			}
 			if(newLowerCoins <= 0) {
 				return false;
 			}
 			leftOutputSlot.set(new ItemStack(toItem, newLowerCoins));
-			inputSlot.set(new ItemStack(fromItem, inputCount - consumedHigher));
+			inputStack.setCount(inputCount - consumedHigher);
+			inputSlot.set(inputStack);
 			return true;
-		}else {
-			if(virtual) {
-				return false;
-			} else {
-				rightVisualOutputSlot.set(ItemStack.EMPTY);
-				leftVisualOutputSlot.set(ItemStack.EMPTY);
-			}
-			if(ExtendedItemStackUtils.isSameItemStackItemAndTag(leftOutputSlot.getItem(), toItem)) {
-				int currentLowerCoinsCount = leftOutputSlot.getItem().getCount();
-				int roomInOutput = maxStackSize - currentLowerCoinsCount;
-				int maxHigherToRemove = Math.min(inputCount, roomInOutput / ratio);
+		}else if(!virtual) {
+			ItemStack existingOutput = leftOutputSlot.getItem();
+			if(!existingOutput.isEmpty() && existingOutput.getItem() == toItem) {
+				int currentLowerCoinCount = existingOutput.getCount();
+				int stackSizeRemaining = maxStackSize - currentLowerCoinCount;
+				int maxHigherToRemove = Math.min(inputCount, stackSizeRemaining / ratio);
 
-				if (maxHigherToRemove * ratio > newLowerCoins) {
-					ExtendedLog.warn("DEVELOPMENT ERROR IN " + fromItem.getRegistryName() + " DOWN COIN EXCHANGE CALCULATION " + inputCount + ":" + currentLowerCoinsCount);
-					ExtendedLog.warn("PLEASE REPORT THIS MESSAGE AND MESSAGE DATA!");
-				}
 				if(maxHigherToRemove > 0) {
-					leftOutputSlot.set(new ItemStack(toItem, currentLowerCoinsCount + (maxHigherToRemove * ratio)));
-					inputSlot.set(new ItemStack(fromItem, inputCount - maxHigherToRemove));
+					leftOutputSlot.set(new ItemStack(toItem, currentLowerCoinCount + (maxHigherToRemove * ratio)));
+					inputStack.setCount(inputCount - maxHigherToRemove);
+					inputSlot.set(inputStack);
 					return true;
 				}
 			}
@@ -256,61 +246,65 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 
 	/**
 	 * Converts a lower denomination currency into a higher denomination currency
-	 * @param fromItem The Item to convert from
 	 * @param toItem The Item to convert to
-	 * @param virtual Should calculations only update the virtial slot
+	 * @param virtual Should calculations only update the virtual slot
 	 * @return True if currency was converted
 	 * */
-	public boolean convertCurrencyUp(Item fromItem, Item toItem, boolean virtual){
-		int fromValue = ExtendedCoinUtils.getValueFromItem(fromItem);
+	public boolean convertCurrencyUp(Item toItem, boolean virtual){
+		ItemStack inputStack = inputSlot.getItem();
+		int fromValue = ExtendedCoinUtils.getValueFromItem(inputStack);
 		int toValue = ExtendedCoinUtils.getValueFromItem(toItem);
 		if(fromValue <= 0 || toValue <= 0 || toValue <= fromValue) {
 			return false;
 		}
 
 		int ratio = toValue / fromValue;
-		int inputCount = inputSlot.getItem().getCount();
+		int inputCount = inputStack.getCount();
+		if(inputCount < ratio) {
+			// There is not enough coins to convert up
+			return false;
+		}
 
-		if(inputCount >= ratio) {
-			int newHigherCoins = inputCount / ratio;
-			int lowerCoinsRemainder = inputCount % ratio;
-			int maxStackSize = toItem.getMaxStackSize();
-			if(rightOutputSlot.getItem().isEmpty()) {
-				int coinsToPlace = Math.min(newHigherCoins, maxStackSize);
-				int leftoverHigher = newHigherCoins - coinsToPlace;
-				if(virtual) {
-					rightVisualOutputSlot.set(new ItemStack(toItem, coinsToPlace));
+		int maxHigherCoins = inputCount / ratio;
+		int lowerCoinsRemainder = inputCount % ratio;
+		int maxStackSize = Math.max(1, new ItemStack(toItem).getMaxStackSize());
+
+		if(!virtual) {
+			rightVisualOutputSlot.set(ItemStack.EMPTY);
+			leftVisualOutputSlot.set(ItemStack.EMPTY);
+		}
+
+		if(rightOutputSlot.getItem().isEmpty()) {
+			int coinsToPlace = Math.min(maxHigherCoins, maxStackSize);
+			int leftoverHigher = maxHigherCoins - coinsToPlace;
+			if(virtual) {
+				rightVisualOutputSlot.set(new ItemStack(toItem, coinsToPlace));
+				return false;
+			}
+			rightOutputSlot.set(new ItemStack(toItem, coinsToPlace));
+			inputStack.setCount((leftoverHigher * ratio) + lowerCoinsRemainder);
+			inputSlot.set(inputStack);
+			return true;
+		}else if(!virtual) {
+			ItemStack existingOutput = rightOutputSlot.getItem();
+			if(!existingOutput.isEmpty() && existingOutput.getItem() == toItem) {
+				if(existingOutput.getCount() >= maxStackSize) {
 					return false;
+				}
+				int addedHigherCoinsCount = maxHigherCoins + existingOutput.getCount();
+				if(addedHigherCoinsCount > maxStackSize) {
+					rightOutputSlot.set(new ItemStack(toItem, maxStackSize));
+					inputStack.setCount((addedHigherCoinsCount - maxStackSize) * ratio + lowerCoinsRemainder);
+					inputSlot.set(inputStack);
+					return true;
 				} else {
-					rightVisualOutputSlot.set(ItemStack.EMPTY);
-					leftVisualOutputSlot.set(ItemStack.EMPTY);
-				}
-				rightOutputSlot.set(new ItemStack(toItem, coinsToPlace));
-				inputSlot.set(new ItemStack(fromItem, (leftoverHigher * ratio) + lowerCoinsRemainder));
-				return true;
-			}else {
-				if(virtual) {
-					return false;
-				}else {
-					rightVisualOutputSlot.set(ItemStack.EMPTY);
-					leftVisualOutputSlot.set(ItemStack.EMPTY);
-				}
-				if(rightOutputSlot.getItem().getItem().equals(toItem)) {
-					if(rightOutputSlot.getItem().getCount() >= maxStackSize) {
-						return false;
-					}
-					int addedHigherCoinsCount = newHigherCoins + rightOutputSlot.getItem().getCount();
-					if(addedHigherCoinsCount > maxStackSize) {
-						rightOutputSlot.set(new ItemStack(toItem, maxStackSize));
-						inputSlot.set(new ItemStack(fromItem, (addedHigherCoinsCount - maxStackSize) * ratio + lowerCoinsRemainder));
-						return true;
-					} else {
-						rightOutputSlot.set(new ItemStack(toItem, addedHigherCoinsCount));
-						inputSlot.set(new ItemStack(fromItem, lowerCoinsRemainder));
-						return true;
-					}
+					rightOutputSlot.set(new ItemStack(toItem, addedHigherCoinsCount));
+					inputStack.setCount(lowerCoinsRemainder);
+					inputSlot.set(inputStack);
+					return true;
 				}
 			}
+
 		}
 		return false;
 	}
