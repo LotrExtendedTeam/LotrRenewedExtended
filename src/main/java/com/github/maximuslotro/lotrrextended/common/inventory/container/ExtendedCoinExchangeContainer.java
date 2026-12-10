@@ -1,18 +1,13 @@
 package com.github.maximuslotro.lotrrextended.common.inventory.container;
 
-import java.util.List;
-
-import com.github.maximuslotro.lotrextended.api.registries.ExtendedCoinRegistry;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedContainerTypes;
-import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeSlots.ExtendedInputCoinSlot;
-import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeSlots.ExtendedOutputCoinSlot;
-import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeSlots.ExtendedVisualCoinSlot;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 
 import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.container.ClickType;
 import net.minecraft.inventory.container.Container;
@@ -95,27 +90,6 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		addSlotListener(this);
 	}
 	/**
-	 * Finds the next lower-value registered coin item below {@code currentItem}, or {@code null} if none exists.
-	 * @param currentItem Current coin value
-	 * @return Lower coin value
-	 */
-	private Item getNextLowerCoin(Item currentItem) {
-		List<Item> ascending = ExtendedCoinRegistry.getCoinsAscending();
-		int idx = ascending.indexOf(currentItem);
-		return idx > 0 ? ascending.get(idx - 1) : null;
-	}
-
-	/**
-	 * Finds the next higher-value registered coin item above {@code currentItem}, or {@code null} if none exists.
-	 * @param currentItem Current coin value
-	 * @return Higher coin value
-	 */
-	private Item getNextHigherCoin(Item currentItem) {
-		List<Item> ascending = ExtendedCoinRegistry.getCoinsAscending();
-		int idx = ascending.indexOf(currentItem);
-		return (idx >= 0 && idx < ascending.size() - 1) ? ascending.get(idx + 1) : null;
-	}
-	/**
 	 * Calculates and exchanges coins according to which button was pressed
 	 * @param convertDown True if converting down
 	 * */
@@ -125,12 +99,12 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		// Check for valid input item during exchange
 		if(!trader.level.isClientSide() && ExtendedCoinUtils.isValidCoin(inputStack)) {
 			if(convertDown) {
-				Item lowerCoin = getNextLowerCoin(inputStack.getItem());
+				Item lowerCoin = ExtendedCoinUtils.getNextLowerCoin(inputStack.getItem());
 				if(lowerCoin != null) {
 					converted = convertCurrencyDown(lowerCoin, false);
 				}
 			} else {
-				Item higherCoin = getNextHigherCoin(inputStack.getItem());
+				Item higherCoin = ExtendedCoinUtils.getNextHigherCoin(inputStack.getItem());
 				if (higherCoin != null) {
 					converted = convertCurrencyUp(higherCoin, false);
 				}
@@ -158,7 +132,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 			return;
 		}
 
-		Item higherCoin = getNextHigherCoin(inputStack.getItem());
+		Item higherCoin = ExtendedCoinUtils.getNextHigherCoin(inputStack.getItem());
 		if(higherCoin != null) {
 			int higherValue = ExtendedCoinUtils.getValueFromItem(higherCoin);
 			if(higherValue > inputValue && inputCount >= (higherValue / inputValue)) {
@@ -166,7 +140,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 			}
 		}
 
-		Item lowerCoin = getNextLowerCoin(inputStack.getItem());
+		Item lowerCoin = ExtendedCoinUtils.getNextLowerCoin(inputStack.getItem());
 		if(lowerCoin != null) {
 			int lowerValue = ExtendedCoinUtils.getValueFromItem(lowerCoin);
 			if(lowerValue > 0 && lowerValue < inputValue) {
@@ -188,7 +162,9 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		if(fromValue <= 0 || toValue <= 0 || fromValue <= toValue) {
 			return false;
 		}
-
+		if (fromValue % toValue != 0) {
+			return false;
+		}
 		int ratio = fromValue / toValue;
 		int maxStackSize = Math.max(1, new ItemStack(toItem).getMaxStackSize());
 		int maxHigherFromStackCap = maxStackSize / ratio;
@@ -251,7 +227,9 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		if(fromValue <= 0 || toValue <= 0 || toValue <= fromValue) {
 			return false;
 		}
-
+		if (toValue % fromValue != 0) {
+			return false;
+		}
 		int ratio = toValue / fromValue;
 		int inputCount = inputStack.getCount();
 		if(inputCount < ratio) {
@@ -314,7 +292,6 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 			}
 			ItemStack itemstack1 = slot.getItem();
 			itemstack = itemstack1.copy();
-
 			// 1 = leftOutputSlot, 2 = rightOutputSlot
 			if(pIndex == 1 || pIndex == 2) {
 				if(!this.moveItemStackTo(itemstack1, 5, 41, true)) {
@@ -398,4 +375,54 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 			inputSlot.set(ItemStack.EMPTY);
 		}
 	}
+
+	public static class ExtendedVisualCoinSlot extends Slot {
+		public ExtendedVisualCoinSlot(IInventory pContainer, int pIndex, int pX, int pY) {
+			super(pContainer, pIndex, pX, pY);
+		}
+
+		@Override
+		public boolean mayPlace(ItemStack pStack) {
+			return false;
+		}
+
+		@Override
+		public boolean mayPickup(PlayerEntity pPlayer) {
+			return false;
+		}
+
+		@Override
+		public ItemStack onTake(PlayerEntity pPlayer, ItemStack pStack) {
+			return ItemStack.EMPTY;
+		}
+
+		@Override
+		public void setChanged() {
+
+		}
+	}
+
+	public static class ExtendedOutputCoinSlot extends Slot {
+		public ExtendedOutputCoinSlot(IInventory pContainer, int pIndex, int pX, int pY) {
+			super(pContainer, pIndex, pX, pY);
+		}
+
+		@Override
+		public boolean mayPlace(ItemStack pStack) {
+			return false;
+		}
+	}
+
+	public static class ExtendedInputCoinSlot extends Slot {
+		public ExtendedInputCoinSlot(IInventory pContainer, int pIndex, int pX, int pY) {
+			super(pContainer, pIndex, pX, pY);
+		}
+
+		@Override
+		public boolean mayPlace(ItemStack pStack) {
+			return ExtendedCoinUtils.isValidCoin(pStack);
+		}
+	}
+
+
 }

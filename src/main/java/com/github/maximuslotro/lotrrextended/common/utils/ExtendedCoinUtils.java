@@ -52,7 +52,7 @@ public class ExtendedCoinUtils {
 	 * Checks whether the given {@link ItemStack} represents a valid, registered coin.
 	 *
 	 * @param stack the stack to inspect
-	 * @return {@code true} if {@code stack} is non-empty and matches a registered coin item and tag;
+	 * @return {@code true} if {@code stack} is non-empty and matches a registered coin item;
 	 *         {@code false} otherwise
 	 */
 	public static boolean isValidCoin(ItemStack stack) {
@@ -174,17 +174,17 @@ public class ExtendedCoinUtils {
 			Item coinItem = ascendingCoins.get(i);
 			int coinValue = getValueFromItem(coinItem);
 			int coinCount = coinValues[i];
-			if(coinValue <= 0 || coinCount <= 0 || coinValue * coinCount < amount) {
+			if(coinValue <= 0 || coinCount <= 0 || ((long) coinValue * coinCount) < amount) {
 				continue;
 			}
 
 			int coinsToConsume = (amount + coinValue - 1) / coinValue;
-			int change = (coinsToConsume * coinValue) - amount;
+			long changeLong = ((long) coinsToConsume * coinValue) - amount;
 			if(!removeItemStacks(inventory, coinItem, coinsToConsume)) {
 				syncPlayerContainer(player);
 				return false;
-			}else if(change > 0) {
-				addOrDropAmount(player, change);
+			}else if(changeLong > 0 && changeLong <= Integer.MAX_VALUE) {
+				addOrDropAmount(player, (int) changeLong);
 			}
 			syncPlayerContainer(player);
 			return true;
@@ -199,10 +199,10 @@ public class ExtendedCoinUtils {
 			if(coinValue <= 0 || coinCount <= 0) {
 				continue;
 			}
-			int maxValueFromCoin = coinValue * coinCount;
+			long maxValueFromCoin = (long)coinValue * coinCount;
 			int coinsToConsume;
-			int valueCovered;
-			int change = 0;
+			long valueCovered;
+			long changeLong = 0;
 
 			if(maxValueFromCoin <= amountLeft) {
 				coinsToConsume = coinCount;
@@ -210,14 +210,14 @@ public class ExtendedCoinUtils {
 			} else {
 				coinsToConsume = (amountLeft + coinValue - 1) / coinValue;
 				valueCovered = amountLeft;
-				change = (coinsToConsume * coinValue) - amountLeft;
+				changeLong = ((long) coinsToConsume * coinValue) - amountLeft;
 			}
 
 			if(!removeItemStacks(inventory, coinItem, coinsToConsume)) {
 				syncPlayerContainer(player);
 				return false;
-			}else if(change > 0) {
-				addOrDropAmount(player, change);
+			}else if(changeLong > 0 && changeLong <= Integer.MAX_VALUE) {
+				addOrDropAmount(player, (int) changeLong);
 			}
 			amountLeft -= valueCovered;
 		}
@@ -263,5 +263,42 @@ public class ExtendedCoinUtils {
 		}
 
 		return itemsToGive;
+	}
+	/**
+	 * Finds the next lower-value registered coin item below {@code currentItem}, or {@code null} if none exists.
+	 * @param currentItem Current coin value
+	 * @return Lower coin value
+	 */
+	public static Item getNextLowerCoin(Item currentItem) {
+		int currentValue = getValueFromItem(currentItem);
+		if (currentValue <= 0) {
+			return null;
+		}
+		List<Item> ascending = ExtendedCoinRegistry.getCoinsAscending();
+		for (int i = ascending.size() - 1; i >= 0; i--) {
+			Item candidate = ascending.get(i);
+			if (getValueFromItem(candidate) < currentValue) {
+				return candidate;
+			}
+		}
+		return null;
+	}
+	/**
+	 * Finds the next higher-value registered coin item above {@code currentItem}, or {@code null} if none exists.
+	 * @param currentItem Current coin value
+	 * @return Higher coin value
+	 */
+	public static Item getNextHigherCoin(Item currentItem) {
+		int currentValue = getValueFromItem(currentItem);
+		if (currentValue <= 0) {
+			return null;
+		}
+		List<Item> ascending = ExtendedCoinRegistry.getCoinsAscending();
+		for (Item candidate : ascending) {
+			if (getValueFromItem(candidate) > currentValue) {
+				return candidate;
+			}
+		}
+		return null;
 	}
 }
