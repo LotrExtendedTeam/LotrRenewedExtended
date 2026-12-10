@@ -22,7 +22,7 @@ import net.minecraft.util.text.TranslationTextComponent;
  */
 public class ExtendedCoinExchangeScreen extends ExtendedContainerScreen<ExtendedCoinExchangeContainer> {
 
-	public static final ResourceLocation GUI_TEXTURE = new ResourceLocation("lotr:gui/coin_exchange.png");
+	public static final ResourceLocation GUI_TEXTURE = new ResourceLocation("lotrextended:gui/container/coin_exchange.png");
 
 	ExtendedCoinExchangeContainer container;
 
@@ -38,6 +38,23 @@ public class ExtendedCoinExchangeScreen extends ExtendedContainerScreen<Extended
 		this.player = p_i51105_2_.player;
 		this.imageHeight = 188;
 		this.imageWidth = 176;
+	}
+
+	@Override
+	public void init() {
+		super.init();
+		this.imageHeight = 176;
+		this.imageWidth = 166;
+
+		this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
+		this.titleLabelY = 7;
+		this.inventoryLabelY = this.imageHeight - 95;
+
+		int i = (this.width - this.imageWidth) / 2;
+		int j = ((this.height - this.imageHeight) / 2);
+
+		convertDownButton = addButton(new ImageButton(i + 45,  j + 35, 30, 16, 176, 0, 16, GUI_TEXTURE, btn -> {attemptToExchange(true);}));
+		convertUpButton = addButton(new ImageButton(i + 101,  j + 35, 30, 16, 206, 0, 16, GUI_TEXTURE, btn -> {attemptToExchange(false);}));
 	}
 
 	@Override
@@ -66,30 +83,12 @@ public class ExtendedCoinExchangeScreen extends ExtendedContainerScreen<Extended
 
 	@Override
 	protected void renderLabels(MatrixStack matrix, int p_230451_2_, int p_230451_3_) {
+		super.renderLabels(matrix, p_230451_2_, p_230451_3_);
 		// render coin amount in inventory
 		fill(matrix, 180, 105, 180 + 19 + this.font.width(String.valueOf(ExtendedCoinUtils.totalValueInInventory(player.inventory))), 120, 0x99000000);
 		this.minecraft.getTextureManager().bind(GUI_TEXTURE);
 		blit(matrix, 179, 104, 176, 77, 18, 18);
 		this.font.draw(matrix, String.valueOf(ExtendedCoinUtils.totalValueInInventory(player.inventory)), 196, 109, 0xFFFFFFFF);
-
-		this.font.draw(matrix, this.title, this.titleLabelX, this.titleLabelY, 4210752);
-		this.font.draw(matrix, this.inventory.getDisplayName(), this.inventoryLabelX, this.inventoryLabelY, 4210752);
-	}
-
-	@Override
-	public void init() {
-		super.init();
-		this.imageHeight = 188;
-		this.imageWidth = 176;
-
-		this.titleLabelY = 7;
-		this.inventoryLabelY = this.imageHeight - 95;
-
-		int i = (this.width - this.imageWidth) / 2;
-		int j = ((this.height - this.imageHeight) / 2);
-
-		convertDownButton = addButton(new ImageButton(i + 44,  j + 45, 32, 16, 176, 0, 16, GUI_TEXTURE, btn -> {attemptToExchange(true);}));
-		convertUpButton = addButton(new ImageButton( i + 102,  j + 45, 32, 16, 208, 0, 16, GUI_TEXTURE, btn -> {attemptToExchange(false);}));
 	}
 
 	@Override

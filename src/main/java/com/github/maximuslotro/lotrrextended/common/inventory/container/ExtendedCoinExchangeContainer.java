@@ -39,7 +39,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 
 		this.trader = inventory.player.level.getEntity(extraData.readVarInt());
 
-		inputSlot = addSlot(new ExtendedInputCoinSlot(this.coinSlots, 0, 80, 46) {
+		inputSlot = addSlot(new ExtendedInputCoinSlot(this.coinSlots, 0, 80, 35) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
@@ -51,7 +51,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 				return super.onTake(player, stack);
 			}
 		});
-		leftOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 1, 26, 46) {
+		leftOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 1, 26, 35) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
@@ -63,7 +63,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 				return super.onTake(player, stack);
 			}
 		});
-		rightOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 2, 134, 46) {
+		rightOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 2, 134, 35) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
@@ -75,15 +75,15 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 				return super.onTake(player, stack);
 			}
 		});
-		leftVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 3, 26, 46));
-		rightVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 4, 134, 46));
+		leftVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 3, 52, 30));
+		rightVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 4, 108, 30));
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++)
-				addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 106 + i * 18));
+				addSlot(new Slot(inventory, j + i * 9 + 9, 8 + j * 18, 84 + i * 18));
 		}
 		for (int i = 0; i < 9; i++) {
-			addSlot(new Slot(inventory, i, 8 + i * 18, 164));
+			addSlot(new Slot(inventory, i, 8 + i * 18, 142));
 		}
 
 		// the slotChanged method is used to help recalculate the preview for the coin exchanges
