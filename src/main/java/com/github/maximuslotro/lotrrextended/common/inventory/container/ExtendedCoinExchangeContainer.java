@@ -8,13 +8,11 @@ import com.github.maximuslotro.lotrrextended.common.inventory.container.Extended
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeSlots.ExtendedOutputCoinSlot;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeSlots.ExtendedVisualCoinSlot;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
-import com.github.maximuslotro.lotrrextended.common.utils.ExtendedItemStackUtils;
 
 import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
-import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Inventory;
 import net.minecraft.inventory.container.ClickType;
 import net.minecraft.inventory.container.Container;
@@ -27,10 +25,6 @@ import net.minecraft.util.NonNullList;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 
-/**
- * @author RichardB122
- * @author maximuslotro
- */
 public class ExtendedCoinExchangeContainer extends Container implements IContainerListener {
 	public static final ITextComponent CONTAINER_TITLE = new TranslationTextComponent("container.lotrextended.coin_exchange");
 
@@ -40,7 +34,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 	public Slot leftOutputSlot;
 	public Slot rightOutputSlot;
 
-	// 0->Input, 1-> Left Visual Output, 2-> Right Visual Output, 3-> Left output, 4-> Right output
+	// 0->Input, 1-> Left Output, 2-> Right Output, 3-> Left Visual Output, 4-> Right Visual Output
 	public Inventory coinSlots = new Inventory(5);
 
 	public final Entity trader;
@@ -62,7 +56,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 				return super.onTake(player, stack);
 			}
 		});
-		leftOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 3, 26, 46) {
+		leftOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 1, 26, 46) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
@@ -74,7 +68,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 				return super.onTake(player, stack);
 			}
 		});
-		rightOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 4, 134, 46) {
+		rightOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 2, 134, 46) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
@@ -86,8 +80,8 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 				return super.onTake(player, stack);
 			}
 		});
-		leftVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 1, 26, 46));
-		rightVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 2, 134, 46));
+		leftVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 3, 26, 46));
+		rightVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 4, 134, 46));
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++)
@@ -310,76 +304,51 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 	}
 
 	@Override
-	public ItemStack quickMoveStack(PlayerEntity player, int slotId) {
-		Slot slot = this.slots.get(slotId);
-		// From slot item
-		ItemStack itemstack = slot.getItem();
-		// Moving from input slot
-		if (slot == inputSlot) {
-			if (player.inventory.add(inputSlot.getItem())) {
-				inputSlot.set(ItemStack.EMPTY);
-				slotsChanged(player.inventory);
-			}
-			return ItemStack.EMPTY;
-		}
-
-		// Moving from lower output slot
-		if (slot == leftOutputSlot) {
-			if (player.inventory.add(leftOutputSlot.getItem())) {
-				leftOutputSlot.set(ItemStack.EMPTY);
-				slotsChanged(player.inventory);
-			}
-			return ItemStack.EMPTY;
-		}
-
-		// Moving from higher output slot
-		if (slot == rightOutputSlot) {
-			if (player.inventory.add(rightOutputSlot.getItem())) {
-				rightOutputSlot.set(ItemStack.EMPTY);
-				slotsChanged(player.inventory);
-			}
-			return ItemStack.EMPTY;
-		}
-
-		// Disable shifting from visual slots
-		if (slot == leftVisualOutputSlot || slot == rightVisualOutputSlot) {
-			return ItemStack.EMPTY;
-		}
-
-
-		// verify the shifted item is a coin
-		if (!(ExtendedCoinUtils.isValidCoin(itemstack))) {
-			return ItemStack.EMPTY;
-		}
-
-		// handle moving from any other (probably inventory) slot into input slot if matching items
-		if (ExtendedItemStackUtils.isSameItemStackItemAndTag(itemstack, inputSlot.getItem()) && Math.min(64, inputSlot.getItem().getMaxStackSize())<64) {
-			int newAmount = inputSlot.getItem().getCount() + itemstack.getCount();
-			if (newAmount > 64) {
-				itemstack.setCount(newAmount - 64);
-				inputSlot.set(new ItemStack(inputSlot.getItem().getItem(), 64));
-				slot.set(itemstack);
+	public ItemStack quickMoveStack(PlayerEntity pPlayer, int pIndex) {
+		ItemStack itemstack = ItemStack.EMPTY;
+		Slot slot = this.slots.get(pIndex);
+		if(slot != null && slot.hasItem()) {
+			// 3 = leftVisualOutputSlot, 4 = rightVisualOutputSlot
+			if(pIndex == 3 || pIndex == 4) {
 				return ItemStack.EMPTY;
-			} else {
-				inputSlot.set(new ItemStack(inputSlot.getItem().getItem(), newAmount));
+			}
+			ItemStack itemstack1 = slot.getItem();
+			itemstack = itemstack1.copy();
+
+			// 1 = leftOutputSlot, 2 = rightOutputSlot
+			if(pIndex == 1 || pIndex == 2) {
+				if(!this.moveItemStackTo(itemstack1, 5, 41, true)) {
+					return ItemStack.EMPTY;
+				}
+				slot.onQuickCraft(itemstack1, itemstack);
+			} else if(pIndex == 0) { // 0 = inputSlot
+				if(!this.moveItemStackTo(itemstack1, 5, 41, false)) {
+					return ItemStack.EMPTY;
+				}
+			} else if(pIndex >= 5 && pIndex < 41) {
+				if(!ExtendedCoinUtils.isValidCoin(itemstack1)) {
+					return ItemStack.EMPTY;
+				}
+				if(!this.moveItemStackTo(itemstack1, 0, 1, false)) {
+					return ItemStack.EMPTY;
+				}
+			}
+			if(itemstack1.isEmpty()) {
 				slot.set(ItemStack.EMPTY);
+			} else {
+				slot.setChanged();
+			}
+			if(itemstack1.getCount() == itemstack.getCount()) {
 				return ItemStack.EMPTY;
 			}
-		} else if (!inputSlot.getItem().isEmpty() && !ExtendedItemStackUtils.isSameItemStackItemAndTag(inputSlot.getItem(), itemstack)) {
-			// We need to return ItemStack.EMPTY if the item cannot be put in this slot or it will infinitely loop
-			return ItemStack.EMPTY;
-		} else if (inputSlot.getItem().isEmpty()) {
-			// Directly place item in input slot since it is empty and we already validated it as a coin
-			inputSlot.set(itemstack);
-			slot.set(ItemStack.EMPTY);
-			return ItemStack.EMPTY;
+			slot.onTake(pPlayer, itemstack1);
 		}
 		return itemstack;
 	}
 
 	@Override
-	public boolean stillValid(PlayerEntity p_75145_1_) {
-		return true;
+	public boolean stillValid(PlayerEntity pPlayer) {
+		return this.trader != null && this.trader.isAlive() && this.trader.distanceTo(pPlayer) < 8.0F;
 	}
 
 	public static void writeContainerInitData(PacketBuffer extraData, int entityId) {
@@ -387,16 +356,12 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 	}
 
 	@Override
-	public ItemStack clicked(int slot1, int slot2, ClickType click, PlayerEntity player) {
-		if(slot1==this.leftVisualOutputSlot.index || slot1==this.rightVisualOutputSlot.index) {
-			return super.clicked(slot1, slot2, click, player);
+	public ItemStack clicked(int slot1, int slot2, ClickType click, PlayerEntity pPlayer) {
+		if(slot1 == this.leftVisualOutputSlot.index || slot1 == this.rightVisualOutputSlot.index) {
+			return super.clicked(slot1, slot2, click, pPlayer);
 		}
-		ItemStack stack = super.clicked(slot1, slot2, click, player);
+		ItemStack stack = super.clicked(slot1, slot2, click, pPlayer);
 		reCheckVirtual();
-		if(player.inventory.getCarried()==this.inputSlot.getItem() || inputSlot.getItem().isEmpty()) {
-			rightVisualOutputSlot.set(ItemStack.EMPTY);
-			leftVisualOutputSlot.set(ItemStack.EMPTY);
-		}
 		return stack;
 	}
 
@@ -422,17 +387,15 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		super.removed(pPlayer);
 		if (!leftOutputSlot.getItem().isEmpty()) {
 			pPlayer.drop(leftOutputSlot.getItem(), false);
+			leftOutputSlot.set(ItemStack.EMPTY);
 		}
 		if (!rightOutputSlot.getItem().isEmpty()) {
 			pPlayer.drop(rightOutputSlot.getItem(), false);
+			rightOutputSlot.set(ItemStack.EMPTY);
 		}
 		if (!inputSlot.getItem().isEmpty()) {
 			pPlayer.drop(inputSlot.getItem(), false);
+			inputSlot.set(ItemStack.EMPTY);
 		}
-	}
-
-	@Override
-	public void slotsChanged(IInventory pInventory) {
-		super.slotsChanged(pInventory);
 	}
 }

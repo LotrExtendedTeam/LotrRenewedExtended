@@ -334,8 +334,8 @@ public class ExtendedTradeContainer extends Container {
     }
 
     @Override
-    public boolean stillValid(PlayerEntity playerEntity) {
-    	return true;
+    public boolean stillValid(PlayerEntity pPlayer) {
+    	return this.traderNPC.isAlive() && this.traderNPC.distanceTo(pPlayer) < 8.0F;
     }
    
     @Override
