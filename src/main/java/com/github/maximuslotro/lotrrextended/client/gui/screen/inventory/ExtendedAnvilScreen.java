@@ -50,7 +50,7 @@ public class ExtendedAnvilScreen extends ExtendedContainerScreen<ExtendedRepairC
 	}
 
 	@Override
-	protected void init() {
+	public void init() {
 		super.init();
 		this.minecraft.keyboardHandler.setSendRepeatsToGui(true);
 		int i = (this.width - this.imageWidth) / 2;

@@ -71,7 +71,9 @@ public class ExtendedGrindstoneContainer extends Container {
 			 */
 			@Override
 			public boolean mayPlace(ItemStack pStack) {
+				// Extended Start
 				return pStack.isDamageableItem() || pStack.getItem() == Items.ENCHANTED_BOOK || pStack.isEnchanted() || ExtendedModifierUtils.hasModifiers(pStack);
+				// Extended End
 			}
 		});
 		this.addSlot(new Slot(this.repairSlots, 1, 49, 40) {
@@ -80,7 +82,9 @@ public class ExtendedGrindstoneContainer extends Container {
 			 */
 			@Override
 			public boolean mayPlace(ItemStack pStack) {
+				// Extended Start
 				return pStack.isDamageableItem() || pStack.getItem() == Items.ENCHANTED_BOOK || pStack.isEnchanted() || ExtendedModifierUtils.hasModifiers(pStack);
+				// Extended End
 			}
 		});
 		this.addSlot(new Slot(this.resultSlots, 2, 129, 34) {
@@ -174,8 +178,10 @@ public class ExtendedGrindstoneContainer extends Container {
 		if (!hasAnyInput) {
 			this.resultSlots.setItem(0, ItemStack.EMPTY);
 		} else {
+			// Extended Start
 			boolean hasNonEnchantedItem = (!leftInput.isEmpty() && leftInput.getItem() != Items.ENCHANTED_BOOK && !leftInput.isEnchanted() && !ExtendedModifierUtils.hasModifiers(leftInput)) 
 				|| (!rightInput.isEmpty() && rightInput.getItem() != Items.ENCHANTED_BOOK && !rightInput.isEnchanted() && !ExtendedModifierUtils.hasModifiers(rightInput));
+			// Extended End
 			if (leftInput.getCount() > 1 || rightInput.getCount() > 1 || (!hasBothInputs && hasNonEnchantedItem)) {
 				this.resultSlots.setItem(0, ItemStack.EMPTY);
 				this.broadcastChanges();

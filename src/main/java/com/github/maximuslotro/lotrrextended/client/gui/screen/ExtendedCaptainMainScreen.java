@@ -3,7 +3,7 @@ package com.github.maximuslotro.lotrrextended.client.gui.screen;
 import com.github.maximuslotro.lotrextended.mixins.lotr.common.entity.npc.MixinNPCEntityInvoker;
 import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.client.gui.widget.ExtendedEmptyTextFieldWidget;
-import com.github.maximuslotro.lotrrextended.client.gui.widget.button.ExtendedImageButtonButton;
+import com.github.maximuslotro.lotrrextended.client.gui.widget.button.ExtendedImageButton;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfile;
 import com.github.maximuslotro.lotrrextended.common.network.*;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
@@ -59,7 +59,7 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 	@Override
 	public void init() {
 		super.init();		
-		hireButton = this.addButton(new ExtendedImageButtonButton(this.leftPos + 99, this.topPos + 132, 20, 20, 0, 160, 20, SCREEN_BACKGROUND, button -> hireFromNPC()) {
+		hireButton = this.addButton(new ExtendedImageButton(this.leftPos + 99, this.topPos + 132, 20, 20, 0, 160, 20, SCREEN_BACKGROUND, button -> hireFromNPC()) {
 			@Override
 			public void renderToolTip(MatrixStack pPoseStack, int pMouseX, int pMouseY) {
 				ExtendedHiredUnitProfile currentProfile = getCurrentProfile();

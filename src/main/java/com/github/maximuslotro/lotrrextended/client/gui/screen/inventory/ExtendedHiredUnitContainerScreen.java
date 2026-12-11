@@ -56,7 +56,7 @@ public abstract class ExtendedHiredUnitContainerScreen<T extends ExtendedHiredUn
 	}
 
 	@Override
-	protected void init() {
+	public void init() {
 		super.init();
 		statsbuton = addButton(new ExtendedColorChangingButton(this.leftPos -57, this.topPos+6, 57, 20,  new TranslationTextComponent("gui.lotrextended.menu.overview"), button -> openOverviewMenu(getMenu().getEntityId()), 0.13f, 0.92f, 0.71f){
 			@Override
