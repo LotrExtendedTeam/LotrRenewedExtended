@@ -2,7 +2,7 @@
   "id": "lotrextended:gondor_captain",
   "spawner_type": "single_use_spawner",
   "setHomeOnSpawn": true,
-  "homeRadius": 6,
+  "homeRadius": 4,
   "persistenceRequired": true,
   "shouldRespawnOnDeath": true,
   "pools": [
