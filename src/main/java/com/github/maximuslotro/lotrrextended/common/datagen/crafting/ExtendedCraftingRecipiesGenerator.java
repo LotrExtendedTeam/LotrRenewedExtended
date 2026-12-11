@@ -1023,6 +1023,16 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.RIVENDELL_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.RIVENDELL_CRAFTING);
 		makeBowRecipe(consumer, ExtendedItems.LINDON_BOW, STICKS, "sticks", LOTRRecipes.LINDON_CRAFTING);
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.LINDON_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.LINDON_CRAFTING);
+		GENERATEDRECIPES.add(ExtendedItems.LOTHLORIEN_BOW.get().getRegistryName().getPath());
+		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.LOTHLORIEN_BOW.get(), LOTRRecipes.GALADHRIM_CRAFTING)
+		.pattern(" S#")
+		.pattern("S #")
+		.pattern(" S#")
+		.define('#', Ingredient.of(ExtendedItems.BOWSTRING.get()))
+		.define('S', Ingredient.of(LOTRItems.MALLORN_STICK.get()))
+		.unlockedBy("has_bowstring", has(ExtendedItems.BOWSTRING.get()))
+		.unlockedBy("has_mallorn_stick", has(LOTRItems.MALLORN_STICK.get()))
+		.save(consumer, ExtendedItems.LOTHLORIEN_BOW);
 		makeCrossbowRecipe(consumer, ExtendedItems.BRONZE_CROSSBOW, ExtendedTags.Items.BRONZE_INGOT, "bronze_ingot", null);
 		makeCrossbowRecipe(consumer, ExtendedItems.IRON_CROSSBOW, Tags.Items.INGOTS_IRON, "iron_ingot", null);
 		makeCrossbowRecipe(consumer, ExtendedItems.URUK_CROSSBOW, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel", LOTRRecipes.URUK_CRAFTING);
