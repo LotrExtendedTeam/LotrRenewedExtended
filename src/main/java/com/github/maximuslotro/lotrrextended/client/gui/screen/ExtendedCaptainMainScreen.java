@@ -3,9 +3,10 @@ package com.github.maximuslotro.lotrrextended.client.gui.screen;
 import com.github.maximuslotro.lotrextended.mixins.lotr.common.entity.npc.MixinNPCEntityInvoker;
 import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.client.gui.widget.ExtendedEmptyTextFieldWidget;
-import com.github.maximuslotro.lotrrextended.client.gui.widget.button.ExtendedImageButtonButton;
+import com.github.maximuslotro.lotrrextended.client.gui.widget.button.ExtendedImageButton;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfile;
 import com.github.maximuslotro.lotrrextended.common.network.*;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 
@@ -14,7 +15,6 @@ import lotr.common.data.LOTRLevelData;
 import lotr.common.entity.npc.ExtendedICaptainEntity;
 import lotr.common.entity.npc.NPCEntity;
 import lotr.common.fac.Faction;
-import lotr.common.util.CoinUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screen.inventory.InventoryScreen;
 import net.minecraft.client.gui.widget.button.Button;
@@ -59,7 +59,7 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 	@Override
 	public void init() {
 		super.init();		
-		hireButton = this.addButton(new ExtendedImageButtonButton(this.leftPos + 99, this.topPos + 132, 20, 20, 0, 160, 20, SCREEN_BACKGROUND, button -> hireFromNPC()) {
+		hireButton = this.addButton(new ExtendedImageButton(this.leftPos + 99, this.topPos + 132, 20, 20, 0, 160, 20, SCREEN_BACKGROUND, button -> hireFromNPC()) {
 			@Override
 			public void renderToolTip(MatrixStack pPoseStack, int pMouseX, int pMouseY) {
 				ExtendedHiredUnitProfile currentProfile = getCurrentProfile();
@@ -73,7 +73,7 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.not_pledged").withStyle(TextFormatting.RED), 200), pMouseX, pMouseY);
 				}else if(currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac)) {
 					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.not_alignment", currentProfile.getHiringAlignmentRequired()).withStyle(TextFormatting.RED), 200), pMouseX, pMouseY);
-				}else if(currentProfile.getHiringCost()>CoinUtils.totalValueInInventory(player.inventory)) {
+				}else if(currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
 					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.not_enough_money", currentProfile.getHiringCost()).withStyle(TextFormatting.RED), 200), pMouseX, pMouseY);
 				}else {
 					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.amount", currentProfile.getHiringCost()), 200), pMouseX, pMouseY);
@@ -115,7 +115,7 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 			hireButton.active=false;
 		}else if(currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac)) {
 			hireButton.active=false;
-		}else if(currentProfile.getHiringCost()>CoinUtils.totalValueInInventory(player.inventory)) {
+		}else if(currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
 			hireButton.active=false;
 		}else {
 			hireButton.active=true;
@@ -171,7 +171,7 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 			}else if(currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac)) {
 				player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.not_alignment", currentProfile.getHiringAlignmentRequired()), Util.NIL_UUID);
 				onClose();
-			}else if(!player.isCreative() && currentProfile.getHiringCost()>CoinUtils.totalValueInInventory(player.inventory)) {
+			}else if(!player.isCreative() && currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
 				player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.not_enough_money", currentProfile.getHiringCost()), Util.NIL_UUID);
 				onClose();
 			}else {
@@ -200,7 +200,7 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 			TextComponent coinCost  = new StringTextComponent(currentProfile.getHiringCost() + "c");
 			TextComponent alighmentNeeded  = new StringTextComponent("+"+currentProfile.getHiringAlignmentRequired());
 			TextComponent pledgeRequired  = currentProfile.isHiringRequiresPledge() ? new TranslationTextComponent("gui.lotrextended.hiring.pledge_required") : new StringTextComponent("...");
-			this.font.draw(pMatrixStack, coinCost, this.leftPos + 90, this.topPos + 53, currentProfile.getHiringCost()>CoinUtils.totalValueInInventory(player.inventory) ? 16736352 : 4210752);
+			this.font.draw(pMatrixStack, coinCost, this.leftPos + 90, this.topPos + 53, currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory) ? 16736352 : 4210752);
 			this.font.draw(pMatrixStack, alighmentNeeded, this.leftPos + 90, this.topPos + 74, currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac) ? 16736352 : 4210752);
 			this.font.draw(pMatrixStack, pledgeRequired, this.leftPos + 76, this.topPos + 92, currentProfile.isHiringRequiresPledge() && !alignData.isPledgedTo(fac) ? 16736352 : 4210752);
 

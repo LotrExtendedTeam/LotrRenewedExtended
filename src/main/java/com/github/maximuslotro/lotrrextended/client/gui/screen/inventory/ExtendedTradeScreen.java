@@ -9,10 +9,10 @@ import com.github.maximuslotro.lotrrextended.common.inventory.container.Extended
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedCStopInteractingWithInteractablePacket;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedCTradeSellItemsPacket;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import lotr.common.util.CoinUtils;
 import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.PlayerInventory;
@@ -117,10 +117,10 @@ public class ExtendedTradeScreen extends ExtendedContainerScreen<ExtendedTradeCo
     @Override
     protected void renderLabels(MatrixStack matrix, int p_230451_2_, int p_230451_3_) {
         // render coin amount in inventory
-        fill(matrix, 180, 188, 180 + 19 + this.font.width(String.valueOf(CoinUtils.totalValueInPlayerInventory(player.inventory))), 203, 0x99000000);
+        fill(matrix, 180, 188, 180 + 19 + this.font.width(String.valueOf(ExtendedCoinUtils.totalValueInInventory(player.inventory))), 203, 0x99000000);
         this.minecraft.getTextureManager().bind(GUI_TEXTURE);
         blit(matrix, 179, 187, 176, 54, 18, 18, 280, 280);
-        this.font.draw(matrix, String.valueOf(CoinUtils.totalValueInPlayerInventory(player.inventory)), 196, 192, 0xFFFFFFFF);
+        this.font.draw(matrix, String.valueOf(ExtendedCoinUtils.totalValueInInventory(player.inventory)), 196, 192, 0xFFFFFFFF);
 
         // render labels
         this.font.draw(matrix, this.title, (((imageWidth - 32) - font.width(this.title)) / 2) + 16, 11, 4210752);

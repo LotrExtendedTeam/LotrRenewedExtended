@@ -7,16 +7,15 @@ import java.util.List;
 import com.github.maximuslotro.lotrrextended.ExtendedLog;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedContainerTypes;
-import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedStats;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedSUpdateTradeQuantitiesPacket;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedItemStackUtils;
 
 import lotr.common.data.LOTRLevelData;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
 import lotr.common.entity.npc.NPCEntity;
-import lotr.common.util.CoinUtils;
 import lotr.common.util.ExtendedTraderHelper;
 import lotr.common.util.representation.ExtendedTrade;
 import net.minecraft.entity.item.ItemEntity;
@@ -230,7 +229,7 @@ public class ExtendedTradeContainer extends Container {
         	if(trader.getTraderData().isTradesLocked()) {
         		return ItemStack.EMPTY;
         	}
-            boolean canPerformTrade = CoinUtils.totalValueInPlayerInventory(player.inventory) >= soldPrices[index] && soldQuantities[index] > 0;
+            boolean canPerformTrade = ExtendedCoinUtils.totalValueInInventory(player.inventory) >= soldPrices[index] && soldQuantities[index] > 0;
 
             // note: always use ItemStack.isEmpty() and not .equals(ItemStack.EMPTY) - caused some really weird behavior that took quite a while to debug
             // Allow for pick-up buying only if held item is empty or the held item and buying item match, tags match, and stack count is allowed
@@ -239,7 +238,7 @@ public class ExtendedTradeContainer extends Container {
                             && player.inventory.getCarried().getCount() + displayInventory.getItem(index).getCount() <= displayInventory.getItem(index).getMaxStackSize());
             if (canPerformTrade && stackHasSpace) {
             	int price = soldPrices[index];
-            	if(!CoinUtils.removeCoins(player, player.inventory, price)) {
+            	if(!ExtendedCoinUtils.removeCoins(player, player.inventory, price)) {
             		return player.inventory.getCarried();
             	}
             	ExtendedTraderHelper.playTraderSound(traderNPC);
@@ -335,8 +334,8 @@ public class ExtendedTradeContainer extends Container {
     }
 
     @Override
-    public boolean stillValid(PlayerEntity playerEntity) {
-    	return true;
+    public boolean stillValid(PlayerEntity pPlayer) {
+    	return this.traderNPC.isAlive() && this.traderNPC.distanceTo(pPlayer) < 8.0F;
     }
    
     @Override
@@ -376,8 +375,9 @@ public class ExtendedTradeContainer extends Container {
     				}
 
     				int priceToSellAt = soldPrices[slot.index];
-    				if (tradesToPerform * priceToSellAt >= CoinUtils.totalValueInPlayerInventory(player.inventory)) {
-    					tradesToPerform = CoinUtils.totalValueInPlayerInventory(player.inventory) / priceToSellAt;
+    				int playerInvValue = ExtendedCoinUtils.totalValueInInventory(player.inventory);
+    				if (tradesToPerform * priceToSellAt >= playerInvValue) {
+    					tradesToPerform = playerInvValue / priceToSellAt;
     					lastTradeThatCanBePerformed = true;
     				}
 
@@ -391,7 +391,7 @@ public class ExtendedTradeContainer extends Container {
     				stack.setCount(baseStackCount * tradesToPerform);
     				int priceToRemove = tradesToPerform * priceToSellAt;
 
-    				CoinUtils.removeCoins(player, player.inventory, priceToRemove);
+    				ExtendedCoinUtils.removeCoins(player, player.inventory, priceToRemove);
     				if (!player.inventory.add(stack)) {
     					level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), stack));
     				}
@@ -512,20 +512,7 @@ public class ExtendedTradeContainer extends Container {
         }
 
         // give in the largest currencies first
-        List<ItemStack> itemsToGive = new ArrayList<>();
-        if (coinsGiven / 100 > 0) {
-            int hundreds = coinsGiven / 100;
-            itemsToGive.add(new ItemStack(ExtendedItems.SILVER_COIN_HUNDRED.get(), hundreds));
-            coinsGiven -= hundreds * 100;
-        }
-        if (coinsGiven / 10 > 0) {
-            int tens = coinsGiven / 10;
-            itemsToGive.add(new ItemStack(ExtendedItems.SILVER_COIN_TEN.get(), tens));
-            coinsGiven -= tens * 10;
-        }
-        if (coinsGiven > 0) {
-        	itemsToGive.add(new ItemStack(ExtendedItems.SILVER_COIN_ONE.get(), coinsGiven));
-        }
+        List<ItemStack> itemsToGive = ExtendedCoinUtils.convertAmountIntoCoins(coinsGiven);
 
         for (ItemStack stack : itemsToGive) {
             if (!player.inventory.add(stack)) {
