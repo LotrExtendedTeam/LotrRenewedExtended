@@ -121,6 +121,7 @@ public class ExtendedSpawners {
 	public static final ResourceLocation BLUE_MOUNTAINS_TEMP_ELF_TRADER = register("blue_mountains_elf_trader_spawner");
 	// DWARVEN
 	public static final ResourceLocation DWARVEN_SMITH = register("dwarf_smith_spawner");
+	public static final ResourceLocation DWARVEN_COMMANDER = register("dwarf_commander");
 	// RIVENDELL
 	public static final ResourceLocation RIVENDELL_HOUSE = register("rivendell_house_spawner");
 	public static final ResourceLocation RIVENDELL_SMITH = register("rivendell_smith_spawner");
