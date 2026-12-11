@@ -2362,6 +2362,7 @@
   "gui.lotrextended.map.conquest.benefit.low": "Conquest is too low to benefit faction",
   "gui.lotrextended.map.conquest.benefit.none": "No effect.",
   "gui.lotrextended.map.conquest.benefit.spawning": "Faction units spawn",
+  "gui.lotrextended.map.conquest.not_pledged": "Pledge to a faction to view and participate in Conquest.",
   "gui.lotrextended.map.conquest.strength": "Conquest Strength: %s",
   "gui.lotrextended.map.region_button": "Region: %s",
   "gui.lotrextended.map.teleport": "Press '%s' to /tp",

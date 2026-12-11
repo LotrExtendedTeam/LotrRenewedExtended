@@ -497,6 +497,7 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.map.conquest.benefit.alies", "Conquest boosts %s allies");
 		addD("gui.lotrextended.map.conquest.benefit.crafting", "Enemy crafting tables unlocked");
 		addD("gui.lotrextended.map.conquest.benefit.spawning", "Faction units spawn");
+		addD("gui.lotrextended.map.conquest.not_pledged", "Pledge to a faction to view and participate in Conquest.");
 
 		// Banner Menu strings
 		addD("gui.lotrextended.banner_configuration.title", "Banner Protection");

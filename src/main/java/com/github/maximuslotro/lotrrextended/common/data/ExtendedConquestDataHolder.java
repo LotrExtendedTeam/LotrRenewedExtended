@@ -17,19 +17,22 @@ import com.github.maximuslotro.lotrrextended.common.network.ExtendedSConquestDat
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedIOUtils;
 import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedBiomeInformationManager;
 
+import lotr.common.data.LOTRLevelData;
+import lotr.common.data.LOTRPlayerData;
 import lotr.common.fac.Faction;
 import lotr.common.world.map.MapSettingsManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.vector.Vector3i;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.world.server.ServerWorld;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
 
 // TODO add missing logic
 public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder {
@@ -43,6 +46,8 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 	private int mapOriginZ;
 	private float conquestRate=1.0F;
 	private boolean lazyLoadedData = false;
+	// Only present on client
+	private boolean isPledged = false;
 
 	public ExtendedConquestDataHolder(ExtendedLevelData pHolder) {
 		super(pHolder);
@@ -282,16 +287,31 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 		mapOriginZ = mapSettings.getCurrentLoadedMap().getOriginZ();
 	}
 
-	public void sendConquestDataToClient(ResourceLocation pFaction, ServerPlayerEntity pPlayer) {
-		lazyLoadConquestData();
-		ExtendedSConquestDataPacket packet = new ExtendedSConquestDataPacket(pFaction, gridSquareScale, conquestMap);
-		ExtendedPacketHandler.sendToClient(packet, pPlayer);
+	public void sendConquestDataToClient(ServerPlayerEntity pPlayer) {
+		LOTRPlayerData playerData = LOTRLevelData.getSidedData(pPlayer);
+		Faction pedegeFaction = playerData.getAlignmentData().getPledgeFaction();
+		if(pedegeFaction!=null) {
+			lazyLoadConquestData();
+			ExtendedPacketHandler.sendToClient(ExtendedSConquestDataPacket.forData(gridSquareScale, conquestMap), pPlayer);
+		}else {
+			ExtendedPacketHandler.sendToClient(ExtendedSConquestDataPacket.makeNotPledged(), pPlayer);
+		}
 	}
 
 	public void receiveConquestDataOnClient(ExtendedSConquestDataPacket pPacket) {
 		this.gridSquareScale = pPacket.getConquestScale();
 		this.conquestMap.clear();
 		this.conquestMap.putAll(pPacket.getConquestMap());
+	}
+
+	@OnlyIn(value = Dist.CLIENT)
+	public boolean isPledged() {
+		return isPledged;
+	}
+
+	@OnlyIn(value = Dist.CLIENT)
+	public void setPledged(boolean isPledged) {
+		this.isPledged = isPledged;
 	}
 
 	@Override
