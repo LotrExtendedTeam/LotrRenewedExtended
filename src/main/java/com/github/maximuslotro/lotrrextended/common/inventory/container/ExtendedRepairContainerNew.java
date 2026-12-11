@@ -736,7 +736,7 @@ public class ExtendedRepairContainerNew extends Container {
 				if(inputItem.isDamageableItem()) {
 					inputItem.setDamageValue(0);
 				}
-				ExtendedModifierUtils.generateItemModifiersTagged(this.player.random, inputItem, true, true, modifierItem);
+				ExtendedModifierUtils.generateItemModifiersTagged(this.player.getRandom(), inputItem, true, true, modifierItem);
 				hurtOrDamageAnvilSound();
 				if (resourceItem.getCount()>reforgeCostCopy) {
 					resourceItem.shrink(reforgeCostCopy);

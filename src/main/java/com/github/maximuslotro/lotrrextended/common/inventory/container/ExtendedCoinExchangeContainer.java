@@ -22,21 +22,16 @@ import net.minecraft.util.text.TranslationTextComponent;
 
 public class ExtendedCoinExchangeContainer extends Container implements IContainerListener {
 	public static final ITextComponent CONTAINER_TITLE = new TranslationTextComponent("container.lotrextended.coin_exchange");
-
 	public Slot inputSlot;
-	public Slot leftVisualOutputSlot;
-	public Slot rightVisualOutputSlot;
-	public Slot leftOutputSlot;
-	public Slot rightOutputSlot;
-
-	// 0->Input, 1-> Left Output, 2-> Right Output, 3-> Left Visual Output, 4-> Right Visual Output
+	public Slot convertDownVisualSlot;
+	public Slot convertUpVisualSlot;
+	public Slot convertDownOutputSlot;
+	public Slot convertUpOutputSlot;
 	public Inventory coinSlots = new Inventory(5);
-
 	public final Entity trader;
 
 	public ExtendedCoinExchangeContainer(int containerId, PlayerInventory inventory, PacketBuffer extraData) {
 		super(ExtendedContainerTypes.COIN_TRADING.get(), containerId);
-
 		this.trader = inventory.player.level.getEntity(extraData.readVarInt());
 
 		inputSlot = addSlot(new ExtendedInputCoinSlot(this.coinSlots, 0, 80, 35) {
@@ -45,38 +40,23 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 				super.setChanged();
 				reCheckVirtual();
 			}
-			@Override
-			public ItemStack onTake(PlayerEntity player, ItemStack stack) {
-				reCheckVirtual();
-				return super.onTake(player, stack);
-			}
 		});
-		leftOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 1, 26, 35) {
+		convertDownOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 1, 26, 35) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
 				reCheckVirtual();
 			}
-			@Override
-			public ItemStack onTake(PlayerEntity player, ItemStack stack) {
-				reCheckVirtual();
-				return super.onTake(player, stack);
-			}
 		});
-		rightOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 2, 134, 35) {
+		convertUpOutputSlot = addSlot(new ExtendedOutputCoinSlot(coinSlots, 2, 134, 35) {
 			@Override
 			public void setChanged() {
 				super.setChanged();
 				reCheckVirtual();
 			}
-			@Override
-			public ItemStack onTake(PlayerEntity player, ItemStack stack) {
-				reCheckVirtual();
-				return super.onTake(player, stack);
-			}
 		});
-		leftVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 3, 52, 30));
-		rightVisualOutputSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 4, 108, 30));
+		convertDownVisualSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 3, 52, 25));
+		convertUpVisualSlot = addSlot(new ExtendedVisualCoinSlot(coinSlots, 4, 104, 25));
 
 		for (int i = 0; i < 3; i++) {
 			for (int j = 0; j < 9; j++)
@@ -97,7 +77,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		boolean converted = false;
 		ItemStack inputStack = inputSlot.getItem();
 		// Check for valid input item during exchange
-		if(!trader.level.isClientSide() && ExtendedCoinUtils.isValidCoin(inputStack)) {
+		if(trader!=null && !trader.level.isClientSide() && ExtendedCoinUtils.isValidCoin(inputStack)) {
 			if(convertDown) {
 				Item lowerCoin = ExtendedCoinUtils.getNextLowerCoin(inputStack.getItem());
 				if(lowerCoin != null) {
@@ -121,8 +101,8 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 	public void reCheckVirtual() {
 		// Check for valid input item during exchange
 		ItemStack inputStack = inputSlot.getItem();
-		rightVisualOutputSlot.set(ItemStack.EMPTY);
-		leftVisualOutputSlot.set(ItemStack.EMPTY);
+		convertUpVisualSlot.set(ItemStack.EMPTY);
+		convertDownVisualSlot.set(ItemStack.EMPTY);
 		if(inputStack.isEmpty() || !ExtendedCoinUtils.isValidCoin(inputStack)) {
 			return;
 		}
@@ -176,44 +156,49 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		int inputCount = inputStack.getCount();
 
 		if(!virtual) {
-			rightVisualOutputSlot.set(ItemStack.EMPTY);
-			leftVisualOutputSlot.set(ItemStack.EMPTY);
+			convertUpVisualSlot.set(ItemStack.EMPTY);
+			convertDownVisualSlot.set(ItemStack.EMPTY);
 		}
 
-		if(leftOutputSlot.getItem().isEmpty()) {
+		ItemStack currentOutput = convertDownOutputSlot.getItem();
+
+		if(currentOutput.isEmpty()) {
 			int consumedHigher = Math.min(inputCount, maxHigherFromStackCap);
 			int newLowerCoins = consumedHigher * ratio;
-			if(virtual) {
-				if(newLowerCoins > 0) {
-					leftVisualOutputSlot.set(new ItemStack(toItem, newLowerCoins));
-				}
-				return false;
-			}
 			if(newLowerCoins <= 0) {
 				return false;
 			}
-			leftOutputSlot.set(new ItemStack(toItem, newLowerCoins));
+			if(virtual) {
+				convertDownVisualSlot.set(new ItemStack(toItem, newLowerCoins));
+				return false;
+			}
+			convertDownOutputSlot.set(new ItemStack(toItem, newLowerCoins));
 			inputStack.setCount(inputCount - consumedHigher);
 			inputSlot.set(inputStack);
 			return true;
-		}else if(!virtual) {
-			ItemStack existingOutput = leftOutputSlot.getItem();
-			if(!existingOutput.isEmpty() && existingOutput.getItem() == toItem) {
-				int currentLowerCoinCount = existingOutput.getCount();
-				int stackSizeRemaining = maxStackSize - currentLowerCoinCount;
-				int maxHigherToRemove = Math.min(inputCount, stackSizeRemaining / ratio);
-
-				if(maxHigherToRemove > 0) {
-					leftOutputSlot.set(new ItemStack(toItem, currentLowerCoinCount + (maxHigherToRemove * ratio)));
-					inputStack.setCount(inputCount - maxHigherToRemove);
-					inputSlot.set(inputStack);
-					return true;
-				}
+		}else if(currentOutput.getItem() == toItem) {
+			int effectiveMax = Math.min(maxStackSize, currentOutput.getMaxStackSize());
+			int spaceRemaining = effectiveMax - currentOutput.getCount();
+			if(spaceRemaining <= 0) {
+				return false;
 			}
+			int maxHigherToConvert = Math.min(inputCount, spaceRemaining / ratio);
+			int addedLowerCoins = maxHigherToConvert * ratio;
+			if(addedLowerCoins <= 0) {
+				return false;
+			}
+			if(virtual) {
+				convertDownVisualSlot.set(new ItemStack(toItem, addedLowerCoins));
+				return false;
+			}
+			currentOutput.grow(addedLowerCoins);
+			convertDownOutputSlot.set(currentOutput);
+			inputStack.setCount(inputCount - maxHigherToConvert);
+			inputSlot.set(inputStack);
+			return true;
 		}
 		return false;
 	}
-
 	/**
 	 * Converts a lower denomination currency into a higher denomination currency
 	 * @param toItem The Item to convert to
@@ -242,41 +227,43 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 		int maxStackSize = Math.max(1, new ItemStack(toItem).getMaxStackSize());
 
 		if(!virtual) {
-			rightVisualOutputSlot.set(ItemStack.EMPTY);
-			leftVisualOutputSlot.set(ItemStack.EMPTY);
+			convertUpVisualSlot.set(ItemStack.EMPTY);
+			convertDownVisualSlot.set(ItemStack.EMPTY);
 		}
 
-		if(rightOutputSlot.getItem().isEmpty()) {
+		ItemStack currentOutput = convertUpOutputSlot.getItem();
+
+		if(currentOutput.isEmpty()) {
 			int coinsToPlace = Math.min(maxHigherCoins, maxStackSize);
-			int leftoverHigher = maxHigherCoins - coinsToPlace;
-			if(virtual) {
-				rightVisualOutputSlot.set(new ItemStack(toItem, coinsToPlace));
+			if(coinsToPlace <= 0) {
 				return false;
 			}
-			rightOutputSlot.set(new ItemStack(toItem, coinsToPlace));
+			if(virtual) {
+				convertUpVisualSlot.set(new ItemStack(toItem, coinsToPlace));
+				return false;
+			}
+			int leftoverHigher = maxHigherCoins - coinsToPlace;
+			convertUpOutputSlot.set(new ItemStack(toItem, coinsToPlace));
 			inputStack.setCount((leftoverHigher * ratio) + lowerCoinsRemainder);
 			inputSlot.set(inputStack);
 			return true;
-		}else if(!virtual) {
-			ItemStack existingOutput = rightOutputSlot.getItem();
-			if(!existingOutput.isEmpty() && existingOutput.getItem() == toItem) {
-				if(existingOutput.getCount() >= maxStackSize) {
-					return false;
-				}
-				int addedHigherCoinsCount = maxHigherCoins + existingOutput.getCount();
-				if(addedHigherCoinsCount > maxStackSize) {
-					rightOutputSlot.set(new ItemStack(toItem, maxStackSize));
-					inputStack.setCount((addedHigherCoinsCount - maxStackSize) * ratio + lowerCoinsRemainder);
-					inputSlot.set(inputStack);
-					return true;
-				} else {
-					rightOutputSlot.set(new ItemStack(toItem, addedHigherCoinsCount));
-					inputStack.setCount(lowerCoinsRemainder);
-					inputSlot.set(inputStack);
-					return true;
-				}
+		}else if(currentOutput.getItem() == toItem) {
+			int effectiveMax = Math.min(maxStackSize, currentOutput.getMaxStackSize());
+			int spaceRemaining = effectiveMax - currentOutput.getCount();
+			if (spaceRemaining <= 0) {
+				return false;
 			}
-
+			int coinsToAdd = Math.min(maxHigherCoins, spaceRemaining);
+			if (virtual) {
+				convertUpVisualSlot.set(new ItemStack(toItem, coinsToAdd));
+				return false;
+			}
+			int leftoverHigher = maxHigherCoins - coinsToAdd;
+			currentOutput.grow(coinsToAdd);
+			convertUpOutputSlot.set(currentOutput);
+			inputStack.setCount((leftoverHigher * ratio) + lowerCoinsRemainder);
+			inputSlot.set(inputStack);
+			return true;
 		}
 		return false;
 	}
@@ -334,8 +321,8 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 
 	@Override
 	public ItemStack clicked(int slot1, int slot2, ClickType click, PlayerEntity pPlayer) {
-		if(slot1 == this.leftVisualOutputSlot.index || slot1 == this.rightVisualOutputSlot.index) {
-			return super.clicked(slot1, slot2, click, pPlayer);
+		if(slot1 == this.convertDownVisualSlot.index || slot1 == this.convertUpVisualSlot.index) {
+			return ItemStack.EMPTY;
 		}
 		ItemStack stack = super.clicked(slot1, slot2, click, pPlayer);
 		reCheckVirtual();
@@ -344,7 +331,7 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 
 	@Override
 	public void slotChanged(Container pContainerToSend, int pSlotInd, ItemStack pStack) {
-		if(pSlotInd==this.leftVisualOutputSlot.index || pSlotInd==this.rightVisualOutputSlot.index) {
+		if(pSlotInd==this.convertDownVisualSlot.index || pSlotInd==this.convertUpVisualSlot.index) {
 			return;
 		}
 		reCheckVirtual();
@@ -362,13 +349,13 @@ public class ExtendedCoinExchangeContainer extends Container implements IContain
 	@Override
 	public void removed(PlayerEntity pPlayer) {
 		super.removed(pPlayer);
-		if (!leftOutputSlot.getItem().isEmpty()) {
-			pPlayer.drop(leftOutputSlot.getItem(), false);
-			leftOutputSlot.set(ItemStack.EMPTY);
+		if (!convertDownOutputSlot.getItem().isEmpty()) {
+			pPlayer.drop(convertDownOutputSlot.getItem(), false);
+			convertDownOutputSlot.set(ItemStack.EMPTY);
 		}
-		if (!rightOutputSlot.getItem().isEmpty()) {
-			pPlayer.drop(rightOutputSlot.getItem(), false);
-			rightOutputSlot.set(ItemStack.EMPTY);
+		if (!convertUpOutputSlot.getItem().isEmpty()) {
+			pPlayer.drop(convertUpOutputSlot.getItem(), false);
+			convertUpOutputSlot.set(ItemStack.EMPTY);
 		}
 		if (!inputSlot.getItem().isEmpty()) {
 			pPlayer.drop(inputSlot.getItem(), false);
