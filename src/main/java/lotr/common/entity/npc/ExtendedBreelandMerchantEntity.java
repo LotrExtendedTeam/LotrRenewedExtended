@@ -1,16 +1,11 @@
 package lotr.common.entity.npc;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
-
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.traders.ExtendedTraderTypes;
 
 import lotr.common.entity.npc.data.NPCGenderProvider;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.SpawnReason;
@@ -27,27 +22,12 @@ public class ExtendedBreelandMerchantEntity extends ExtendedBreelandTraderEntity
 
 	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
 
-	private List<UUID> escorts = new ArrayList<>();
-
 	public ExtendedBreelandMerchantEntity(EntityType<? extends ExtendedBreelandMerchantEntity> type, World w) {
 		super(type, w);
 	}
 
 	public static AttributeModifierMap.MutableAttribute createAttributes() {
 		return ExtendedBreelandTraderEntity.regAttrs().add(Attributes.MAX_HEALTH, 25.0D);
-	}
-
-	@Override
-	public void addAdditionalSaveData(CompoundNBT tag) {
-		super.addAdditionalSaveData(tag);
-		ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
-	}
-
-
-	@Override
-	public void readAdditionalSaveData(CompoundNBT tag) {
-		super.readAdditionalSaveData(tag);
-		escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
 	}
 
 	@Override
@@ -66,16 +46,6 @@ public class ExtendedBreelandMerchantEntity extends ExtendedBreelandTraderEntity
 	@Override
 	protected NPCGenderProvider getGenderProvider() {
 		return NPCGenderProvider.MALE;
-	}
-
-	@Override
-	public List<UUID> getEscortUUIDs() {
-		return escorts;
-	}
-
-	@Override
-	public void addEscort(UUID uuid) {
-		escorts.add(uuid);
 	}
 
 	@Override

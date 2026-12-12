@@ -1,7 +1,5 @@
 package lotr.common.entity.npc;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -15,7 +13,6 @@ import lotr.common.entity.npc.data.name.NPCNameGenerator;
 import lotr.common.entity.npc.data.name.NPCNameGenerators;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.LivingEntity;
@@ -40,17 +37,16 @@ import net.minecraft.world.World;
 
 public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIWanderingTraderEntity {
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedGaladhrimWandererEntity.class, DataSerializers.OPTIONAL_UUID);
-	private List<UUID> escorts = new ArrayList<>();
-
-	@Override
-	protected NPCNameGenerator getNameGenerator() {
-		return NPCNameGenerators.SINDARIN;
-	}
 
 	@SuppressWarnings("unchecked")
 	public ExtendedGaladhrimWandererEntity(EntityType<? extends ExtendedAbstractCloakingElfEntity> type, World w) {
 		super(type, w);
 		this.getNPCCombatUpdater().setAttackModeUpdater(StandardAttackModeUpdaters.meleeOnly());
+	}
+
+	@Override
+	protected NPCNameGenerator getNameGenerator() {
+		return NPCNameGenerators.SINDARIN;
 	}
 
 	@Override
@@ -118,20 +114,6 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundNBT tag) {
-		super.addAdditionalSaveData(tag);
-
-		ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
-	}
-
-	@Override
-	public void readAdditionalSaveData(CompoundNBT tag) {
-		super.readAdditionalSaveData(tag);
-
-		escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
-	}
-
-	@Override
 	protected void initialiseAttackGoals(AttackGoalsHolder holder) {
 		holder.setMeleeAttackGoal(this.createElfMeleeAttackGoal());
 	}
@@ -154,15 +136,6 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 		return "speechbank.galadhrim_wanderer.departure." + (random.nextInt(8) + 1);
 	}
 
-	@Override
-	public List<UUID> getEscortUUIDs() {
-		return escorts;
-	}
-
-	@Override
-	public void addEscort(UUID uuid) {
-		escorts.add(uuid);
-	}
 
 	@Override
 	public NPCEntity createEscort() {

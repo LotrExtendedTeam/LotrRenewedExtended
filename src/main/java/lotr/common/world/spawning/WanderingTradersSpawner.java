@@ -6,6 +6,7 @@ import com.github.maximuslotro.lotrrextended.ExtendedLog;
 
 import lotr.common.data.ExtendedLOTRPlayerData;
 import lotr.common.data.LOTRLevelData;
+import lotr.common.entity.npc.ExtendedINPCEntity;
 import lotr.common.entity.npc.ExtendedIWanderingTraderEntity;
 import lotr.common.entity.npc.NPCEntity;
 import lotr.common.world.spawning.WanderingTradersList.ExtendedWanderingTraderData;
@@ -77,13 +78,13 @@ public class WanderingTradersSpawner {
 
 					((ExtendedIWanderingTraderEntity) trader).getTraderData().setWanderingTraderAliveTime(24000);
 					((ExtendedIWanderingTraderEntity) trader).getTraderData().setWanderingTrader(true);
-					((MobEntity) trader).restrictTo(position, 5); // restrict within 5 blocks of spawn point
+					((MobEntity)trader).restrictTo(position, 5); // restrict within 5 blocks of spawn point
 					((MobEntity)trader).setPersistenceRequired();
 					world.addFreshEntityWithPassengers(trader);
 
 					int escortCount = world.random.nextInt(3) + 2;
 					for (int i = 0; i < escortCount; i++) {
-						NPCEntity escort = ((ExtendedIWanderingTraderEntity) trader).createEscort();
+						NPCEntity escort = ((ExtendedIWanderingTraderEntity)trader).createEscort();
 						if (escort != null) {
 							escort.setPersistenceRequired();
 							BlockPos escortPos = new BlockPos(trader.getX(), trader.getY(), trader.getZ());
@@ -91,7 +92,7 @@ public class WanderingTradersSpawner {
 							escort.setPos(trader.getX(), trader.getY(), trader.getZ());
 							world.addFreshEntityWithPassengers(escort);
 							escort.restrictTo(escortPos, 8);
-							((ExtendedIWanderingTraderEntity) trader).addEscort(escort.getUUID());
+							((ExtendedINPCEntity)trader).getTraderInfo().addEscort(escort.getUUID());
 						}
 					}
 

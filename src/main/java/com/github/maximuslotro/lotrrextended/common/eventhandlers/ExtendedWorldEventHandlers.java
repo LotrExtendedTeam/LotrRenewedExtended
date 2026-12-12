@@ -41,8 +41,8 @@ import lotr.common.entity.npc.ExtendedICaptainEntity;
 import lotr.common.entity.npc.ExtendedDunedainRangerEntity;
 import lotr.common.entity.npc.ExtendedINPCEntity;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
-import lotr.common.entity.npc.ExtendedIWanderingTraderEntity;
 import lotr.common.entity.npc.NPCEntity;
+import lotr.common.entity.npc.data.ExtendedNpcTraderInfoHolder;
 import lotr.common.entity.npc.data.NPCEntitySettings;
 import lotr.common.entity.npc.data.NPCEntitySettingsManager;
 import lotr.common.fac.EntityFactionHelper;
@@ -280,14 +280,13 @@ public class ExtendedWorldEventHandlers {
 				((ExtendedINPCEntity)killerEntity).getUnitInfo().markDirty();
 			}
 			// If an NPC is a wandering trader, no respawns, even it is a captain
-			if(deadEntity instanceof ExtendedIMerchantEntity && ((ExtendedINPCEntity) deadEntity).getTraderInfo().isTraderCurrentlyWandering()) {
-				ExtendedIWanderingTraderEntity trader = (ExtendedIWanderingTraderEntity) deadEntity;
-				if (trader.getEscortUUIDs() == null || trader.getEscortUUIDs().isEmpty()) {
+			if(deadEntity instanceof ExtendedINPCEntity && ((ExtendedINPCEntity) deadEntity).getTraderInfo().isTraderCurrentlyWandering()) {
+				ExtendedNpcTraderInfoHolder traderInfo = ((ExtendedINPCEntity)deadEntity).getTraderInfo();
+				if (traderInfo.getEscortUUIDs().isEmpty()) {
 					return;
 				}
 
-				List<NPCEntity> escorts = deadEntity.level.getEntitiesOfClass(NPCEntity.class, 
-					new AxisAlignedBB(deadEntity.blockPosition()).inflate(256), (e) -> trader.getEscortUUIDs().contains(e.getUUID()));
+				List<NPCEntity> escorts = deadEntity.level.getEntitiesOfClass(NPCEntity.class,  new AxisAlignedBB(deadEntity.blockPosition()).inflate(256), (e) -> traderInfo.getEscortUUIDs().contains(e.getUUID()));
 				escorts.forEach(NPCEntity::remove);
 
 				// notify all players that the wandering trader has died

@@ -1,7 +1,5 @@
 package lotr.common.entity.npc;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -17,7 +15,6 @@ import lotr.common.entity.npc.data.NPCGenderProvider;
 import lotr.common.entity.npc.data.name.NPCNameGenerator;
 import lotr.common.entity.npc.data.name.NPCNameGenerators;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.LivingEntity;
@@ -46,7 +43,6 @@ import net.minecraft.world.World;
 public class ExtendedOddmentCollectorEntity extends ManEntity  implements ExtendedINPCEntitySettings, ExtendedIWanderingTraderEntity {
 	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedOddmentCollectorEntity.class, DataSerializers.OPTIONAL_UUID);
-	private List<UUID> escorts = new ArrayList<>();
 
 	public ExtendedOddmentCollectorEntity(EntityType<? extends ExtendedOddmentCollectorEntity> type, World w) {
 		super(type, w);
@@ -94,22 +90,10 @@ public class ExtendedOddmentCollectorEntity extends ManEntity  implements Extend
 		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
 	}
 
-	@Override
-	public void addAdditionalSaveData(CompoundNBT tag) {
-		super.addAdditionalSaveData(tag);
-		ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
-	}
-
 	// Keep non-aggressive since oddment collectors don't have a proper faction
 	@Override
 	protected void addNPCTargetingAI() {
 		this.addNonAggressiveTargetingGoals();
-	}
-
-	@Override
-	public void readAdditionalSaveData(CompoundNBT tag) {
-		super.readAdditionalSaveData(tag);
-		escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
 	}
 
 	// in Legacy the eat and drink pools for Oddment Collectors are based off Dunland
@@ -154,16 +138,6 @@ public class ExtendedOddmentCollectorEntity extends ManEntity  implements Extend
 	@Override
 	protected NPCGenderProvider getGenderProvider() {
 		return NPCGenderProvider.MALE;
-	}
-
-	@Override
-	public List<UUID> getEscortUUIDs() {
-		return escorts;
-	}
-
-	@Override
-	public void addEscort(UUID uuid) {
-		escorts.add(uuid);
 	}
 
 	@Override
