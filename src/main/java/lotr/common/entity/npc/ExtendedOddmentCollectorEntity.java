@@ -44,169 +44,141 @@ import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
 public class ExtendedOddmentCollectorEntity extends ManEntity  implements ExtendedINPCEntitySettings, ExtendedIWanderingTraderEntity {
+	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
+	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedOddmentCollectorEntity.class, DataSerializers.OPTIONAL_UUID);
+	private List<UUID> escorts = new ArrayList<>();
 
-    private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
+	public ExtendedOddmentCollectorEntity(EntityType<? extends ExtendedOddmentCollectorEntity> type, World w) {
+		super(type, w);
+	}
 
-    int lastTickVerifiedPlayerTradingWithIsOnline = 0;
+	@Override
+	protected void addNPCAI() {
+		((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
+		this.getNavigation().setCanFloat(true);
+		this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
+		this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
+		this.initialiseAttackGoals(this.getAttackGoalsHolder());
+		this.addNPCTargetingAI();
 
-    private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedOddmentCollectorEntity.class, DataSerializers.OPTIONAL_UUID);
+		this.goalSelector.addGoal(0, new SwimGoal(this));
+		this.addAttackGoal(2);
+		this.goalSelector.addGoal(4, new OpenDoorGoal(this, true));
+		this.goalSelector.addGoal(7, new WatchSunriseSunsetGoal(this, 0.005F));
+		this.goalSelector.addGoal(8, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.0));
+		this.addConsumingGoals(9);
+		this.goalSelector.addGoal(10, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.02F));
+		this.goalSelector.addGoal(10, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.02F));
+		this.goalSelector.addGoal(11, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
+		this.goalSelector.addGoal(12, new LookRandomlyGoal(this));
+	}
 
-    private List<UUID> escorts = new ArrayList<>();
+	// give them the 5 armor points they have in Legacy
+	public static AttributeModifierMap.MutableAttribute createAttributes() {
+		return AbstractMannishEntity.regAttrs().add(Attributes.ARMOR, 5.0);
+	}
 
+	@Override
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
+	}
 
-    // give them the 5 armor points they have in Legacy
-    public static AttributeModifierMap.MutableAttribute createAttributes() {
-        return AbstractMannishEntity.regAttrs().add(Attributes.ARMOR, 5.0);
-    }
-
-    @Override
-    protected void addNPCAI() {
-        ((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
-        this.getNavigation().setCanFloat(true);
-        this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
-        this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
-        this.initialiseAttackGoals(this.getAttackGoalsHolder());
-        this.addNPCTargetingAI();
-
-        this.goalSelector.addGoal(0, new SwimGoal(this));
-        this.addAttackGoal(2);
-        this.goalSelector.addGoal(4, new OpenDoorGoal(this, true));
-        this.goalSelector.addGoal(7, new WatchSunriseSunsetGoal(this, 0.005F));
-        this.goalSelector.addGoal(8, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.0));
-        this.addConsumingGoals(9);
-        this.goalSelector.addGoal(10, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.02F));
-        this.goalSelector.addGoal(10, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.02F));
-        this.goalSelector.addGoal(11, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
-        this.goalSelector.addGoal(12, new LookRandomlyGoal(this));
-    }
-
-    @Override
-    public void setPlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
-    }
-
-    @Override
+	@Override
 	public Optional<UUID> getPlayerInteractingWith() {
-        return this.entityData.get(PLAYER_TRADING_WITH);
-    }
+		return this.entityData.get(PLAYER_TRADING_WITH);
+	}
 
-    public ExtendedOddmentCollectorEntity(EntityType<? extends ExtendedOddmentCollectorEntity> type, World w) {
-        super(type, w);
-    }
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
+	}
 
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
-    }
+	@Override
+	public void addAdditionalSaveData(CompoundNBT tag) {
+		super.addAdditionalSaveData(tag);
+		ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
+	}
 
-    @Override
-    public void addAdditionalSaveData(CompoundNBT tag) {
-        super.addAdditionalSaveData(tag);
+	// Keep non-aggressive since oddment collectors don't have a proper faction
+	@Override
+	protected void addNPCTargetingAI() {
+		this.addNonAggressiveTargetingGoals();
+	}
 
-        ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
-    }
+	@Override
+	public void readAdditionalSaveData(CompoundNBT tag) {
+		super.readAdditionalSaveData(tag);
+		escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
+	}
 
-    // Keep non-aggressive since oddment collectors don't have a proper faction
-    @Override
-    protected void addNPCTargetingAI() {
-        this.addNonAggressiveTargetingGoals();
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundNBT tag) {
-        super.readAdditionalSaveData(tag);
-
-        escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
-    }
-
-    // in Legacy the eat and drink pools for Oddment Collectors are based off Dunland
-    @Override
+	// in Legacy the eat and drink pools for Oddment Collectors are based off Dunland
+	@Override
 	protected NPCFoodPool getEatPool() {
-        return NPCFoodPools.DUNLENDING;
-    }
+		return NPCFoodPools.DUNLENDING;
+	}
 
-    @Override
+	@Override
 	protected NPCFoodPool getDrinkPool() {
-        return NPCFoodPools.DUNLENDING_DRINK;
-    }
+		return NPCFoodPools.DUNLENDING_DRINK;
+	}
 
-    @Override
+	@Override
 	protected NPCNameGenerator getNameGenerator() {
-        // TODO: In legacy it can pick Rohan, Gondor, Dunland or Bree for names, but I am not sure how that will work
-        //  or if it will be consistent so just doing Dunland for now
-        return NPCNameGenerators.DUNLENDING;
-    }
+		// TODO: In legacy it can pick Rohan, Gondor, Dunland or Bree for names, but I am not sure how that will work
+		//  or if it will be consistent so just doing Dunland for now
+		return NPCNameGenerators.DUNLENDING;
+	}
 
-    @Override
-    protected Goal createAttackGoal() {
-        return new NPCMeleeAttackGoal(this, 1.3);
-    }
+	@Override
+	protected Goal createAttackGoal() {
+		return new NPCMeleeAttackGoal(this, 1.3);
+	}
 
-    @Override
-    public void tick() {
-        super.tick();
+	@Override
+	public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
+		spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
+		this.npcItemsInv.setMeleeWeapon(WEAPONS.getRandomItem(this.random));
+		this.npcItemsInv.setIdleItem(new ItemStack(LOTRItems.SHIRE_HEATHER.get()));
 
-        if (level.isClientSide) {
-            return;
-        }
+		this.setItemSlot(EquipmentSlotType.HEAD, new ItemStack(ExtendedItems.LEATHER_HAT.get()));
 
-        if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-            if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-                UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-                if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-            }
+		return spawnData;
+	}
 
-            lastTickVerifiedPlayerTradingWithIsOnline = 0;
-        } else {
-            lastTickVerifiedPlayerTradingWithIsOnline++;
-        }
-    }
+	@Override
+	public String getDepartureLine() {
+		return "speechbank.oddment_collector.departure." + (random.nextInt(18) + 1);
+	}
 
-    @Override
-    public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
-        spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
-        this.npcItemsInv.setMeleeWeapon(WEAPONS.getRandomItem(this.random));
-        this.npcItemsInv.setIdleItem(new ItemStack(LOTRItems.SHIRE_HEATHER.get()));
-
-        this.setItemSlot(EquipmentSlotType.HEAD, new ItemStack(ExtendedItems.LEATHER_HAT.get()));
-
-        return spawnData;
-    }
-
-    @Override
-    public String getDepartureLine() {
-        return "speechbank.oddment_collector.departure." + (random.nextInt(18) + 1);
-    }
-
-    @Override
+	@Override
 	protected NPCGenderProvider getGenderProvider() {
-        return NPCGenderProvider.MALE;
-    }
+		return NPCGenderProvider.MALE;
+	}
 
-    @Override
-    public List<UUID> getEscortUUIDs() {
-        return escorts;
-    }
+	@Override
+	public List<UUID> getEscortUUIDs() {
+		return escorts;
+	}
 
-    @Override
-    public void addEscort(UUID uuid) {
-        escorts.add(uuid);
-    }
+	@Override
+	public void addEscort(UUID uuid) {
+		escorts.add(uuid);
+	}
 
-    @Override
-    public NPCEntity createEscort() {
-        return null;
-    }
+	@Override
+	public NPCEntity createEscort() {
+		return null;
+	}
 
 	@Override
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.ODDMENT_COLLECTOR;
 	}
 
-    @Override
-    public int getFactionColor() {
-        return this.getFaction().getColor();
-    }
+	@Override
+	public int getFactionColor() {
+		return this.getFaction().getColor();
+	}
 }
 

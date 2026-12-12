@@ -34,8 +34,6 @@ import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
 public class ExtendedGundabadOrcTraderEntity extends GundabadOrcEntity  implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
-	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
-
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedGundabadOrcTraderEntity.class, DataSerializers.OPTIONAL_UUID);
 
 	@SuppressWarnings("unchecked")
@@ -116,26 +114,6 @@ public class ExtendedGundabadOrcTraderEntity extends GundabadOrcEntity  implemen
 		this.setItemSlot(EquipmentSlotType.OFFHAND, ItemStack.EMPTY);
 
 		return spawnData;
-	}
-
-	@Override
-	public void tick() {
-		super.tick();
-
-		if (level.isClientSide) {
-			return;
-		}
-
-		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-			}
-
-			lastTickVerifiedPlayerTradingWithIsOnline = 0;
-		} else {
-			lastTickVerifiedPlayerTradingWithIsOnline++;
-		}
 	}
 
 	@Override

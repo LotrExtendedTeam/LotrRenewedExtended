@@ -39,13 +39,8 @@ import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
 public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIWanderingTraderEntity {
-
-	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
-
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedGaladhrimWandererEntity.class, DataSerializers.OPTIONAL_UUID);
-
 	private List<UUID> escorts = new ArrayList<>();
-
 
 	@Override
 	protected NPCNameGenerator getNameGenerator() {
@@ -144,21 +139,8 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 	@Override
 	public void tick() {
 		super.tick();
-
 		if (level.isClientSide) {
 			moveCloak();
-			return;
-		}
-
-		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-			}
-
-			lastTickVerifiedPlayerTradingWithIsOnline = 0;
-		} else {
-			lastTickVerifiedPlayerTradingWithIsOnline++;
 		}
 	}
 

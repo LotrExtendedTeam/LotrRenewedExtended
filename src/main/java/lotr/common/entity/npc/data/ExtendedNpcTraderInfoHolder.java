@@ -2,7 +2,9 @@ package lotr.common.entity.npc.data;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
+import java.util.UUID;
 
 import javax.annotation.Nonnull;
 
@@ -61,7 +63,7 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 	private boolean loadedData = false;
 	/**
 	 * Tick count used for item tick backs
-	 * */
+	 */
 	private int lastTickCooldownReduced = 0;
 
 	public ExtendedNpcTraderInfoHolder(NPCEntity thisEntity) {
@@ -283,6 +285,16 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 				sendDataToAllBeings();
 				resendData = false;
 			}
+			// Release trader player lock if player is offline (check every 5 seconds for performance)
+			if (thisEntity.tickCount % 100==0) {
+				if (((ExtendedIMerchantEntity)thisEntity).getPlayerInteractingWith().isPresent()) {
+					UUID uuid = ((ExtendedIMerchantEntity)thisEntity).getPlayerInteractingWith().get();
+					if (thisEntity.level.getPlayerByUUID(uuid) == null) {
+						((ExtendedIMerchantEntity)thisEntity).setPlayerInteractingWith(null);
+					}
+				}
+			}
+
 			tickWanderingTrader(thisEntity);
 		}
 	}

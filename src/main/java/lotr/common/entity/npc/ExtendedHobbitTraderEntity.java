@@ -24,9 +24,6 @@ import net.minecraft.pathfinding.PathNodeType;
 import net.minecraft.world.World;
 
 public abstract class ExtendedHobbitTraderEntity extends HobbitEntity implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
-
-	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
-
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedHobbitTraderEntity.class, DataSerializers.OPTIONAL_UUID);
 
 	public ExtendedHobbitTraderEntity(EntityType<? extends HobbitEntity> type, World w) {
@@ -75,26 +72,6 @@ public abstract class ExtendedHobbitTraderEntity extends HobbitEntity implements
 
 	public static AttributeModifierMap.MutableAttribute createAttributes() {
 		return HobbitEntity.regAttrs();
-	}
-
-	@Override
-	public void tick() {
-		super.tick();
-
-		if (level.isClientSide) {
-			return;
-		}
-
-		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-			}
-
-			lastTickVerifiedPlayerTradingWithIsOnline = 0;
-		} else {
-			lastTickVerifiedPlayerTradingWithIsOnline++;
-		}
 	}
 
 	@Override

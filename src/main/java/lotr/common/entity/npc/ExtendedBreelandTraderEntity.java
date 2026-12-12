@@ -14,9 +14,6 @@ import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.world.World;
 
 public abstract class ExtendedBreelandTraderEntity extends BreeManEntity implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
-
-	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
-
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBreelandTraderEntity.class, DataSerializers.OPTIONAL_UUID);
 
 	public ExtendedBreelandTraderEntity(EntityType<? extends BreeManEntity> type, World w) {
@@ -41,26 +38,6 @@ public abstract class ExtendedBreelandTraderEntity extends BreeManEntity impleme
 
 	public static AttributeModifierMap.MutableAttribute createAttributes() {
 		return BreeManEntity.regAttrs().add(Attributes.MAX_HEALTH, 20.0D);
-	}
-
-	@Override
-	public void tick() {
-		super.tick();
-
-		if (level.isClientSide) {
-			return;
-		}
-
-		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-			}
-
-			lastTickVerifiedPlayerTradingWithIsOnline = 0;
-		} else {
-			lastTickVerifiedPlayerTradingWithIsOnline++;
-		}
 	}
 
 	@Override
