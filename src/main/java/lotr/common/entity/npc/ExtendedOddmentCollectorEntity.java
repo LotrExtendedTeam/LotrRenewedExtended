@@ -17,7 +17,6 @@ import lotr.common.entity.npc.data.NPCGenderProvider;
 import lotr.common.entity.npc.data.name.NPCNameGenerator;
 import lotr.common.entity.npc.data.name.NPCNameGenerators;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
 import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
@@ -82,8 +81,8 @@ public class ExtendedOddmentCollectorEntity extends ManEntity  implements Extend
     }
 
     @Override
-    public void updatePlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+    public void setPlayerInteractingWith(UUID uuid) {
+        this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
     }
 
     @Override
@@ -142,16 +141,6 @@ public class ExtendedOddmentCollectorEntity extends ManEntity  implements Extend
     @Override
     protected Goal createAttackGoal() {
         return new NPCMeleeAttackGoal(this, 1.3);
-    }
-
-    @Override
-    public boolean isInteractingWithPlayer() {
-        return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-    }
-
-    @Override
-    public void removePlayerFromInteracting(PlayerEntity player) {
-    	ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
     }
 
     @Override

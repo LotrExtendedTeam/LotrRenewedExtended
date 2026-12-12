@@ -12,7 +12,6 @@ import com.github.maximuslotro.lotrrextended.common.network.ExtendedCOpenTradeMe
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedClientsideSeparatedScreenHandler;
 
-import lotr.common.entity.npc.ExtendedIMerchantEntity;
 import lotr.common.entity.npc.ExtendedIWanderingTraderEntity;
 import lotr.common.entity.npc.NPCEntity;
 import lotr.common.util.representation.ExtendedTrade;
@@ -42,7 +41,6 @@ public class ExtendedTraderHelper {
     }
     public static ActionResultType openTradeMenu(NPCEntity entity, PlayerEntity player) {
         ExtendedPacketHandler.sendToServer(new ExtendedCOpenTradeMenuPacket(entity.getId()));
-        ((ExtendedIMerchantEntity)entity).updatePlayerInteractingWith(player.getUUID());
         return ActionResultType.sidedSuccess(entity.level.isClientSide());
     }
     public static ActionResultType openCaptainMenu(NPCEntity entity, PlayerEntity player) {

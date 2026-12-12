@@ -15,7 +15,6 @@ import lotr.common.entity.npc.data.name.NPCNameGenerator;
 import lotr.common.entity.npc.data.name.NPCNameGenerators;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
 import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
@@ -69,8 +68,8 @@ public class ExtendedRivendellWandererEntity extends ExtendedAbstractCloakingElf
     }
 
     @Override
-    public void updatePlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+    public void setPlayerInteractingWith(UUID uuid) {
+        this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
     }
 
     @Override
@@ -140,16 +139,6 @@ public class ExtendedRivendellWandererEntity extends ExtendedAbstractCloakingElf
     @Override
     protected void initialiseAttackGoals(AttackGoalsHolder holder) {
         holder.setMeleeAttackGoal(this.createElfMeleeAttackGoal());
-    }
-
-    @Override
-    public boolean isInteractingWithPlayer() {
-        return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-    }
-
-    @Override
-    public void removePlayerFromInteracting(PlayerEntity player) {
-    	ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
     }
 
     @Override

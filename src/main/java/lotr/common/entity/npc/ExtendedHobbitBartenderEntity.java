@@ -8,7 +8,6 @@ import com.github.maximuslotro.lotrrextended.common.traders.ExtendedTraderTypes;
 
 import lotr.common.entity.npc.ai.goal.*;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.LivingEntity;
@@ -38,94 +37,84 @@ import net.minecraft.world.World;
  */
 public class ExtendedHobbitBartenderEntity extends HobbitEntity  implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
 
-    int lastTickVerifiedPlayerTradingWithIsOnline = 0;
+	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
 
-    private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedHobbitBartenderEntity.class, DataSerializers.OPTIONAL_UUID);
+	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedHobbitBartenderEntity.class, DataSerializers.OPTIONAL_UUID);
 
-    @Override
-    public void updatePlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
-    }
+	@Override
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
+	}
 
-    @Override
-    public Optional<UUID> getPlayerInteractingWith() {
-        return this.entityData.get(PLAYER_TRADING_WITH);
-    }
+	@Override
+	public Optional<UUID> getPlayerInteractingWith() {
+		return this.entityData.get(PLAYER_TRADING_WITH);
+	}
 
-    public ExtendedHobbitBartenderEntity(EntityType<? extends HobbitEntity> type, World w) {
-        super(type, w);
-    }
+	public ExtendedHobbitBartenderEntity(EntityType<? extends HobbitEntity> type, World w) {
+		super(type, w);
+	}
 
-    // Remove, drink, smoke and eat AIs
-    @Override
+	// Remove, drink, smoke and eat AIs
+	@Override
 	protected void addNPCAI() {
-        ((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
-        this.getNavigation().setCanFloat(true);
-        this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
-        this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
-        this.initialiseAttackGoals(this.getAttackGoalsHolder());
-        this.addNPCTargetingAI();
+		((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
+		this.getNavigation().setCanFloat(true);
+		this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
+		this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
+		this.initialiseAttackGoals(this.getAttackGoalsHolder());
+		this.addNPCTargetingAI();
 
-        this.goalSelector.addGoal(0, new SwimGoal(this));
-        this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, OrcEntity.class, 12.0F, 1.5, 1.8));
-        this.goalSelector.addGoal(2, new PanicGoal(this, 1.6));
-        this.goalSelector.addGoal(9, new OpenDoorGoal(this, true));
-        this.goalSelector.addGoal(10, new ExtendedInteractableTalkToCurrentGoal(this, this));
-        this.goalSelector.addGoal(11, new ExtendedInteractableFriendlyNPCConversationGoal(this, this, 0.001F));
-        this.goalSelector.addGoal(12, new WatchSunriseSunsetGoal(this, 0.01F));
-        this.goalSelector.addGoal(13, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.1));
-        this.goalSelector.addGoal(15, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.05F));
-        this.goalSelector.addGoal(15, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.05F));
-        this.goalSelector.addGoal(16, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
-        this.goalSelector.addGoal(17, new LookRandomlyGoal(this));
-    }
+		this.goalSelector.addGoal(0, new SwimGoal(this));
+		this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, OrcEntity.class, 12.0F, 1.5, 1.8));
+		this.goalSelector.addGoal(2, new PanicGoal(this, 1.6));
+		this.goalSelector.addGoal(9, new OpenDoorGoal(this, true));
+		this.goalSelector.addGoal(10, new ExtendedInteractableTalkToCurrentGoal(this, this));
+		this.goalSelector.addGoal(11, new ExtendedInteractableFriendlyNPCConversationGoal(this, this, 0.001F));
+		this.goalSelector.addGoal(12, new WatchSunriseSunsetGoal(this, 0.01F));
+		this.goalSelector.addGoal(13, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.1));
+		this.goalSelector.addGoal(15, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.05F));
+		this.goalSelector.addGoal(15, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.05F));
+		this.goalSelector.addGoal(16, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
+		this.goalSelector.addGoal(17, new LookRandomlyGoal(this));
+	}
 
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
-    }
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
+	}
 
-    public static AttributeModifierMap.MutableAttribute createAttributes() {
-        return HobbitEntity.regAttrs();
-    }
+	public static AttributeModifierMap.MutableAttribute createAttributes() {
+		return HobbitEntity.regAttrs();
+	}
 
-    @Override
-    public boolean isInteractingWithPlayer() {
-        return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-    }
+	@Override
+	public void tick() {
+		super.tick();
 
-    @Override
-    public void removePlayerFromInteracting(PlayerEntity player) {
-    	ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-    }
+		if (level.isClientSide) {
+			return;
+		}
 
-    @Override
-    public void tick() {
-        super.tick();
+		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
+			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
+				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
+				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
+			}
 
-        if (level.isClientSide) {
-            return;
-        }
+			lastTickVerifiedPlayerTradingWithIsOnline = 0;
+		} else {
+			lastTickVerifiedPlayerTradingWithIsOnline++;
+		}
+	}
 
-        if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-            if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-                UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-                if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-            }
-
-            lastTickVerifiedPlayerTradingWithIsOnline = 0;
-        } else {
-            lastTickVerifiedPlayerTradingWithIsOnline++;
-        }
-    }
-
-    @Override
-    public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
-        spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
-        this.npcItemsInv.setIdleItem(new ItemStack(LOTRItems.WOODEN_MUG.get()));
-        return spawnData;
-    }
+	@Override
+	public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
+		spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
+		this.npcItemsInv.setIdleItem(new ItemStack(LOTRItems.WOODEN_MUG.get()));
+		return spawnData;
+	}
 
 	@Override
 	public ResourceLocation getTraderProfileId() {

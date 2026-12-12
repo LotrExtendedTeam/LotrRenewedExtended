@@ -43,13 +43,12 @@ public interface ExtendedIMerchantEntity extends ExtendedITraderEntity {
 	default boolean canTradeWithPlayer(PlayerEntity player) {
 		return isFriendlyAndAlignedWithLevel(player, getTraderData().getTradingAlignmentRequiredDualSided());
 	}
-	/**
-     * Checks if the trader is currently interacting with any player.
-     *
-     * @return True if interacting with a player, false otherwise.
-     */
-	@Deprecated
-    boolean isInteractingWithPlayer();
+    default boolean canTradeWithPlayerInterracting(PlayerEntity pPlayer){
+		return !getPlayerInteractingWith().isPresent() || getPlayerInteractingWith().get().equals(pPlayer.getUUID());
+	}
+    default boolean isInteractingWithPlayer(PlayerEntity pPlayer){
+		return getPlayerInteractingWith().isPresent() && getPlayerInteractingWith().get().equals(pPlayer.getUUID());
+	}
     /**
      * Gets the UUID of the player currently interacting with the trader, if any.
      *
@@ -58,17 +57,10 @@ public interface ExtendedIMerchantEntity extends ExtendedITraderEntity {
 	@Deprecated
     Optional<UUID> getPlayerInteractingWith();
     /**
-     * Updates the currently interacting player by UUID.
+     * Updates the currently interacting player by UUID. Can be null
      *
      * @param uuid The UUID of the player interacting with the trader.
      */
 	@Deprecated
-    void updatePlayerInteractingWith(UUID uuid);
-    /**
-     * Removes the specified player from interacting with the trader.
-     *
-     * @param player The player to remove.
-     */
-	@Deprecated
-    void removePlayerFromInteracting(PlayerEntity player);
+    void setPlayerInteractingWith(UUID uuid);
 }

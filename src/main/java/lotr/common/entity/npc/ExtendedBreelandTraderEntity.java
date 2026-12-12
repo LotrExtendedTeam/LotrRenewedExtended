@@ -5,11 +5,9 @@ import java.util.UUID;
 
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
@@ -17,64 +15,54 @@ import net.minecraft.world.World;
 
 public abstract class ExtendedBreelandTraderEntity extends BreeManEntity  implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
 
-    int lastTickVerifiedPlayerTradingWithIsOnline = 0;
+	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
 
-    private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBreelandTraderEntity.class, DataSerializers.OPTIONAL_UUID);
+	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBreelandTraderEntity.class, DataSerializers.OPTIONAL_UUID);
 
-    public ExtendedBreelandTraderEntity(EntityType<? extends BreeManEntity> type, World w) {
-        super(type, w);
-    }
+	public ExtendedBreelandTraderEntity(EntityType<? extends BreeManEntity> type, World w) {
+		super(type, w);
+	}
 
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
-    }
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
+	}
 
-    @Override
-    public void updatePlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
-    }
+	@Override
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
+	}
 
-    @Override
-    public Optional<UUID> getPlayerInteractingWith() {
-        return this.entityData.get(PLAYER_TRADING_WITH);
-    }
+	@Override
+	public Optional<UUID> getPlayerInteractingWith() {
+		return this.entityData.get(PLAYER_TRADING_WITH);
+	}
 
-    public static AttributeModifierMap.MutableAttribute createAttributes() {
-        return BreeManEntity.regAttrs().add(Attributes.MAX_HEALTH, 20.0D);
-    }
+	public static AttributeModifierMap.MutableAttribute createAttributes() {
+		return BreeManEntity.regAttrs().add(Attributes.MAX_HEALTH, 20.0D);
+	}
 
-    @Override
-    public boolean isInteractingWithPlayer() {
-        return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-    }
+	@Override
+	public void tick() {
+		super.tick();
 
-    @Override
-    public void removePlayerFromInteracting(PlayerEntity player) {
-    	ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-    }
+		if (level.isClientSide) {
+			return;
+		}
 
-    @Override
-    public void tick() {
-        super.tick();
+		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
+			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
+				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
+				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
+			}
 
-        if (level.isClientSide) {
-            return;
-        }
+			lastTickVerifiedPlayerTradingWithIsOnline = 0;
+		} else {
+			lastTickVerifiedPlayerTradingWithIsOnline++;
+		}
+	}
 
-        if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-            if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-                UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-                if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-            }
-
-            lastTickVerifiedPlayerTradingWithIsOnline = 0;
-        } else {
-            lastTickVerifiedPlayerTradingWithIsOnline++;
-        }
-    }
-	
 	@Override
 	protected void addNPCTargetingAI() {
 		if(ExtendedServerConfig.enableLegacyTraderPassiveBehavior.get()) {

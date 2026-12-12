@@ -13,7 +13,6 @@ import lotr.common.entity.npc.ai.goal.*;
 import lotr.common.entity.npc.data.NPCGenderProvider;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
 import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
@@ -39,160 +38,150 @@ import net.minecraft.world.World;
 
 public class ExtendedBlueMountainsMerchantEntity extends BlueDwarfEntity  implements ExtendedINPCEntitySettings, ExtendedIWanderingTraderEntity {
 
-    int lastTickVerifiedPlayerTradingWithIsOnline = 0;
+	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
 
-    private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBlueMountainsMerchantEntity.class, DataSerializers.OPTIONAL_UUID);
+	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBlueMountainsMerchantEntity.class, DataSerializers.OPTIONAL_UUID);
 
-    private List<UUID> escorts = new ArrayList<>();
+	private List<UUID> escorts = new ArrayList<>();
 
-    public static AttributeModifierMap.MutableAttribute createAttributes() {
-        return DwarfEntity.regAttrs();
-    }
+	public static AttributeModifierMap.MutableAttribute createAttributes() {
+		return DwarfEntity.regAttrs();
+	}
 
-    @Override
-    protected void addNPCAI() {
-        ((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
-        this.getNavigation().setCanFloat(true);
-        this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
-        this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
-        this.initialiseAttackGoals(this.getAttackGoalsHolder());
-        this.addNPCTargetingAI();
+	@Override
+	protected void addNPCAI() {
+		((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
+		this.getNavigation().setCanFloat(true);
+		this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
+		this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
+		this.initialiseAttackGoals(this.getAttackGoalsHolder());
+		this.addNPCTargetingAI();
 
-        this.goalSelector.addGoal(0, new SwimGoal(this));
-        this.addAttackGoal(3);
-        this.goalSelector.addGoal(9, new OpenDoorGoal(this, true));
-        this.goalSelector.addGoal(10, new ExtendedInteractableTalkToCurrentGoal(this, this));
-        this.goalSelector.addGoal(11, new ExtendedInteractableFriendlyNPCConversationGoal(this, this, 0.001F));
-        this.goalSelector.addGoal(12, new WatchSunriseSunsetGoal(this, 0.001F));
-        this.goalSelector.addGoal(13, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.0));
-        this.goalSelector.addGoal(14, new NPCEatGoal(this, this.getEatPool(), 6000));
-        this.goalSelector.addGoal(14, new NPCDrinkGoal(this, this.getDrinkPool(), 6000));
-        this.goalSelector.addGoal(15, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.02F));
-        this.goalSelector.addGoal(15, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.02F));
-        this.goalSelector.addGoal(16, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
-        this.goalSelector.addGoal(17, new LookRandomlyGoal(this));
-    }
+		this.goalSelector.addGoal(0, new SwimGoal(this));
+		this.addAttackGoal(3);
+		this.goalSelector.addGoal(9, new OpenDoorGoal(this, true));
+		this.goalSelector.addGoal(10, new ExtendedInteractableTalkToCurrentGoal(this, this));
+		this.goalSelector.addGoal(11, new ExtendedInteractableFriendlyNPCConversationGoal(this, this, 0.001F));
+		this.goalSelector.addGoal(12, new WatchSunriseSunsetGoal(this, 0.001F));
+		this.goalSelector.addGoal(13, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.0));
+		this.goalSelector.addGoal(14, new NPCEatGoal(this, this.getEatPool(), 6000));
+		this.goalSelector.addGoal(14, new NPCDrinkGoal(this, this.getDrinkPool(), 6000));
+		this.goalSelector.addGoal(15, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.02F));
+		this.goalSelector.addGoal(15, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.02F));
+		this.goalSelector.addGoal(16, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
+		this.goalSelector.addGoal(17, new LookRandomlyGoal(this));
+	}
 
-    @Override
-    public void updatePlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
-    }
+	@Override
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
+	}
 
-    @Override
-    public Optional<UUID> getPlayerInteractingWith() {
-        return this.entityData.get(PLAYER_TRADING_WITH);
-    }
+	@Override
+	public Optional<UUID> getPlayerInteractingWith() {
+		return this.entityData.get(PLAYER_TRADING_WITH);
+	}
 
-    public ExtendedBlueMountainsMerchantEntity(EntityType<? extends ExtendedBlueMountainsMerchantEntity> type, World w) {
-        super(type, w);
-    }
+	public ExtendedBlueMountainsMerchantEntity(EntityType<? extends ExtendedBlueMountainsMerchantEntity> type, World w) {
+		super(type, w);
+	}
 
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
-    }
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
+	}
 
-    @Override
-    public void addAdditionalSaveData(CompoundNBT tag) {
-        super.addAdditionalSaveData(tag);
+	@Override
+	public void addAdditionalSaveData(CompoundNBT tag) {
+		super.addAdditionalSaveData(tag);
 
-        ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
-    }
+		ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
+	}
 
-    @Override
-    protected void addNPCTargetingAI() {
-    	if(ExtendedServerConfig.enableLegacyTraderPassiveBehavior.get()) {
+	@Override
+	protected void addNPCTargetingAI() {
+		if(ExtendedServerConfig.enableLegacyTraderPassiveBehavior.get()) {
 			this.addNonAggressiveTargetingGoals();
 		}else {
 			this.addAggressiveTargetingGoals();
 		}
-    }
+	}
 
-    @Override
-    public void readAdditionalSaveData(CompoundNBT tag) {
-        super.readAdditionalSaveData(tag);
+	@Override
+	public void readAdditionalSaveData(CompoundNBT tag) {
+		super.readAdditionalSaveData(tag);
 
-        escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
-    }
+		escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
+	}
 
-    @Override
-    protected void initialiseAttackGoals(AttackGoalsHolder holder) {
-        holder.setMeleeAttackGoal(this.createDwarfAttackGoal());
-    }
+	@Override
+	protected void initialiseAttackGoals(AttackGoalsHolder holder) {
+		holder.setMeleeAttackGoal(this.createDwarfAttackGoal());
+	}
 
-    @Override
-    public boolean isInteractingWithPlayer() {
-        return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-    }
+	@Override
+	public void tick() {
+		super.tick();
 
-    @Override
-    public void removePlayerFromInteracting(PlayerEntity player) {
-    	ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-    }
+		if (level.isClientSide) {
+			return;
+		}
 
-    @Override
-    public void tick() {
-        super.tick();
+		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
+			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
+				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
+				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
+			}
 
-        if (level.isClientSide) {
-            return;
-        }
+			lastTickVerifiedPlayerTradingWithIsOnline = 0;
+		} else {
+			lastTickVerifiedPlayerTradingWithIsOnline++;
+		}
+	}
 
-        if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-            if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-                UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-                if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-            }
+	@Override
+	public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
+		spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
+		this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.BLUE_DWARVEN_DAGGER.get()));
+		this.npcItemsInv.clearIdleItem();
 
-            lastTickVerifiedPlayerTradingWithIsOnline = 0;
-        } else {
-            lastTickVerifiedPlayerTradingWithIsOnline++;
-        }
-    }
+		return spawnData;
+	}
 
-    @Override
-    public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
-        spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
-        this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.BLUE_DWARVEN_DAGGER.get()));
-        this.npcItemsInv.clearIdleItem();
+	@Override
+	public String getDepartureLine() {
+		return "speechbank.blue_mountains_merchant.departure." + (random.nextInt(10) + 1);
+	}
 
-        return spawnData;
-    }
-
-    @Override
-    public String getDepartureLine() {
-        return "speechbank.blue_mountains_merchant.departure." + (random.nextInt(10) + 1);
-    }
-
-    @Override
+	@Override
 	protected NPCGenderProvider getGenderProvider() {
-        return NPCGenderProvider.MALE;
-    }
+		return NPCGenderProvider.MALE;
+	}
 
-    @Override
-    public List<UUID> getEscortUUIDs() {
-        return escorts;
-    }
+	@Override
+	public List<UUID> getEscortUUIDs() {
+		return escorts;
+	}
 
-    @Override
-    public void addEscort(UUID uuid) {
-        escorts.add(uuid);
-    }
+	@Override
+	public void addEscort(UUID uuid) {
+		escorts.add(uuid);
+	}
 
-    @Override
-    public NPCEntity createEscort() {
-        return LOTREntities.BLUE_MOUNTAINS_DWARF.get().create(level);
-    }
+	@Override
+	public NPCEntity createEscort() {
+		return LOTREntities.BLUE_MOUNTAINS_DWARF.get().create(level);
+	}
 
 	@Override
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.BLUE_MOUNTAINS_MERCHANT;
 	}
 
-    @Override
-    public int getFactionColor() {
-        return this.getFaction().getColor();
-    }
+	@Override
+	public int getFactionColor() {
+		return this.getFaction().getColor();
+	}
 }
 

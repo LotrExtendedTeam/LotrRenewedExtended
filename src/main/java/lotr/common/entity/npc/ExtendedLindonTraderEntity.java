@@ -7,7 +7,6 @@ import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 
 import lotr.common.entity.npc.ai.goal.*;
 import lotr.common.entity.npc.data.NPCGenderProvider;
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
@@ -59,8 +58,8 @@ public abstract class ExtendedLindonTraderEntity extends LindonElfEntity  implem
 	}
 
 	@Override
-	public void updatePlayerInteractingWith(UUID uuid) {
-		this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
 	}
 
 	@Override
@@ -85,16 +84,6 @@ public abstract class ExtendedLindonTraderEntity extends LindonElfEntity  implem
 		}else {
 			this.addAggressiveTargetingGoals();
 		}
-	}
-
-	@Override
-	public boolean isInteractingWithPlayer() {
-		return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-	}
-
-	@Override
-	public void removePlayerFromInteracting(PlayerEntity player) {
-		ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
 	}
 
 	@Override

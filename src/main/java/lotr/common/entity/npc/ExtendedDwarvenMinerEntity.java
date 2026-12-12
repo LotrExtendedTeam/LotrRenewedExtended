@@ -10,7 +10,6 @@ import lotr.common.entity.npc.ai.AttackGoalsHolder;
 import lotr.common.entity.npc.ai.goal.*;
 import lotr.common.entity.npc.data.NPCGenderProvider;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.LivingEntity;
@@ -73,8 +72,8 @@ public class ExtendedDwarvenMinerEntity extends DwarfEntity implements ExtendedI
 	}
 
 	@Override
-	public void updatePlayerInteractingWith(UUID uuid) {
-		this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
 	}
 
 	@Override
@@ -104,16 +103,6 @@ public class ExtendedDwarvenMinerEntity extends DwarfEntity implements ExtendedI
 	@Override
 	protected void initialiseAttackGoals(AttackGoalsHolder holder) {
 		holder.setMeleeAttackGoal(this.createDwarfAttackGoal());
-	}
-
-	@Override
-	public boolean isInteractingWithPlayer() {
-		return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-	}
-
-	@Override
-	public void removePlayerFromInteracting(PlayerEntity player) {
-		ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
 	}
 
 	@Override

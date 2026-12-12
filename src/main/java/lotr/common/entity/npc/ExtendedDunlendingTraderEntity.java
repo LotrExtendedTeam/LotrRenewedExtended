@@ -5,10 +5,8 @@ import java.util.UUID;
 
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
@@ -35,23 +33,13 @@ public abstract class ExtendedDunlendingTraderEntity extends DunlendingEntity im
 	}
 
 	@Override
-	public void updatePlayerInteractingWith(UUID uuid) {
-		this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
 	}
 
 	@Override
 	public Optional<UUID> getPlayerInteractingWith() {
 		return this.entityData.get(PLAYER_TRADING_WITH);
-	}
-
-	@Override
-	public boolean isInteractingWithPlayer() {
-		return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-	}
-
-	@Override
-	public void removePlayerFromInteracting(PlayerEntity player) {
-		ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
 	}
 
 	@Override

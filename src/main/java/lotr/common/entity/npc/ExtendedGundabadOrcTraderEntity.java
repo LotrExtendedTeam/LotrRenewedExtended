@@ -11,7 +11,6 @@ import lotr.common.entity.npc.ai.StandardAttackModeUpdaters;
 import lotr.common.entity.npc.ai.goal.*;
 import lotr.common.entity.npc.data.NPCFoodPools;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.LivingEntity;
@@ -35,9 +34,9 @@ import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
 public class ExtendedGundabadOrcTraderEntity extends GundabadOrcEntity  implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
-    int lastTickVerifiedPlayerTradingWithIsOnline = 0;
+	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
 
-    private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedGundabadOrcTraderEntity.class, DataSerializers.OPTIONAL_UUID);
+	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedGundabadOrcTraderEntity.class, DataSerializers.OPTIONAL_UUID);
 
 	@SuppressWarnings("unchecked")
 	public ExtendedGundabadOrcTraderEntity(EntityType<? extends GundabadOrcEntity> type, World w) {
@@ -74,41 +73,41 @@ public class ExtendedGundabadOrcTraderEntity extends GundabadOrcEntity  implemen
 		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
 	}
 
-    @Override
-    public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
-        spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
-        this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.MORDOR_DAGGER.get()));
-        this.npcItemsInv.clearRangedWeapon(); // orc traders do not have ranged weapons
-        this.npcItemsInv.setIdleItemsFromMeleeWeapons();
-        ItemStack headItem;
-        ItemStack chestItem;
-        ItemStack legaItem;
-        ItemStack bootsItem;
-        if (random.nextInt(500) == 0) {
-        	headItem= new ItemStack(ExtendedItems.WHITE_WARG_HELMET.get());
-            chestItem= new ItemStack(ExtendedItems.WHITE_WARG_CHESTPLATE.get());
-            legaItem= new ItemStack(ExtendedItems.WHITE_WARG_LEGGINGS.get());
-            bootsItem= new ItemStack(ExtendedItems.WHITE_WARG_BOOTS.get());
+	@Override
+	public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
+		spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
+		this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.MORDOR_DAGGER.get()));
+		this.npcItemsInv.clearRangedWeapon(); // orc traders do not have ranged weapons
+		this.npcItemsInv.setIdleItemsFromMeleeWeapons();
+		ItemStack headItem;
+		ItemStack chestItem;
+		ItemStack legaItem;
+		ItemStack bootsItem;
+		if (random.nextInt(500) == 0) {
+			headItem= new ItemStack(ExtendedItems.WHITE_WARG_HELMET.get());
+			chestItem= new ItemStack(ExtendedItems.WHITE_WARG_CHESTPLATE.get());
+			legaItem= new ItemStack(ExtendedItems.WHITE_WARG_LEGGINGS.get());
+			bootsItem= new ItemStack(ExtendedItems.WHITE_WARG_BOOTS.get());
 		} else if (random.nextInt(24) == 0) {
-        	headItem= new ItemStack(ExtendedItems.BLACK_WARG_HELMET.get());
-            chestItem= new ItemStack(ExtendedItems.BLACK_WARG_CHESTPLATE.get());
-            legaItem= new ItemStack(ExtendedItems.BLACK_WARG_LEGGINGS.get());
-            bootsItem= new ItemStack(ExtendedItems.BLACK_WARG_BOOTS.get());
+			headItem= new ItemStack(ExtendedItems.BLACK_WARG_HELMET.get());
+			chestItem= new ItemStack(ExtendedItems.BLACK_WARG_CHESTPLATE.get());
+			legaItem= new ItemStack(ExtendedItems.BLACK_WARG_LEGGINGS.get());
+			bootsItem= new ItemStack(ExtendedItems.BLACK_WARG_BOOTS.get());
 		} else if (random.nextInt(10) == 0) {
-        	headItem= new ItemStack(ExtendedItems.SILVER_WARG_HELMET.get());
-            chestItem= new ItemStack(ExtendedItems.SILVER_WARG_CHESTPLATE.get());
-            legaItem= new ItemStack(ExtendedItems.SILVER_WARG_LEGGINGS.get());
-            bootsItem= new ItemStack(ExtendedItems.SILVER_WARG_BOOTS.get());
+			headItem= new ItemStack(ExtendedItems.SILVER_WARG_HELMET.get());
+			chestItem= new ItemStack(ExtendedItems.SILVER_WARG_CHESTPLATE.get());
+			legaItem= new ItemStack(ExtendedItems.SILVER_WARG_LEGGINGS.get());
+			bootsItem= new ItemStack(ExtendedItems.SILVER_WARG_BOOTS.get());
 		} else if(random.nextInt(3) == 0) {
-        	headItem= new ItemStack(ExtendedItems.BROWN_WARG_HELMET.get());
-            chestItem= new ItemStack(ExtendedItems.BROWN_WARG_CHESTPLATE.get());
-            legaItem= new ItemStack(ExtendedItems.BROWN_WARG_LEGGINGS.get());
-            bootsItem= new ItemStack(ExtendedItems.BROWN_WARG_BOOTS.get());
+			headItem= new ItemStack(ExtendedItems.BROWN_WARG_HELMET.get());
+			chestItem= new ItemStack(ExtendedItems.BROWN_WARG_CHESTPLATE.get());
+			legaItem= new ItemStack(ExtendedItems.BROWN_WARG_LEGGINGS.get());
+			bootsItem= new ItemStack(ExtendedItems.BROWN_WARG_BOOTS.get());
 		}else{
-        	headItem= new ItemStack(ExtendedItems.GRAY_WARG_HELMET.get());
-            chestItem= new ItemStack(ExtendedItems.GRAY_WARG_CHESTPLATE.get());
-            legaItem= new ItemStack(ExtendedItems.GRAY_WARG_LEGGINGS.get());
-            bootsItem= new ItemStack(ExtendedItems.GRAY_WARG_BOOTS.get());
+			headItem= new ItemStack(ExtendedItems.GRAY_WARG_HELMET.get());
+			chestItem= new ItemStack(ExtendedItems.GRAY_WARG_CHESTPLATE.get());
+			legaItem= new ItemStack(ExtendedItems.GRAY_WARG_LEGGINGS.get());
+			bootsItem= new ItemStack(ExtendedItems.GRAY_WARG_BOOTS.get());
 		}
 		this.setItemSlot(EquipmentSlotType.FEET, bootsItem);
 		this.setItemSlot(EquipmentSlotType.LEGS, legaItem);
@@ -116,8 +115,8 @@ public class ExtendedGundabadOrcTraderEntity extends GundabadOrcEntity  implemen
 		this.setItemSlot(EquipmentSlotType.HEAD, headItem);
 		this.setItemSlot(EquipmentSlotType.OFFHAND, ItemStack.EMPTY);
 
-        return spawnData;
-    }
+		return spawnData;
+	}
 
 	@Override
 	public void tick() {
@@ -140,18 +139,8 @@ public class ExtendedGundabadOrcTraderEntity extends GundabadOrcEntity  implemen
 	}
 
 	@Override
-	public boolean isInteractingWithPlayer() {
-		return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-	}
-
-	@Override
-	public void removePlayerFromInteracting(PlayerEntity player) {
-		ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-	}
-
-	@Override
-	public void updatePlayerInteractingWith(UUID uuid) {
-		this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
 	}
 
 	@Override
