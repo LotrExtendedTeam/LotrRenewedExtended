@@ -99,6 +99,7 @@ public class BiomeStructureAdder {
 		addStructureToMap(tempMap, ExtendedStructuresV5.DUNLAND_HILLFORT.get());
 		addStructureToMap(tempMap, ExtendedStructuresV5.DUNLAND_VILLAGE.get());
 		addStructureToMap(tempMap, ExtendedStructuresV5.IRON_HILLS_MINE.get());
+		addStructureToMap(tempMap, ExtendedStructuresV5.CAPTAIN_TOWERS.get());
 		provider.generator.getSettings().structureConfig = tempMap;
 	}
 
@@ -306,6 +307,26 @@ public class BiomeStructureAdder {
 				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_DUNLAND_VILLAGE);
 			}else if(biomeName.equals(ExtendedBiomePointers.IRON_HILLS.location())) {
 				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_IRON_HILLS_MINE);
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_DWARVEN_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.LOTHLORIEN.location()) || biomeName.equals(ExtendedBiomePointers.LOTHLORIEN_EAVES.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_GALADHRIM_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.DALE.location()) || biomeName.equals(ExtendedBiomePointers.NORTHERN_DALE.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_DALE_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.UMBAR.location()) || biomeName.equals(ExtendedBiomePointers.UMBAR_HILLS.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_UMBAR_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.UMBAR_FOREST.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_UMBAR_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.HARNENNOR.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_HARNENNOR_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.ROHAN.location()) || biomeName.equals(ExtendedBiomePointers.WOLD.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_ROHAN_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.MORDOR.location()) || biomeName.equals(ExtendedBiomePointers.GORGOROTH.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_MORDOR_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.FURTHER_GONDOR.location()) || biomeName.equals(ExtendedBiomePointers.ANORIEN.location())
+				|| biomeName.equals(ExtendedBiomePointers.ANFALAS.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_GONDOR_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.WOODLAND_REALM.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_WOODLAND_REALM_CAPTAIN_TOWER);
 			}
 		}
 	}
