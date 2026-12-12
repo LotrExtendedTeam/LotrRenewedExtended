@@ -14,7 +14,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
-public class ExtendedBlueMountainsMerchantEntity extends ExtendedBlueMountainsTraderEntity implements ExtendedIWanderingTraderEntity {
+public class ExtendedBlueMountainsMerchantEntity extends ExtendedBlueMountainsTraderEntity implements ExtendedIMerchantEntity {
 
 	public ExtendedBlueMountainsMerchantEntity(EntityType<? extends ExtendedBlueMountainsMerchantEntity> type, World w) {
 		super(type, w);
@@ -42,10 +42,4 @@ public class ExtendedBlueMountainsMerchantEntity extends ExtendedBlueMountainsTr
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.BLUE_MOUNTAINS_MERCHANT;
 	}
-
-	@Override
-	public int getFactionColor() {
-		return this.getFaction().getColor();
-	}
 }
-

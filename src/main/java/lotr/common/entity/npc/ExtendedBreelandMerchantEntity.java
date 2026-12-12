@@ -18,7 +18,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
-public class ExtendedBreelandMerchantEntity extends ExtendedBreelandTraderEntity implements ExtendedIWanderingTraderEntity {
+
+public class ExtendedBreelandMerchantEntity extends ExtendedBreelandTraderEntity implements ExtendedIMerchantEntity {
 
 	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
 
@@ -56,10 +57,5 @@ public class ExtendedBreelandMerchantEntity extends ExtendedBreelandTraderEntity
 	@Override
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.BREE_MERCHANT;
-	}
-
-	@Override
-	public int getFactionColor() {
-		return this.getFaction().getColor();
 	}
 }

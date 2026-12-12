@@ -35,7 +35,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
-public class ExtendedRivendellWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIWanderingTraderEntity {
+public class ExtendedRivendellWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIMerchantEntity {
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedRivendellWandererEntity.class, DataSerializers.OPTIONAL_UUID);
 
 	@SuppressWarnings("unchecked")
@@ -144,11 +144,6 @@ public class ExtendedRivendellWandererEntity extends ExtendedAbstractCloakingElf
 	@Override
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.RIVENDELL_WANDERER;
-	}
-
-	@Override
-	public int getFactionColor() {
-		return this.getFaction().getColor();
 	}
 
 	@Override

@@ -21,7 +21,6 @@ import lotr.common.data.ExtendedLOTRPlayerData;
 import lotr.common.data.LOTRLevelData;
 import lotr.common.entity.npc.ExtendedINPCEntity;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
-import lotr.common.entity.npc.ExtendedIWanderingTraderEntity;
 import lotr.common.entity.npc.NPCEntity;
 import lotr.common.util.ExtendedTraderHelper;
 import lotr.common.util.representation.ExtendedTrade;
@@ -495,7 +494,7 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 		if (isTraderCurrentlyWandering()) {
 			if (wanderingTraderAliveTime < 1) {
 				// notify players the traveling trader has departed
-				Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(((ExtendedIWanderingTraderEntity) npc).getFactionColor()));
+				Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(npc.getFaction().getColor()));
 				for (PlayerEntity player : npc.level.players()) {
 					if(((ExtendedLOTRPlayerData)LOTRLevelData.serverInstance().getData(player)).getExtendedMiscData().doHighContrastMessages()) {
 						player.sendMessage(new TranslationTextComponent("chat.wandering_trader.left_the_area", npc.getName().copy().withStyle(npcNameStyle)), Util.NIL_UUID);
@@ -507,10 +506,7 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 				npc.remove();
 
 				if (!getEscortUUIDs().isEmpty()) {
-					AxisAlignedBB initial = new AxisAlignedBB(npc.getX(), npc.getY(), npc.getZ(),
-						npc.getX() + 1, npc.getY() + 1, npc.getZ() + 1);
-					List<NPCEntity> potentialEscorts = npc.level.getEntitiesOfClass(NPCEntity.class, initial.inflate(256));
-
+					List<NPCEntity> potentialEscorts = npc.level.getEntitiesOfClass(NPCEntity.class, new AxisAlignedBB(npc.blockPosition()).inflate(256));
 					for (NPCEntity entity : potentialEscorts) {
 						if (getEscortUUIDs().contains(entity.getUUID())) {
 							entity.remove();
@@ -522,14 +518,13 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 				wanderingTraderAliveTime-=1;
 				// warn players nearby at 4 minutes left
 				if (wanderingTraderAliveTime == 2400) {
-					AxisAlignedBB initial = new AxisAlignedBB(npc.getX(), npc.getY(), npc.getZ(), npc.getX() + 1, npc.getY() + 1, npc.getZ() + 1);
-					List<PlayerEntity> playersInRange = npc.level.getEntitiesOfClass(PlayerEntity.class, initial.inflate(80));
-					Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(((ExtendedIWanderingTraderEntity) npc).getFactionColor()));
+					List<PlayerEntity> playersInRange = npc.level.getEntitiesOfClass(PlayerEntity.class, new AxisAlignedBB(npc.blockPosition()).inflate(128));
+					Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(npc.getFaction().getColor()));
 					for (PlayerEntity player : playersInRange) {
 						if(((ExtendedLOTRPlayerData)LOTRLevelData.serverInstance().getData(player)).getExtendedMiscData().doHighContrastMessages()) {
-							player.sendMessage(new TranslationTextComponent(((ExtendedIWanderingTraderEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(npcNameStyle), player.getName()), Util.NIL_UUID);
+							player.sendMessage(new TranslationTextComponent(((ExtendedIMerchantEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(npcNameStyle), player.getName()), Util.NIL_UUID);
 						}else {
-							player.sendMessage(new TranslationTextComponent(((ExtendedIWanderingTraderEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(TextFormatting.YELLOW), player.getName()), Util.NIL_UUID);
+							player.sendMessage(new TranslationTextComponent(((ExtendedIMerchantEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(TextFormatting.YELLOW), player.getName()), Util.NIL_UUID);
 						}
 					}
 				}

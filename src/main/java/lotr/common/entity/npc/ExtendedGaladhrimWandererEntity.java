@@ -35,7 +35,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
-public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIWanderingTraderEntity {
+public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIMerchantEntity {
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedGaladhrimWandererEntity.class, DataSerializers.OPTIONAL_UUID);
 
 	@SuppressWarnings("unchecked")
@@ -145,11 +145,6 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 	@Override
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.GALADHRIM_WANDERER;
-	}
-
-	@Override
-	public int getFactionColor() {
-		return this.getFaction().getColor();
 	}
 
 	@Override

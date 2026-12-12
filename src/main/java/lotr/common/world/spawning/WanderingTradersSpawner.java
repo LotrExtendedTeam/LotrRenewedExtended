@@ -6,8 +6,8 @@ import com.github.maximuslotro.lotrrextended.ExtendedLog;
 
 import lotr.common.data.ExtendedLOTRPlayerData;
 import lotr.common.data.LOTRLevelData;
+import lotr.common.entity.npc.ExtendedIMerchantEntity;
 import lotr.common.entity.npc.ExtendedINPCEntity;
-import lotr.common.entity.npc.ExtendedIWanderingTraderEntity;
 import lotr.common.entity.npc.NPCEntity;
 import lotr.common.world.spawning.WanderingTradersList.ExtendedWanderingTraderData;
 import net.minecraft.block.BlockState;
@@ -16,7 +16,6 @@ import net.minecraft.block.SlabBlock;
 import net.minecraft.block.StairsBlock;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
-import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Util;
@@ -65,9 +64,9 @@ public class WanderingTradersSpawner {
 				}
 
 				Entity trader = type.create((ServerWorld) world, null, null, player, position, SpawnReason.EVENT, true, false);
-				if (trader instanceof ExtendedIWanderingTraderEntity && trader instanceof MobEntity) {
+				if (trader instanceof ExtendedIMerchantEntity && trader instanceof NPCEntity) {
 					// check spawn rules (banner protection for EVENT types)
-					if (!((MobEntity)trader).checkSpawnRules(world, SpawnReason.EVENT) && !disableBannerChecks) {
+					if (!((NPCEntity)trader).checkSpawnRules(world, SpawnReason.EVENT) && !disableBannerChecks) {
 						// Disable spawning under opposing banner protection
 	                	continue;
 	                }
@@ -76,15 +75,15 @@ public class WanderingTradersSpawner {
 					trader.setYBodyRot(yaw);
 					trader.setYHeadRot(yaw);
 
-					((ExtendedIWanderingTraderEntity) trader).getTraderData().setWanderingTraderAliveTime(24000);
-					((ExtendedIWanderingTraderEntity) trader).getTraderData().setWanderingTrader(true);
-					((MobEntity)trader).restrictTo(position, 5); // restrict within 5 blocks of spawn point
-					((MobEntity)trader).setPersistenceRequired();
+					((ExtendedIMerchantEntity)trader).getTraderData().setWanderingTraderAliveTime(24000);
+					((ExtendedIMerchantEntity)trader).getTraderData().setWanderingTrader(true);
+					((NPCEntity)trader).restrictTo(position, 5); // restrict within 5 blocks of spawn point
+					((NPCEntity)trader).setPersistenceRequired();
 					world.addFreshEntityWithPassengers(trader);
 
 					int escortCount = world.random.nextInt(3) + 2;
 					for (int i = 0; i < escortCount; i++) {
-						NPCEntity escort = ((ExtendedIWanderingTraderEntity)trader).createEscort();
+						NPCEntity escort = ((ExtendedIMerchantEntity)trader).createEscort();
 						if (escort != null) {
 							escort.setPersistenceRequired();
 							BlockPos escortPos = new BlockPos(trader.getX(), trader.getY(), trader.getZ());
@@ -96,7 +95,7 @@ public class WanderingTradersSpawner {
 						}
 					}
 
-					Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(((ExtendedIWanderingTraderEntity) trader).getFactionColor()));
+					Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(((NPCEntity)trader).getFaction().getColor()));
 					if(((ExtendedLOTRPlayerData)LOTRLevelData.serverInstance().getData(player)).getExtendedMiscData().doHighContrastMessages()) {
 						player.sendMessage(new TranslationTextComponent("chat.wandering_trader.arrive_near_you", trader.getName().copy().withStyle(npcNameStyle)), Util.NIL_UUID);
 					}else {
@@ -114,8 +113,7 @@ public class WanderingTradersSpawner {
 					}
 					return true;
 				} else if(trader==null) {
-					// Entity was denied spawning
-					//ExtendedLog.error("Error attempting to spawn unknown trader. Does " + type + " extend ExtendedTraderEntity?");
+					ExtendedLog.error("Error attempting to spawn unknown trader. Does " + type + " extend ExtendedIWanderingTraderEntity?");
 					return false;
 				} else {
 					ExtendedLog.error("Error attempting to set trader options when spawning wandering trader. Does " + type + " extend ExtendedTraderEntity and MobEntity?");

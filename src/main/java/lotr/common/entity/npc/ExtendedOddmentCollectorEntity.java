@@ -40,7 +40,7 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
-public class ExtendedOddmentCollectorEntity extends ManEntity  implements ExtendedINPCEntitySettings, ExtendedIWanderingTraderEntity {
+public class ExtendedOddmentCollectorEntity extends ManEntity  implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
 	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedOddmentCollectorEntity.class, DataSerializers.OPTIONAL_UUID);
 
@@ -149,10 +149,4 @@ public class ExtendedOddmentCollectorEntity extends ManEntity  implements Extend
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.ODDMENT_COLLECTOR;
 	}
-
-	@Override
-	public int getFactionColor() {
-		return this.getFaction().getColor();
-	}
 }
-
