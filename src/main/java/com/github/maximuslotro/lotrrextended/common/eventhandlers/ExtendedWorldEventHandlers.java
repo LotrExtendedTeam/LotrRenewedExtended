@@ -7,6 +7,7 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 import com.github.maximuslotro.lotrrextended.ExtendedVanillaProtectionHandlers;
+import com.github.maximuslotro.lotrextended.api.events.player.ExtendedFactionEvent;
 import com.github.maximuslotro.lotrextended.api.events.world.ExtendedFastTravelWaypointEvent;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedPlacedBooksBlock;
@@ -376,6 +377,20 @@ public class ExtendedWorldEventHandlers {
 		if (!event.getWorld().isClientSide() && event.getEntity() instanceof ExtendedInvasionSpawnerEntity && ExtendedLevelData.serverInstance().getInvasionData().hasInvasion(event.getEntity().getUUID())) {
 			// Un-register invasion when spawner is unloaded or deleted.
 			ExtendedLevelData.serverInstance().getInvasionData().unregisterInvasion(event.getEntity().getUUID());
+		}
+	}
+
+	@SubscribeEvent
+	public static void onEntityLeave$Extended(ExtendedFactionEvent.ExtendedAlignmentChangedEvent event) {
+		if (event.getPlayer() instanceof ServerPlayerEntity) {
+			ExtendedCriteriaTriggers.ALIGNMENT_TRIGGER.trigger((ServerPlayerEntity) event.getPlayer(), event.getFaction(), event.getNewAlignment(), event.isPledgedToFaction());
+		}
+	}
+
+	@SubscribeEvent
+	public static void onEntityLeave$Extended(ExtendedFactionEvent.ExtendedPledgeChangeEvent event) {
+		if (event.getPlayer() instanceof ServerPlayerEntity) {
+			ExtendedCriteriaTriggers.ALIGNMENT_TRIGGER.trigger((ServerPlayerEntity) event.getPlayer(), event.getNewPledgeFaction(), event.getNewFactionAlignment(), event.getNewPledgeFaction()!=null);
 		}
 	}
 
