@@ -208,7 +208,6 @@ public class ExtendedTradeScreen extends ExtendedContainerScreen<ExtendedTradeCo
         super.onClose();
         // notify the server that player is no longer interacting with this trader
         ExtendedPacketHandler.sendToServer(new ExtendedCStopInteractingWithInteractablePacket(container.traderNPC.getId()));
-        container.trader.removePlayerFromInteracting(player); // remove the player from trading on the client side as well
     }
 
 }
