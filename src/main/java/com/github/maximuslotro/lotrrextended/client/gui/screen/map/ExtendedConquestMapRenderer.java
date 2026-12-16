@@ -32,7 +32,7 @@ import net.minecraft.util.text.TranslationTextComponent;
 public class ExtendedConquestMapRenderer {
 	public final static ResourceLocation MAP_CONQUEST_OVERLAY = new ResourceLocation("lotrextended", "textures/gui/map_overlay_conquest.png");
 	public final static ResourceLocation MAP_CONQUEST_OVERLAY_BOTTOM = new ResourceLocation("lotrextended", "textures/gui/map_overlay_conquest_bottom.png");
-	private static final long CONQUEST_REQUEST_COOLDOWN = 5L * 60L * 1000L;
+	private static final long CONQUEST_REQUEST_COOLDOWN = 5L * 60L * 1000L; // 5 Minutes between re-checking
 	private static long lastConquestRequestTime = 0L;
 	private ExtendedMapScreen mapScreen;
 	// Factions
@@ -134,7 +134,7 @@ public class ExtendedConquestMapRenderer {
 			int mapPixelX = conquestData.convertConquestToMapPixelX(entry.getKey().getPosX());
 			int mapPixelZ = conquestData.convertConquestToMapPixelZ(entry.getKey().getPosZ());
 			if (mapPixelX + conquestPixels >= minVisibleMapX && mapPixelX <= maxVisibleMapX && mapPixelZ + conquestPixels >= minVisibleMapZ && mapPixelZ <= maxVisibleMapZ) {
-				float levelFaction = entry.getValue().getConquest(selectedFaction.getName());
+				float levelFaction = entry.getValue().getConquestRaw(selectedFaction.getName());
 				if(levelFaction > maxVisibleConquest) {
 					maxVisibleConquest = levelFaction;
 				}
@@ -156,7 +156,7 @@ public class ExtendedConquestMapRenderer {
 		float conquestRange = highestConquestlevel - lowestConquestlevel;
 
 		for(Entry<ExtendedConquestPos, ExtendedConquestRegion> region : conquestMap.entrySet()) {
-			float levelFaction = region.getValue().getConquest(selectedFaction.getName());
+			float levelFaction = region.getValue().getConquestRaw(selectedFaction.getName());
 			if(levelFaction>0) {
 				int mapPixelX = conquestData.convertConquestToMapPixelX(region.getKey().getPosX());
 				int mapPixelZ = conquestData.convertConquestToMapPixelZ(region.getKey().getPosZ());
