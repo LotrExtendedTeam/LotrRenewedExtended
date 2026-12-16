@@ -497,6 +497,7 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.map.conquest.benefit.alies", "Conquest boosts %s allies");
 		addD("gui.lotrextended.map.conquest.benefit.crafting", "Enemy crafting tables unlocked");
 		addD("gui.lotrextended.map.conquest.benefit.spawning", "Faction units spawn");
+		addD("gui.lotrextended.map.conquest.not_pledged", "Pledge to a faction to view and participate in Conquest.");
 
 		// Banner Menu strings
 		addD("gui.lotrextended.banner_configuration.title", "Banner Protection");
@@ -846,8 +847,8 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("command.lotrextended.trigger.invasion.failure", "Could not find an invasion to spawn near %s.");
 		// Conquest command
 		addD("command.lotrextended.seen.rate.get", "Global conquest rate is %1$s");
-		addD("command.lotrextended.conquest.rate.set", "Set global conquest rate to %1$s");
-		addD("command.lotrextended.conquest.rate.get", "Global conquest rate is %1$s");
+		addD("command.lotrextended.conquest.rate.set", "Set global conquest gain rate to %1$s");
+		addD("command.lotrextended.conquest.rate.get", "Global conquest gain rate is %1$s");
 		addD("command.lotrextended.conquest.scale.get", "Conquest grid scale is %1$s, which is %2$s map pixels across");
 		addD("command.lotrextended.conquest.scale.set", "Set conquest grid scale to %1$s, which is %2$s map pixels across");
 		addD("command.lotrextended.conquest.clear", "Cleared all conquest");
@@ -856,6 +857,8 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("command.lotrextended.conquest.modify.set", "Set %1$s conquest strength to %2$s at %3$s");
 		addD("command.lotrextended.conquest.modify.add", "Added %1$s to %2$s conquest strength at %3$s");
 		addD("command.lotrextended.conquest.toggle", "%s conquest");
+		addD("command.lotrextended.conquest.decay.set", "Set global conquest decay rate to %1$s");
+		addD("command.lotrextended.conquest.decay.get", "Global conquest decay rate is %1$s");
 		// Player time command
 		addD("command.lotrextended.seen.joined", "%1$s first joined on %2$s");
 		addD("command.lotrextended.seen.online", "%1$s is currently online");

@@ -41,26 +41,41 @@ public class ExtendedConquestCommand extends LOTRBaseCommand {
 			.executes(context -> setConquestRate(context.getSource(), FloatArgumentType.getFloat(context, "rate"))));
 		LiteralArgumentBuilder<CommandSource> enable = Commands.literal("enable").executes(context -> enableDisableConquest(context.getSource(), true));
 		LiteralArgumentBuilder<CommandSource> disable = Commands.literal("disable").executes(context -> enableDisableConquest(context.getSource(), false));
+		LiteralArgumentBuilder<CommandSource> getDecay = Commands.literal("getDecay").executes(context -> getConquestDecayRate(context.getSource()));
+		LiteralArgumentBuilder<CommandSource> setDecay = Commands.literal("setDecay").then(Commands.argument("rate", FloatArgumentType.floatArg(0.1F))
+			.executes(context -> setConquestDecayRate(context.getSource(), FloatArgumentType.getFloat(context, "rate"))));
 		dispatcher.register(Commands.literal("conquest").requires(context -> context.hasPermission(4))
 			.then(clear).then(getScale).then(setScale).then(setConquest).then(addConquest).then(getConquest).then(getRate).then(setRate)
-			.then(enable).then(disable));
+			.then(enable).then(disable).then(getDecay).then(setDecay));
 	}
 
 	public static int getConquestRate(CommandSource source) {
-		float rate = ExtendedLevelData.serverInstance().getConquestData().getConquestRate();
+		float rate = ExtendedLevelData.serverInstance().getConquestData().getGlobalConquestRate();
 		source.sendSuccess(new TranslationTextComponent("command.lotrextended.conquest.rate.get", rate), true);
 		return Command.SINGLE_SUCCESS;
 	}
 
 	public static int setConquestRate(CommandSource source, float rate) {
-		ExtendedLevelData.serverInstance().getConquestData().setConquestRate(rate);
+		ExtendedLevelData.serverInstance().getConquestData().setGlobalConquestRate(rate);
 		source.sendSuccess(new TranslationTextComponent("command.lotrextended.conquest.rate.set", rate), true);
+		return Command.SINGLE_SUCCESS;
+	}
+
+	public static int getConquestDecayRate(CommandSource source) {
+		float rate = ExtendedLevelData.serverInstance().getConquestData().getGlobalConquestDecayRate();
+		source.sendSuccess(new TranslationTextComponent("command.lotrextended.conquest.decay.get", rate), true);
+		return Command.SINGLE_SUCCESS;
+	}
+
+	public static int setConquestDecayRate(CommandSource source, float rate) {
+		ExtendedLevelData.serverInstance().getConquestData().setGlobalConquestDecayRate(rate);
+		source.sendSuccess(new TranslationTextComponent("command.lotrextended.conquest.decay.set", rate), true);
 		return Command.SINGLE_SUCCESS;
 	}
 
 	public static int getConquest(CommandSource source, Vector3d pos, Faction faction) {
 		ExtendedConquestRegion region = ExtendedLevelData.serverInstance().getConquestData().getConquestSquare(pos);
-		float conquest = region.getConquest(faction.getName());
+		float conquest = region.getConquest(source.getLevel(), faction.getName());
 		if(conquest>0) {
 			source.sendSuccess(new TranslationTextComponent("command.lotrextended.conquest.get", faction.getName().toString(), conquest, pos.toString()), true);
 		}else {
@@ -75,7 +90,7 @@ public class ExtendedConquestCommand extends LOTRBaseCommand {
 			region.setConquestRaw(faction.getName(), amount);
 			source.sendSuccess(new TranslationTextComponent("command.lotrextended.conquest.modify.set", faction.getName().toString(), amount, pos.toString()), true);
 		}else {
-			region.addConquestRaw(faction.getName(), amount);
+			region.addConquest(source.getLevel(), faction.getName(), amount);
 			source.sendSuccess(new TranslationTextComponent("command.lotrextended.conquest.modify.add", amount, faction.getName().toString(), pos.toString()), true);
 
 		}

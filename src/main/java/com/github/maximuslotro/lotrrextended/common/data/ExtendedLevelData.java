@@ -7,6 +7,7 @@ import com.github.maximuslotro.lotrrextended.common.utils.ExtendedIOUtils;
 
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.fml.LogicalSide;
 
@@ -23,6 +24,14 @@ public class ExtendedLevelData {
     public static ExtendedLevelData clientInstance() {
         return ClientHolder.INSTANCE;
     }
+	public static ExtendedLevelData getSidedData(World pLevel) {
+        return getSidedData(pLevel.isClientSide());
+    }
+
+	public static ExtendedLevelData getSidedData(boolean isClientside) {
+        return isClientside ? clientInstance() : serverInstance();
+    }
+
 	private File extendedDataFile;
 	private final List<ExtendedAbstractLevelDataHolder> dataHolders;
 	private final ExtendedTraderDataHolder traderData;
