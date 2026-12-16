@@ -7,7 +7,6 @@ import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 
 import lotr.common.entity.npc.ai.goal.*;
 import lotr.common.entity.npc.data.NPCGenderProvider;
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
@@ -24,9 +23,6 @@ import net.minecraft.pathfinding.PathNodeType;
 import net.minecraft.world.World;
 
 public abstract class ExtendedLindonTraderEntity extends LindonElfEntity  implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
-
-	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
-
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedLindonTraderEntity.class, DataSerializers.OPTIONAL_UUID);
 
 	public ExtendedLindonTraderEntity(EntityType<? extends ExtendedLindonTraderEntity> type, World w) {
@@ -59,8 +55,8 @@ public abstract class ExtendedLindonTraderEntity extends LindonElfEntity  implem
 	}
 
 	@Override
-	public void updatePlayerInteractingWith(UUID uuid) {
-		this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
 	}
 
 	@Override
@@ -84,36 +80,6 @@ public abstract class ExtendedLindonTraderEntity extends LindonElfEntity  implem
 			this.addNonAggressiveTargetingGoals();
 		}else {
 			this.addAggressiveTargetingGoals();
-		}
-	}
-
-	@Override
-	public boolean isInteractingWithPlayer() {
-		return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-	}
-
-	@Override
-	public void removePlayerFromInteracting(PlayerEntity player) {
-		ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-	}
-
-	@Override
-	public void tick() {
-		super.tick();
-
-		if (level.isClientSide) {
-			return;
-		}
-
-		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-			}
-
-			lastTickVerifiedPlayerTradingWithIsOnline = 0;
-		} else {
-			lastTickVerifiedPlayerTradingWithIsOnline++;
 		}
 	}
 

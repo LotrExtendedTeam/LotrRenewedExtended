@@ -1,227 +1,61 @@
 package lotr.common.entity.npc;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
-
-import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.traders.ExtendedTraderTypes;
 
-import lotr.common.entity.npc.ai.goal.*;
-import lotr.common.entity.npc.data.NPCFoodPool;
-import lotr.common.entity.npc.data.NPCFoodPools;
 import lotr.common.entity.npc.data.NPCGenderProvider;
-import lotr.common.entity.npc.data.name.NPCNameGenerator;
-import lotr.common.entity.npc.data.name.NPCNameGenerators;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
-import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.ai.goal.Goal;
-import net.minecraft.entity.ai.goal.LookAtGoal;
-import net.minecraft.entity.ai.goal.LookRandomlyGoal;
-import net.minecraft.entity.ai.goal.OpenDoorGoal;
-import net.minecraft.entity.ai.goal.SwimGoal;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.CompoundNBT;
-import net.minecraft.network.datasync.DataParameter;
-import net.minecraft.network.datasync.DataSerializers;
-import net.minecraft.network.datasync.EntityDataManager;
-import net.minecraft.pathfinding.GroundPathNavigator;
-import net.minecraft.pathfinding.PathNodeType;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
-public class ExtendedBreelandMerchantEntity extends BreeManEntity  implements ExtendedINPCEntitySettings, ExtendedIWanderingTraderEntity {
 
-    private static final SpawnEquipmentTable WEAPONS;
+public class ExtendedBreelandMerchantEntity extends ExtendedBreelandTraderEntity implements ExtendedIMerchantEntity {
 
-    int lastTickVerifiedPlayerTradingWithIsOnline = 0;
+	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
 
-    private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBreelandMerchantEntity.class, DataSerializers.OPTIONAL_UUID);
+	public ExtendedBreelandMerchantEntity(EntityType<? extends ExtendedBreelandMerchantEntity> type, World w) {
+		super(type, w);
+	}
 
-    private List<UUID> escorts = new ArrayList<>();
+	public static AttributeModifierMap.MutableAttribute createAttributes() {
+		return ExtendedBreelandTraderEntity.regAttrs().add(Attributes.MAX_HEALTH, 25.0D);
+	}
 
+	@Override
+	public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
+		spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
+		this.npcItemsInv.setMeleeWeapon(WEAPONS.getRandomItem(this.random));
+		this.setItemSlot(EquipmentSlotType.HEAD, new ItemStack(ExtendedItems.LEATHER_HAT.get()));
+		return spawnData;
+	}
 
-    public static AttributeModifierMap.MutableAttribute createAttributes() {
-        return BreeManEntity.regAttrs().add(Attributes.MAX_HEALTH, 25.0D);
-    }
+	@Override
+	public String getDepartureLine() {
+		return "speechbank.breeland_merchant.departure." + (random.nextInt(5) + 1);
+	}
 
-    @Override
-    protected void addNPCAI() {
-        ((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
-        this.getNavigation().setCanFloat(true);
-        this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
-        this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
-        this.initialiseAttackGoals(this.getAttackGoalsHolder());
-        this.addNPCTargetingAI();
-
-        this.goalSelector.addGoal(0, new SwimGoal(this));
-        this.addAttackGoal(2);
-        this.goalSelector.addGoal(4, new OpenDoorGoal(this, true));
-        this.goalSelector.addGoal(5, new ExtendedInteractableTalkToCurrentGoal(this, this));
-        this.goalSelector.addGoal(6, new ExtendedInteractableFriendlyNPCConversationGoal(this, this,5.0E-4F));
-        this.goalSelector.addGoal(7, new WatchSunriseSunsetGoal(this, 0.005F));
-        this.goalSelector.addGoal(8, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.0));
-        this.addConsumingGoals(9);
-        this.goalSelector.addGoal(10, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.02F));
-        this.goalSelector.addGoal(10, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.02F));
-        this.goalSelector.addGoal(11, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
-        this.goalSelector.addGoal(12, new LookRandomlyGoal(this));
-    }
-
-    @Override
-    public void updatePlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
-    }
-
-    @Override
-    public Optional<UUID> getPlayerInteractingWith() {
-        return this.entityData.get(PLAYER_TRADING_WITH);
-    }
-
-    public ExtendedBreelandMerchantEntity(EntityType<? extends ExtendedBreelandMerchantEntity> type, World w) {
-        super(type, w);
-    }
-
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
-    }
-
-    @Override
-    public void addAdditionalSaveData(CompoundNBT tag) {
-        super.addAdditionalSaveData(tag);
-
-        ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
-    }
-
-    @Override
-    protected void addNPCTargetingAI() {
-    	if(ExtendedServerConfig.enableLegacyTraderPassiveBehavior.get()) {
-			this.addNonAggressiveTargetingGoals();
-		}else {
-			this.addAggressiveTargetingGoals();
-		}
-    }
-
-    @Override
-    public void readAdditionalSaveData(CompoundNBT tag) {
-        super.readAdditionalSaveData(tag);
-
-        escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
-    }
-
-    // in Legacy the eat and drink pools for Oddment Collectors are based off Dunland
-    @Override
-	protected NPCFoodPool getEatPool() {
-        return NPCFoodPools.DUNLENDING;
-    }
-
-    @Override
-	protected NPCFoodPool getDrinkPool() {
-        return NPCFoodPools.DUNLENDING_DRINK;
-    }
-
-    @Override
-	protected NPCNameGenerator getNameGenerator() {
-        return NPCNameGenerators.BREE;
-    }
-
-    @Override
-    protected Goal createAttackGoal() {
-        return new NPCMeleeAttackGoal(this, 1.3);
-    }
-
-    @Override
-    public boolean isInteractingWithPlayer() {
-        return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-    }
-
-    @Override
-    public void removePlayerFromInteracting(PlayerEntity player) {
-    	ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-
-        if (level.isClientSide) {
-            return;
-        }
-
-        if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-            if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-                UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-                if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-            }
-
-            lastTickVerifiedPlayerTradingWithIsOnline = 0;
-        } else {
-            lastTickVerifiedPlayerTradingWithIsOnline++;
-        }
-    }
-
-    @Override
-    public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
-        spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
-        this.npcItemsInv.setMeleeWeapon(WEAPONS.getRandomItem(this.random));
-
-        this.setItemSlot(EquipmentSlotType.HEAD, new ItemStack(ExtendedItems.LEATHER_HAT.get()));
-
-        return spawnData;
-    }
-
-    @Override
-    public String getDepartureLine() {
-        return "speechbank.breeland_merchant.departure." + (random.nextInt(5) + 1);
-    }
-
-    static {
-        WEAPONS = SpawnEquipmentTable.of(LOTRItems.IRON_DAGGER, LOTRItems.BRONZE_DAGGER);
-    }
-
-    @Override
+	@Override
 	protected NPCGenderProvider getGenderProvider() {
-        return NPCGenderProvider.MALE;
-    }
+		return NPCGenderProvider.MALE;
+	}
 
-    @Override
-    public List<UUID> getEscortUUIDs() {
-        return escorts;
-    }
-
-    @Override
-    public void addEscort(UUID uuid) {
-        escorts.add(uuid);
-    }
-
-    @Override
-    public NPCEntity createEscort() {
-        return LOTREntities.BREE_GUARD.get().create(level);
-    }
+	@Override
+	public NPCEntity createEscort() {
+		return LOTREntities.BREE_GUARD.get().create(level);
+	}
 
 	@Override
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.BREE_MERCHANT;
 	}
-
-    @Override
-    public int getFactionColor() {
-        return this.getFaction().getColor();
-    }
 }
-

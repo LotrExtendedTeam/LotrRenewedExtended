@@ -59,7 +59,7 @@ public class ExtendedHiredUnitOverviewScreen extends ExtendedHiredUnitContainerS
 	}
 
 	@Override
-	protected void init() {
+	public void init() {
 		super.init();
 		this.addButton(new ExtendedTextureOffsetButton(this.leftPos + 161, this.topPos + 5, 40, 0, 10, 10, new StringTextComponent("SquadsButton"), button -> {
 			textFieldVisible = !textFieldVisible;

@@ -9,7 +9,6 @@ import com.github.maximuslotro.lotrrextended.client.render.item.ExtendedItemStac
 import com.github.maximuslotro.lotrrextended.common.datagen.DataGenValueHolder;
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedBoatEntity;
 import com.github.maximuslotro.lotrrextended.common.enums.ExtendedBowMaterial;
-import com.github.maximuslotro.lotrrextended.common.enums.ExtendedCoinType;
 import com.github.maximuslotro.lotrrextended.common.enums.ExtendedCrossbowMaterial;
 import com.github.maximuslotro.lotrrextended.common.item.*;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedMountedArmorItem.MountType;
@@ -941,6 +940,8 @@ public class ExtendedItems {
 	public static RegistryObject<Item> LINDON_SHIELD = regItem("lindon_shield", () -> new LOTRShieldItem(LOTRMaterial.LINDON));
 	public static RegistryObject<Item> LINDON_BOW = regItem("lindon_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.LINDON));
 	public static RegistryObject<Item> LINDON_LONGSPEAR = regItem("lindon_longspear", () -> new ExtendedPikeItem(LOTRMaterial.LINDON.asTool(), LOTRItemGroups.COMBAT));
+	// Lothlorien
+	public static RegistryObject<Item> LOTHLORIEN_BOW = regItem("lothlorien_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.LOTHLORIEN));
 	// Galvorn
 	public static RegistryObject<Item> GALVORN_HELMET = regItem("galvorn_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.HEAD, "helmet"));
 	public static RegistryObject<Item> GALVORN_CHESTPLATE = regItem("galvorn_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.CHEST));
@@ -980,9 +981,9 @@ public class ExtendedItems {
 
 	public static RegistryObject<Item> HOBBIT_MARRIAGE_RING =  regItem("hobbit_marriage_ring", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
 	public static RegistryObject<Item> DWARF_MARRIAGE_RING =  regItem("dwarven_marriage_ring", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
-	public static RegistryObject<Item> SILVER_COIN_ONE = regItem("silver_coin_one", () -> new ExtendedCoinItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedCoinType.ONE));
-	public static RegistryObject<Item> SILVER_COIN_TEN = regItem("silver_coin_ten", () -> new ExtendedCoinItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedCoinType.TEN));
-	public static RegistryObject<Item> SILVER_COIN_HUNDRED = regItem("silver_coin_hundred", () -> new ExtendedCoinItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedCoinType.HUNDRED));
+	public static RegistryObject<Item> SILVER_COIN_ONE = regItem("silver_coin_one", () -> new ExtendedCoinItem(new Properties().tab(LOTRItemGroups.MISC), 1));
+	public static RegistryObject<Item> SILVER_COIN_TEN = regItem("silver_coin_ten", () -> new ExtendedCoinItem(new Properties().tab(LOTRItemGroups.MISC), 10));
+	public static RegistryObject<Item> SILVER_COIN_HUNDRED = regItem("silver_coin_hundred", () -> new ExtendedCoinItem(new Properties().tab(LOTRItemGroups.MISC), 100));
 	public static RegistryObject<Item> BOWSTRING = regItem("bowstring", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
 	public static RegistryObject<Item> CONKER =  regItem("conker", () -> new ExtendedThrowableConkerItem(new Properties().tab(LOTRItemGroups.MISC).stacksTo(16)));
 	public static RegistryObject<Item> BLUE_MOUNTAINS_BANNER_PATTERN = regBannerPaternItem("blue_mountains_banner_pattern", ExtendedBannerPatterns.blue_mountains, () -> new BannerPatternItem(ExtendedBannerPatterns.blue_mountains, new Properties().stacksTo(1).tab(LOTRItemGroups.MISC)));

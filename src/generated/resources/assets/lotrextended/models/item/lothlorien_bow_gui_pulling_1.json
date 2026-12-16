@@ -1,0 +1,6 @@
+{
+  "parent": "lotrextended:item/lothlorien_bow_gui",
+  "textures": {
+    "layer0": "lotrextended:item/lothlorien_bow_pulling_1"
+  }
+}

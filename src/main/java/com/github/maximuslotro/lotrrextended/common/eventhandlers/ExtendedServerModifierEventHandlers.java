@@ -114,7 +114,7 @@ public class ExtendedServerModifierEventHandlers {
 		boolean modified = false;
 		if (ExtendedServerConfig.enableExtendedModifiers.get()) {
 			if (!ExtendedModifierUtils.hasRandomModifiers(pStack)) {
-				ExtendedModifierUtils.generateItemModifiersTagged(player.random, pStack, false, false);
+				ExtendedModifierUtils.generateItemModifiersTagged(player.getRandom(), pStack, false, false);
 				modified = true;
 			}
 		} else if (!ExtendedServerConfig.enableExtendedModifiers.get() && ExtendedServerConfig.removeExtendedModifiers.get()) {
