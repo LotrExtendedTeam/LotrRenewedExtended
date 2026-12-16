@@ -34,7 +34,9 @@ import lotr.common.block.GateBlock;
 import lotr.common.block.NonWaterloggableLanternBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.CropsBlock;
+import net.minecraft.block.FlowerPotBlock;
 import net.minecraft.block.TorchBlock;
+import net.minecraft.block.TrapDoorBlock;
 import net.minecraft.client.renderer.Atlases;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.RenderTypeLookup;
@@ -162,6 +164,12 @@ public class ExtendedBlockRenderer {
 			}else if(block instanceof ExtendedFlowerBlock) {
 				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
 			}else if(block instanceof ExtendedFlowerEffectlessBlock) {
+				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
+			}else if(block instanceof TrapDoorBlock) {
+				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
+			}else if(block instanceof FlowerPotBlock) {
+				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
+			}else if(block instanceof ExtendedLargeFlowerPotBlock) {
 				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
 			}
 		}
