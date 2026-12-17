@@ -142,10 +142,9 @@ public class ExtendedWorldEventHandlers {
 
 	@SubscribeEvent
 	public static void onPlayerLogin$Extended(PlayerEvent.PlayerLoggedInEvent event) {
-		if (ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE != null && !ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE.isFinished() 
-			&& !event.getPlayer().getUUID().equals(ExtendedWorldRegenEngineWatcher.ACTIVE_PLAYER)) {
-		    ((ServerPlayerEntity)event.getPlayer()).connection.disconnect(new TranslationTextComponent("multiplayer.disconnect.lotrextended.pruning.progress"));
-		    return;
+		if (ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE != null && !ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE.isFinished() && !event.getPlayer().getUUID().equals(ExtendedWorldRegenEngineWatcher.ACTIVE_PLAYER)) {
+			((ServerPlayerEntity)event.getPlayer()).connection.disconnect(new TranslationTextComponent("multiplayer.disconnect.lotrextended.pruning.progress"));
+			return;
 		}
 		if (event.getPlayer() instanceof ServerPlayerEntity) {
 			// Handle first to ensure data is loaded
@@ -243,19 +242,6 @@ public class ExtendedWorldEventHandlers {
 	}
 
 	@SubscribeEvent
-	public static void handleLivingDeath$Extended(LivingDeathEvent event) {
-		if (event.getEntityLiving().getPersistentData().contains("lotr:invasion_id")) {
-			UUID invasionId = event.getEntityLiving().getPersistentData().getUUID("lotr:invasion_id");
-			ExtendedLevelData.serverInstance().decrementEnemiesLeft(invasionId);
-			Entity sourceEntity = event.getSource().getEntity();
-			if (sourceEntity instanceof ServerPlayerEntity) {
-				ServerPlayerEntity player = (ServerPlayerEntity)sourceEntity;
-				ExtendedLevelData.serverInstance().trackRecentPlayerKill(invasionId, player.getUUID());
-			}
-		}
-	}
-
-	@SubscribeEvent
 	public static void handleLivingDamage$Extended(LivingDamageEvent event) {
 		if(ExtendedServerConfig.enableStaffServer.get() && event.getEntityLiving() instanceof ServerPlayerEntity) {
 			ServerPlayerEntity damagedPlayer = (ServerPlayerEntity) event.getEntityLiving();
@@ -270,47 +256,7 @@ public class ExtendedWorldEventHandlers {
 		}
 	}
 
-	/**
-	 * Handles special logic when {@link ExtendedIMerchantEntity} or {@link ExtendedICaptainEntity} dies.
-	 * <ul>
-	 *   <li>If the entity is a wandering trader, escorts are removed and players are notified.</li>
-	 *   <li>If the entity is persistent, it respawns via {@link ExtendedRespawnerEntity}.</li>
-	 *   <li>Otherwise, the entity is allowed to die normally.</li>
-	 * </ul>
-	 *
-	 * @param event the living entity death event
-	 */
 	@SubscribeEvent
-	public static void handleCaptainTraderDeath$Extended(LivingDeathEvent event) {
-		Entity sourceEntity = event.getSource().getEntity();
-		if (sourceEntity instanceof NPCEntity && ((ExtendedINPCEntity)sourceEntity).getUnitInfo().isNpcActiveDuty()) {
-			// base amount of xp off kill alignment bonus
-			float xpPoints = 0;
-			if (event.getEntity() instanceof NPCEntity) {
-				NPCEntitySettings settings = NPCEntitySettingsManager.getEntityTypeSettings(event.getEntity());
-				if (settings != null && settings.getKillAlignmentBonus() > 0) {
-					xpPoints = (int) settings.getKillAlignmentBonus();
-				} else {
-					xpPoints = 1;
-				}
-			} else {
-				if (event.getEntity() instanceof PigEntity ||
-						event.getEntity() instanceof ChickenEntity ||
-						event.getEntity() instanceof CowEntity ||
-						event.getEntity() instanceof ExtendedDuckEntity) {
-					xpPoints = 0.25f;
-				}
-			}
-
-			((ExtendedINPCEntity)sourceEntity).getUnitInfo().giveExperiencePoints(xpPoints);
-			((ExtendedINPCEntity)sourceEntity).getUnitInfo().setMobKills(((ExtendedINPCEntity)sourceEntity).getUnitInfo().getMobKills() + 1);
-			((ExtendedINPCEntity)sourceEntity).getUnitInfo().markDirty();
-		}
-		// If an NPC is a wandering trader, no respawns, even it is a captain
-		if(event.getEntity() instanceof ExtendedIMerchantEntity && ((ExtendedINPCEntity) event.getEntity()).getTraderInfo().isTraderCurrentlyWandering()) {
-			ExtendedIWanderingTraderEntity trader = (ExtendedIWanderingTraderEntity) event.getEntity();
-			if (trader.getEscortUUIDs() == null || trader.getEscortUUIDs().isEmpty()) {
-				return;
 	public static void handleEntityDeath$Extended(LivingDeathEvent event) {
 		LivingEntity deadEntity = event.getEntityLiving();
 		Entity killerEntity = event.getSource().getEntity();
@@ -321,8 +267,7 @@ public class ExtendedWorldEventHandlers {
 			// Handle invasion kills
 			if(deadEntity.getPersistentData().hasUUID("lotr:invasion_id")||deadEntity.getPersistentData().contains("ExtInvasion")) {
 				//TODO remove old ID after a year or two from 1.11.0, by this point it should be out of use
-				UUID invasionId = deadEntity.getPersistentData().contains("lotr:invasion_id") ? 
-					event.getEntityLiving().getPersistentData().getUUID("lotr:invasion_id") : event.getEntityLiving().getPersistentData().getUUID("ExtInvasion");
+				UUID invasionId = deadEntity.getPersistentData().contains("lotr:invasion_id") ? event.getEntityLiving().getPersistentData().getUUID("lotr:invasion_id") : event.getEntityLiving().getPersistentData().getUUID("ExtInvasion");
 				ExtendedLevelData.serverInstance().getInvasionData().decrementEnemiesLeft(invasionId);
 				if (killerEntity instanceof ServerPlayerEntity) {
 					ExtendedLevelData.serverInstance().getInvasionData().trackRecentPlayerKill(invasionId, killerEntity.getUUID());
@@ -337,11 +282,11 @@ public class ExtendedWorldEventHandlers {
 					xpPoints = (settings != null && settings.getKillAlignmentBonus() > 0) ? settings.getKillAlignmentBonus() : 1;
 				} else {
 					if(deadEntity instanceof PigEntity ||
-						deadEntity instanceof ChickenEntity ||
-						deadEntity instanceof CowEntity ||
-						deadEntity instanceof SheepEntity ||
-						deadEntity instanceof ExtendedHorseBoarEntity ||
-						deadEntity instanceof ExtendedDuckEntity) {
+							deadEntity instanceof ChickenEntity ||
+							deadEntity instanceof CowEntity ||
+							deadEntity instanceof SheepEntity ||
+							deadEntity instanceof ExtendedHorseBoarEntity ||
+							deadEntity instanceof ExtendedDuckEntity) {
 						xpPoints = 0.25f;
 					}
 				}
@@ -368,7 +313,7 @@ public class ExtendedWorldEventHandlers {
 				// If not wandering, determine if it should respawn
 				MobEntity mob = (MobEntity) deadEntity;
 				if((mob.isPersistenceRequired() && (mob instanceof ExtendedIMerchantEntity || mob instanceof ExtendedICaptainEntity || mob instanceof ExtendedLoreEntity))
-					|| (mob.getPersistentData().contains("ExtendedRespawn") && mob.getPersistentData().getBoolean("ExtendedRespawn"))) {
+						|| (mob.getPersistentData().contains("ExtendedRespawn") && mob.getPersistentData().getBoolean("ExtendedRespawn"))) {
 					// Make entity respawner
 					ExtendedRespawnerEntity respawnerEntity = new ExtendedRespawnerEntity(mob.level);
 					//respawnerEntity.moveTo(npc.getX(), npc.getY()+(npc.getBbHeight()/2.0F), npc.getZ());
