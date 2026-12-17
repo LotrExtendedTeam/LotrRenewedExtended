@@ -128,13 +128,20 @@
           "item": "minecraft:iron_sword",
           "nbt": "{langTitle:\"item.lotrextended.base_gear.weapon\",Damage:0,IsBaseArmor:1b}"
         }
+      },
+      {
+        "weight": 1,
+        "equipmentItem": {
+          "item": "lotrextended:iron_pike",
+          "nbt": "{langTitle:\"item.lotrextended.base_gear.weapon\",Damage:0,IsBaseArmor:1b}"
+        }
       }
     ],
     "offhand": [
       {
         "weight": 1,
         "equipmentItem": {
-          "item": "lotr:bree_shield",
+          "item": "lotrextended:bree_shield",
           "nbt": "{langTitle:\"item.lotrextended.base_gear.shield\",Damage:0,IsBaseArmor:1b}"
         }
       }

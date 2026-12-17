@@ -5,6 +5,7 @@ import java.util.List;
 import org.apache.commons.lang3.StringUtils;
 
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedBrandingIronItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedChiselItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedGemstoneColoringItem;
@@ -15,7 +16,6 @@ import com.github.maximuslotro.lotrrextended.common.modifiers.ExtendedModifier;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedModifierUtils;
 
 import io.netty.buffer.Unpooled;
-import lotr.common.init.ExtendedItems;
 import lotr.common.init.LOTRItems;
 import lotr.common.item.ItemOwnership;
 import lotr.common.item.SmokingPipeItem;
@@ -543,7 +543,7 @@ public class ExtendedRepairContainerOld extends Container {
 				if(inputItem.isDamageableItem()) {
 					inputItem.setDamageValue(0);
 				}
-				ExtendedModifierUtils.generateItemModifiersTagged(this.player.random, inputItem, true, true);
+				ExtendedModifierUtils.generateItemModifiersTagged(this.player.getRandom(), inputItem, true, true);
 				hurtOrDamageAnvilSound();
 				if (resourceItem.getCount()>reforgeCostCopy) {
 					resourceItem.shrink(reforgeCostCopy);

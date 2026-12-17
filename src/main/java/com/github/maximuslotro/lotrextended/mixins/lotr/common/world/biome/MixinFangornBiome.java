@@ -16,6 +16,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedDefaultBiomeFeatures;
+
 @Mixin(FangornBiome.class)
 public class MixinFangornBiome {
 	/**
@@ -26,7 +28,7 @@ public class MixinFangornBiome {
 	@Inject(method = "addAnimals(Lnet/minecraft/world/biome/MobSpawnInfo$Builder;)V", at = @At("TAIL"), remap = false)
 	protected void addAnimalsExtended(MobSpawnInfo.Builder builder, CallbackInfo ci) {
 		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.HEDGEHOG.get(), 1, 2, 3));
-		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.CRABAN.get(), 1, 1, 1));
+		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.CRABAN.get(), 10, 2, 6));
 	}
 
 	/**
@@ -51,7 +53,9 @@ public class MixinFangornBiome {
 			LOTRBiomeFeatures.darkOakShrub(), 600);
 		LOTRBiomeFeatures.addGrass((FangornBiome)(Object)this, builder, 12, GrassBlends.WITH_FERNS);
 		LOTRBiomeFeatures.addDoubleGrass(builder, 6, GrassBlends.DOUBLE_WITH_FERNS);
-		LOTRBiomeFeatures.addForestFlowers(builder, 6);
+		// Extended Start
+		ExtendedDefaultBiomeFeatures.addFangornVegetation(builder);
+		// Extended End
 		LOTRBiomeFeatures.addDefaultDoubleFlowers(builder, 1);
 		LOTRBiomeFeatures.addMoreMushroomsFreq(builder, 1);
 		LOTRBiomeFeatures.addFallenLogs(builder, 3);

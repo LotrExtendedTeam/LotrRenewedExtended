@@ -102,6 +102,8 @@ public class WanderingTradersList {
 		register("lotr:emyn_winion", genMap("lotr:galadhrim_wanderer", 40, "lotr:oddment_collector", 60));
 
 		register("lotr:dunland", genRates("lotr:oddment_collector", "lotr:blue_mountains_merchant"));
+		// TODO iron_hills merchant, dale merchant
+		register("lotr:adornland", genRates("lotr:oddment_collector", "lotr:blue_mountains_merchant"));
 
 		register("lotr:umbar", genRates("lotr:oddment_collector"));
 		register("lotr:umbar_hills", genRates("lotr:oddment_collector"));
@@ -209,7 +211,7 @@ public class WanderingTradersList {
 					throw new IllegalArgumentException("Recieved a trader id that does not exist: "+traderId.toString());
 				}
 				EntityType<?> traderType = ForgeRegistries.ENTITIES.getValue(traderId);
-				if(ServerLifecycleHooks.getCurrentServer()==null) {
+				if(traderType==null || ServerLifecycleHooks.getCurrentServer()==null) {
 					throw new IllegalStateException("Can't create wandering trader pools on client!");
 				}
 				Faction traderFaction = NPCEntitySettingsManager.serverInstance().getCurrentLoadedEntitySettings().getEntityTypeSettings(traderType).getAssignedFaction(ServerLifecycleHooks.getCurrentServer().overworld());
@@ -257,11 +259,11 @@ public class WanderingTradersList {
 		return map;
 	}
 
-	public static @Nonnull Optional<ExtendedWanderingTraderData> pickTraderFromBiomeId(World world, Optional<RegistryKey<Biome>> biomeKey) throws IllegalArgumentException {
+	public static Optional<ExtendedWanderingTraderData> pickTraderFromBiomeId(World world, Optional<RegistryKey<Biome>> biomeKey) throws IllegalArgumentException {
 		return pickTraderIdFromBiomeName(world, biomeKey.get().location());
 	}
 
-	public static @Nonnull Optional<ExtendedWanderingTraderData> pickTraderIdFromBiomeName(World world, ResourceLocation biomeName) {
+	public static Optional<ExtendedWanderingTraderData> pickTraderIdFromBiomeName(World world, ResourceLocation biomeName) {
 		if (!biomeName.getNamespace().equalsIgnoreCase("lotr")) {
 			return Optional.empty();
 		}
@@ -272,7 +274,7 @@ public class WanderingTradersList {
 		return rollWeightedTrader(weights, world);
 	}
 
-	private static @Nonnull Optional<ExtendedWanderingTraderData> rollWeightedTrader(Map<ExtendedWanderingTraderData, Integer> weights, World world) {
+	private static Optional<ExtendedWanderingTraderData> rollWeightedTrader(Map<ExtendedWanderingTraderData, Integer> weights, World world) {
 		int totalWeight = weights.values().stream().mapToInt(Integer::intValue).sum();
 		if (totalWeight <= 0) {
 			ExtendedLog.error("Found empty total biome weights");
@@ -292,7 +294,7 @@ public class WanderingTradersList {
 	}
 
 	public static class ExtendedWanderingTraderData {
-		final EntityType<?> traderType;
+		final @Nonnull EntityType<?> traderType;
 		final Faction traderFaction;
 
 		private ExtendedWanderingTraderData(@Nonnull EntityType<?> pTraderType, Faction pTraderFaction){

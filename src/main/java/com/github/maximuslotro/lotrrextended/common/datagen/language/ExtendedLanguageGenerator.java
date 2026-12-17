@@ -2,53 +2,45 @@ package com.github.maximuslotro.lotrrextended.common.datagen.language;
 import java.util.Map.Entry;
 
 import com.github.maximuslotro.lotrrextended.common.datagen.DataGenValueHolder;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedBlocks;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedBannerPatterns;
 
-import lotr.common.init.ExtendedBlocks;
 import lotr.common.init.ExtendedEntities;
-import lotr.common.init.ExtendedItems;
 import net.minecraft.block.Block;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.item.DyeColor;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.BannerPattern;
+import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.fml.RegistryObject;
 
 public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 
-	public ExtendedLanguageGenerator(DataGenerator gen, String modid, String locale) {
-		super(gen, modid, locale);
+	public ExtendedLanguageGenerator(DataGenerator gen, ExistingFileHelper fileHelper, String modid, String locale) {
+		super(gen, fileHelper, modid, locale);
 	}
 
 	@SuppressWarnings("deprecation")
 	@Override
 	protected void makeTranslations() {
-		//Add default made Spawner Names
-		for (Entry<String, RegistryObject<Block>> block : ExtendedBlocks.ENTITYGROUPSPAWNERBLOCKS.entrySet()) {
-			addOverrideRemove(block.getValue().get().getDescriptionId());
-		}
-		for (Entry<String, RegistryObject<Block>> block : ExtendedBlocks.ENTITYSPAWNERBLOCKS.entrySet()) {
-			addOverrideRemove(block.getValue().get().getDescriptionId());
-		}
-
 		// Try Add New Block Names
-		for (Entry<String, RegistryObject<Block>> block : ExtendedBlocks.REGISTEREDBLOCKS.entrySet()) {
-			if(block.getKey().contains("large_pot_")) {
+		for (RegistryObject<Block> block : ExtendedBlocks.BLOCKS.getEntries()) {
+			if(block.getId().getPath().contains("large_pot_")) {
 				// Skip adding all variations of large pots
 				continue;
 			}
-			if(block.getKey().contains("bookshelf")) {
+			if(block.getId().getPath().contains("bookshelf")) {
 				// We are using key for vanilla bookshelf localization
 				continue;
 			}
-			addBlock(block.getValue(), "");
+			addBlock(block.get(), "");
 		}
 
 		// Try Add New Item Names
-		for (Entry<String, RegistryObject<Item>> item : ExtendedItems.REGISTEREDITEMS.entrySet()) {
-			addItem(item.getValue(), "");
+		for (RegistryObject<Item> item : ExtendedItems.ITEMS.getEntries()) {
+			addItem(item.get(), "");
 		}
-
 		// Try Add New Biome Names
 		for (String biome : DataGenValueHolder.biomeNames) {
 			addD(biome);
@@ -61,8 +53,8 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 			}
 		}
 		for (Entry<String, String> entity : DataGenValueHolder.bannerPatternItemNameHolders.entrySet()) {
-			addOverride("item.lotr." + entity.getKey(), "Banner Pattern");
-			addOverride("item.lotr." + entity.getKey() + ".desc", ExtendedBannerPatterns.getHashtoname().get(entity.getValue()));
+			addOverride("item.lotrextended." + entity.getKey(), "Banner Pattern");
+			addOverride("item.lotrextended." + entity.getKey() + ".desc", ExtendedBannerPatterns.getHashtoname().get(entity.getValue()));
 		}
 
 		// Try Add New Entity Names
@@ -144,8 +136,6 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		}
 
 		// chat notifications
-		addD("chat.lotrextended.hired_companion_prefix", "Your hired companion %1$s");
-		addD("chat.lotrextended.hired_companion_levelup", "Your hired companion %1$s has reached level %2$s!");
 		addD("chat.lotrextended.no_custom", "Custom waypoint fast travel has been disabled on this server.");
 		addD("chat.lotrextended.no_default", "Default waypoint fast travel has been disabled on this server.");
 		addD("chat.lotrextended.requires_alignment", "You need at least %1$s %2$s alignment to perform this action");
@@ -160,6 +150,7 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.menu.overview", "Overview");
 		addD("gui.lotrextended.menu.equipment", "Equipment");
 		addD("gui.lotrextended.menu.farmhand", "Farmhand");
+		addD("tooltip.lotrextended.birdcage.held_bird", "Held bird: %s");
 
 		//Default option strings
 		addD("gui.lotrextended.base.disabled", "Disabled");
@@ -178,14 +169,17 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.base.on", "On");
 		addD("gui.lotrextended.base.off", "Off");
 		addD("gui.lotrextended.base.return", "Return");
+		addD("gui.lotrextended.base.player_not_found", "Player not found");
+		addD("gui.lotrextended.base.unset", "Unset");
 
+		// npc generic buttons
+		addD("gui.lotrextended.entity.talk_button", "Talk");
+		addD("gui.lotrextended.entity.talk_button.tooltip", "Talk with %1$s.");
 		// trade system
 		addD("gui.lotrextended.trading.trade_button", "Trade");
-		addD("gui.lotrextended.trading.trade_button.tooltip", "Browse goods and strike a deal");
+		addD("gui.lotrextended.trading.trade_button.tooltip", "Browse goods and strike a deal.");
 		addD("gui.lotrextended.trading.exchange_button", "Exchange Coins");
-		addD("gui.lotrextended.trading.exchange_button.tooltip", "Exchange coin denominations");
-		addD("gui.lotrextended.trading.talk_button", "Talk");
-		addD("gui.lotrextended.trading.talk_button.tooltip", "Talk with %1$s");
+		addD("gui.lotrextended.trading.exchange_button.tooltip", "Exchange coin denominations.");
 		addD("gui.lotrextended.trading.trader_busy", "The trader is busy with another player at the moment.");
 		addD("gui.lotrextended.trading.trader_alignment_too_low", "Your alignment is too low.");
 		addD("gui.lotrextended.trading.trader_unfrendly", "Trader is unfriendly at the moment.");
@@ -195,27 +189,98 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.trading.tooltip.cooldown", "On Cooldown");
 		addD("gui.lotrextended.trading.tooltip.new_trade_freq", "A trade comes back every minute.");
 		addD("gui.lotrextended.trading.tooltip.trades_used", "%1$s/%2$s Used");
-		addD("gui.lotrextended.trading.coin_exchange.tooltip.down", "Break a higher denomination coin into lower denomination coins");
-		addD("gui.lotrextended.trading.coin_exchange.tooltip.up", "Convert lower denomination coins into a higher denomination coin");
+		addD("gui.lotrextended.trading.coin_exchange.tooltip.down", "Break into smaller coins");
+		addD("gui.lotrextended.trading.coin_exchange.tooltip.up", "Merge into larger coins");
 		addD("chat.wandering_trader.arrive_near_you", "%1$s has arrived nearby");
 		addD("chat.wandering_trader.arrive_near_player", "%1$s has arrived nearby %2$s");
 		addD("chat.wandering_trader.left_the_area", "%1$s has left the area");
 
 		// hired unit messages and tooltips for captains
 		addD("gui.lotrextended.hiring.hire_button", "Hire");
-		addD("gui.lotrextended.hiring.hire_button.tooltip", "Enlist the service of NPCs");
+		addD("gui.lotrextended.hiring.hire_button.tooltip", "Enlist the service of NPCs.");
 		addD("gui.lotrextended.hiring.captain_alignment_too_low", "Your alignment is too low.");
 		addD("gui.lotrextended.hiring.captain_unfriendly", "Captain is unfriendly at the moment.");
-		
 		addD("gui.lotrextended.hiring.hire_unit", "Hire: %s");
 		addD("gui.lotrextended.hiring.hire_unit.amount", "Hire for %s coins");
-		addD("gui.lotrextended.hiring.hire_unit.not_pledged", "Insufficient pledge! Pledge required to hire this unit.");
-		addD("gui.lotrextended.hiring.hire_unit.not_enough_money", "Insufficient currency! %s coins required to hire this unit.");
-		addD("gui.lotrextended.hiring.hire_unit.not_alignment", "Insufficient alignment! %s alignment required to hire this unit.");
-		addD("gui.lotrextended.hiring.not_enough_money", "Not enough money. You need %s coins to hire that unit.");
-		addD("gui.lotrextended.hiring.not_pledged", "You need to be pledged to hire that unit.");
-		addD("gui.lotrextended.hiring.not_alignment", "Your alignment is too low. You need %s alignment to hire that unit.");
-		addD("gui.lotrextended.hiring.unit_has_been_hired", "The %1$s has been hired for %2$s coins.");
+		addD("gui.lotrextended.hiring.hire_unit.not_pledged", "Insufficient pledge! Pledge required to hire this unit");
+		addD("gui.lotrextended.hiring.hire_unit.not_enough_money", "Insufficient currency! %s coins required to hire this unit");
+		addD("gui.lotrextended.hiring.hire_unit.not_alignment", "Insufficient alignment! %s alignment required to hire this unit");
+		addD("gui.lotrextended.hiring.not_enough_money", "Not enough money. You need %s coins to hire that unit");
+		addD("gui.lotrextended.hiring.not_pledged", "You need to be pledged to hire that unit");
+		addD("gui.lotrextended.hiring.not_alignment", "Your alignment is too low. You need %s alignment to hire that unit");
+		addD("gui.lotrextended.hiring.unit_has_been_hired", "The %1$s has been hired for %2$s coins");
+		addD("gui.lotrextended.hiring.squad_assign", "Squadron?");
+		addD("gui.lotrextended.hiring.pledge_required", "Pledge Required");
+		// hired unit main menu
+		addD("gui.lotrextended.hired_unit.interface_button", "Equipment & Tasks");
+		addD("gui.lotrextended.hired_unit.interface_button.tooltip", "Access unit equipment and command tasks.");
+		addD("gui.lotrextended.hired_unit.dismiss_button", "Dismiss");
+		addD("gui.lotrextended.hired_unit.dismiss_button.tooltip", "Dismiss unit from your service.");
+		addD("gui.lotrextended.hired_unit.dismiss_button_confirm", "Confirm Dismissal");
+		addD("gui.lotrextended.hired_unit.dismiss_button_confirm.tooltip", "This operation is irreversible!");
+		addD("gui.lotrextended.hired_unit.transfer_button", "Transfer");
+		addD("gui.lotrextended.hired_unit.transfer_button.player", "Transfer to: %s");
+		addD("gui.lotrextended.hired_unit.transfer_button.tooltip", "Transfer unit to another online player.");
+		addD("gui.lotrextended.hired_unit.transfer_button_confirm", "Confirm Transfer");
+		addD("gui.lotrextended.hired_unit.transfer_button_confirm.tooltip", "Transfering units to another player is irreversible!");
+		addD("gui.lotrextended.hired_unit.error.old_hiring_tooltip_1_11", "Operation not available for unit hired before 1.11.0");
+		addD("gui.lotrextended.hired_unit.transfer_field.unset", "Player Name?");
+		addD("message.lotrextended.hired_unit.transfer.no_player", "Player not found for transfer!");
+		addD("message.lotrextended.hired_unit.transfer.invalid_stats", "Player does not fulfill hiring requirements!");
+		addD("message.lotrextended.hired_unit.transfer.completed", "Unit transfered to %1$s");
+		addD("message.lotrextended.hired_unit.transfer.completed_new_unit", "%1$s transfered a unit to your command");
+
+		addD("gui.lotrextended.hired_unit.range.guard", "Guard Range: %1$s");
+		addD("gui.lotrextended.hired_unit.range.farming", "Farming Range: %1$s");
+		addD("gui.lotrextended.hired_unit.range.tooltip", "The maximum range this unit can travel.");
+		// hired unit overview menu
+		addD("gui.lotrextended.hired_unit.companion", "Companion:");
+		addD("gui.lotrextended.hired_unit.health", "Health");
+		addD("gui.lotrextended.hired_unit.combat_level", "Combat Level: %1$s");
+		addD("gui.lotrextended.hired_unit.xp", "Combat Xp: %1$s");
+		addD("gui.lotrextended.hired_unit.mob_kills", "Mob Kills: %1$s");
+		addD("gui.lotrextended.hired_unit.order.disabled.tooltip", "Task is disabled for this type of unit.");
+		addD("gui.lotrextended.hired_unit.order.stationary.title.tooltip", "Stationary: %s");
+		addD("gui.lotrextended.hired_unit.order.stationary.on.tooltip", "Hired unit will not move unless defending itself.");
+		addD("gui.lotrextended.hired_unit.order.stationary.off.tooltip", "Hired unit is active.");
+		addD("gui.lotrextended.hired_unit.order.follows.title.tooltip", "Follows: %s");
+		addD("gui.lotrextended.hired_unit.order.follows.on.tooltip", "Hired unit is following you.");
+		addD("gui.lotrextended.hired_unit.order.follows.off.tooltip", "Hired unit is not following you.");
+		addD("gui.lotrextended.hired_unit.order.farming.title.tooltip", "Farming: %s");
+		addD("gui.lotrextended.hired_unit.order.farming.on.tooltip", "Farmhand in farming the land.");
+		addD("gui.lotrextended.hired_unit.order.farming.off.tooltip", "Farmhand is not farming.");
+		addD("gui.lotrextended.hired_unit.order.guard.title.tooltip", "Guarding: %s");
+		addD("gui.lotrextended.hired_unit.order.guard.on.tooltip", "Hired unit is guarding you.");
+		addD("gui.lotrextended.hired_unit.order.guard.off.tooltip", "Hired unit is not guarding you.");
+		addD("gui.lotrextended.hired_unit.squad_button.tooltip", "Change unit squadron.");
+		// hired unit equipment menu
+		addD("gui.lotrextended.hired_unit.armor", "Armor:");
+		addD("gui.lotrextended.hired_unit.armor_points", "Points: %1$s");
+		addD("gui.lotrextended.hired_unit.armor_toughness", "Toughness: %1$s");
+		addD("gui.lotrextended.hired_unit.attack", "Attack:");
+		addD("gui.lotrextended.hired_unit.attack_damage", "Damage: %1$s");
+		addD("gui.lotrextended.hired_unit.attack_speed", "Speed: %1$s");
+		// hired unit farmhand menu
+		addD("gui.lotrextended.hired_unit.farmhand.farming_level", "Farming Level: %s");
+		addD("gui.lotrextended.hired_unit.farmhand.crops_farmed", "Crops Harvested: %s");
+		addD("gui.lotrextended.hired_unit.farmhand.level.tooltip", "%1$s of %2$s Xp earned towards next level.");
+		addD("gui.lotrextended.hired_unit.farmhand.info.tooltip", "A unit's farming level determines how many inventory slots it has and how efficient or fast it farms.");
+		addD("gui.lotrextended.hired_unit.farmhand.warning_tooltips.title", "Farmhand Issues:");
+		addD("gui.lotrextended.hired_unit.farmhand.warning_tooltips.no_seeds", "Seeds required to function!");
+		addD("gui.lotrextended.hired_unit.farmhand.warning_tooltips.one_seed", "More than one seed required to plant!");
+		addD("gui.lotrextended.hired_unit.farmhand.warning_tooltips.no_composter", "No Composter found nearby!");
+		addD("gui.lotrextended.hired_unit.farmhand.warning_tooltips.no_crafting", "No Crafting Table found nearby!");
+		addD("gui.lotrextended.hired_unit.farmhand.warning_tooltips.no_chest", "No valid Chests found nearby!");
+		addD("gui.lotrextended.hired_unit.farmhand.warning_tooltips.inventory_full", "Inventory full!");
+		// hired unit chat messages
+		addD("chat.lotrextended.hired_unit.death", "Your hired unit %1$s");
+		addD("chat.lotrextended.hired_unit.desert", "Your hired unit %1$s has deserted");
+		addD("chat.lotrextended.hired_unit.dismissed", "Your hired unit %1$s was dismissed from service");
+		addD("chat.lotrextended.hired_unit.transfered", "Your hired unit %1$s was transfered to %2$s");
+		addD("chat.lotrextended.hired_unit.levelup.combat", "Your hired unit %1$s has reached combat level %2$s");
+		addD("chat.lotrextended.hired_unit.levelup.farming", "Your hired unit %1$s has reached farming level %2$s");
+		// bird capturing
+		addD("chat.lotrextended.birdcapture.already_bas_bird", "That bird cage already has a bird in it.");
 
 		// wandering trader departure lines
 		// TODO: Eventually these should properly be moved to the speechbanks files but that is pretty complex to do
@@ -282,6 +347,9 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("speechbank.breeland_merchant.departure.4", "%1$s: I'll be back on the road here soon.");
 		addD("speechbank.breeland_merchant.departure.5", "%1$s: I can't be in these lands for too long, don't want robbers or Goblins to get me.");
 
+		// Invasions
+		addD("chat.lotrextended.invasion.started", "%s have launched an invasion nearby!");
+
 		// Bandit lines
 		addD("chat.lotrextended.bandit.stolen", "A bandit stole some items from your inventory!");
 
@@ -340,6 +408,7 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.serversettings.overworldspawnradius.setting", "Overworld Spawn Radius: %s blocks");
 		addD("gui.lotrextended.serversettings.middleearthspawnradius.setting", "ME Spawn Radius: %s blocks");
 		addD("gui.lotrextended.serversettings.no_perm", "Requires singleplayer cheats or server operator permissions.");
+		addD("gui.lotrextended.serversettings.enableconquest.setting", "Conquest: %s");
 		addD("gui.lotrextended.settings.title", "Middle-earth Options");
 		addD("gui.lotrextended.settings.button", "Client Options");
 		addD("gui.lotrextended.settings.worldsettings", "World Settings");
@@ -419,6 +488,17 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.worldprune.finished", "Pruning complete! Deleted %s regions, saving %s, and skipped %s");
 		addD("gui.lotrextended.worldprune.finished.dry", "[Dry Run] Would delete %s regions, saving %s");
 		addD("gui.lotrextended.worldprune.canceled", "Pruning canceled (%s/%s regions processed)");
+		// Map
+		addD("gui.lotrextended.map.teleport", "Press '%s' to /tp");
+		addD("gui.lotrextended.map.region_button", "Region: %s");
+		addD("gui.lotrextended.map.conquest.strength", "Conquest Strength: %s");
+		addD("gui.lotrextended.map.conquest.benefit.none", "No effect.");
+		addD("gui.lotrextended.map.conquest.benefit.low", "Conquest is too low to benefit faction");
+		addD("gui.lotrextended.map.conquest.benefit.alies", "Conquest boosts %s allies");
+		addD("gui.lotrextended.map.conquest.benefit.crafting", "Enemy crafting tables unlocked");
+		addD("gui.lotrextended.map.conquest.benefit.spawning", "Faction units spawn");
+		addD("gui.lotrextended.map.conquest.not_pledged", "Pledge to a faction to view and participate in Conquest.");
+
 		// Banner Menu strings
 		addD("gui.lotrextended.banner_configuration.title", "Banner Protection");
 		addD("gui.lotrextended.banner_configuration.disabled", "Banner Protection Is Disabled");
@@ -469,127 +549,87 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		// Horn Select strings
 		addD("gui.lotrextended.horn_select.title", "Horn of Command Type Selection");
 		addD("gui.lotrextended.horn_select.option_summon", "Summon Units");
-		addD("gui.lotrextended.horn_select.option_halt_reddy", "Halt/Ready Units");
+		addD("gui.lotrextended.horn_select.option_halt_ready", "Halt/Ready Units");
+		addD("gui.lotrextended.horn_select.squad.title", "Assign Hired Unit Squad");
+		addD("gui.lotrextended.horn_select.squad.textfield", "Hired unit squad text box");
+		addD("gui.lotrextended.horn_select.menutype.title", "Horn Selection Menu Type");
+		addD("gui.lotrextended.horn_select.menutype.tooltip", "Set horn type selection menu style.");
+		addD("gui.lotrextended.horn_select.menutype.legacy", "Legacy Button Menu");
+		addD("gui.lotrextended.horn_select.menutype.extended", "Extended Radial Menu");
 
 		// Stone Carving Screen
 		addD("gui.lotrextended.stone_engraving.title", "Engrave Message");
 
-		// Banner Item Info
-		addD("gui.lotrextended.banner_item.info", "Banner contains protection information");
-
 		// Banner protection info
-		addD("message.lotrextended.banner.land_protected", "This land is under the protection of %s");
+		addD("message.lotrextended.banner.land_protected", "This land is under the protection of %1$s");
 		addD("message.lotrextended.banner.land_protected.already", "Banner can not be placed since it overlaps with another's banner protection!");
 
-		// Additional item strings
-		addD("item."+ExtendedItems.COMMANDHORN.getId().getNamespace()+"."+ExtendedItems.COMMANDHORN.getId().getPath()+".halt", "Horn of Command - Halt Units");
-		addD("item."+ExtendedItems.COMMANDHORN.getId().getNamespace()+"."+ExtendedItems.COMMANDHORN.getId().getPath()+".reddy", "Horn of Command - Ready Units");
-		addD("item."+ExtendedItems.COMMANDHORN.getId().getNamespace()+"."+ExtendedItems.COMMANDHORN.getId().getPath()+".summon", "Horn of Command - Summon Units");
-		addOverride("item."+ExtendedItems.MODIFIER_SCROLL.getId().getNamespace()+"."+ExtendedItems.MODIFIER_SCROLL.getId().getPath(), "Modifier Scroll");
-		addOverride("item."+ExtendedItems.MODIFIER_SCROLL.getId().getNamespace()+"."+ExtendedItems.MODIFIER_SCROLL.getId().getPath()+".named", "%s Modifier Scroll");
-		addD("item.lotrextended.orc_bomb.fire_message", "Ignites the surrounding area");
-		addD("item.lotrextended.orc_bomb.strength_0", "Single Strength");
-		addD("item.lotrextended.orc_bomb.strength_1", "Double Strength");
-		addD("item.lotrextended.orc_bomb.strength_2", "Triple Strength");
-		addD("item.lotrextended.modifiers.warg", "When on Warg:");
-		addD("item.lotrextended.modifiers.boar", "When on Boar:");
-		addD("item.lotrextended.modifiers.horse", "When on Horse:");
+		// Additional item name strings
+		addOverride("item.lotrextended.modifier_scroll", "Modifier Scroll");
+		addOverride("item.lotrextended.modifier_scroll.named", "%1$s Modifier Scroll");
+
+		// Item description strings
+		// Command horn
+		addD("gui.lotrextended.horn_of_command.type", "Current Mode - %1$s");
+		addD("gui.lotrextended.horn_of_command.type.halt", "Halt Units");
+		addD("gui.lotrextended.horn_of_command.type.reddy", "Ready Units");
+		addD("gui.lotrextended.horn_of_command.type.summon", "Summon Units");
+		addD("gui.lotrextended.horn_of_command.squad", "Squad: %1$s");
+		// Orc bombs
+		addD("gui.lotrextended.orc_bomb.fire_message", "Ignites the surrounding area");
+		addD("gui.lotrextended.orc_bomb.strength_0", "Single Strength");
+		addD("gui.lotrextended.orc_bomb.strength_1", "Double Strength");
+		addD("gui.lotrextended.orc_bomb.strength_2", "Triple Strength");
+		// Armor stats descriptions
+		addD("gui.lotrextended.modifiers.warg", "When on Warg:");
+		addD("gui.lotrextended.modifiers.boar", "When on Boar:");
+		addD("gui.lotrextended.modifiers.horse", "When on Horse:");
+		// Reforge Books
 		addD("gui.lotrextended.reforge_books.description", "Guarantees %s modifiers on Reforge");
 		addD("gui.lotrextended.reforge_books.combat", "Combat");
 		addD("gui.lotrextended.reforge_books.artisan", "Artisan");
+		// Repair books
 		addD("gui.lotrextended.repair_books.description", "%1$s %2$s on Repair");
 		addD("gui.lotrextended.repair_books.description.ignore", "Ignores");
 		addD("gui.lotrextended.repair_books.smith", "Modifier Material Cost");
-
-		//Bow values
+		// Banner Item Info
+		addD("gui.lotrextended.banner_item.info", "Banner contains protection information");
+		// Bow values
 		addD("gui.lotrextended.bow.speed", "Draw Speed: %s");
 		addD("gui.lotrextended.bow.damage", "Ranged Damage: %s");
 		addD("gui.lotrextended.bow.range", "Range: %s");
-
-		//Dagger values
+		// Dagger values
 		addD("gui.lotrextended.dagger.poisoned", "Inflicts poison");
+		// Branding Irons
+		addD("gui.lotrextended.branding_iron.heat_level", "Heat Level: %s");
+		addD("gui.lotrextended.branding_iron.hot", "Hot");
+		addD("gui.lotrextended.branding_iron.warm", "Warm");
+		addD("gui.lotrextended.branding_iron.cold", "Cold");
+		addD("gui.lotrextended.branding_iron.named", "Branded Name: %s");
+		// Chisels
+		addD("gui.lotrextended.chisel.moon", "Moon Runes");
 
-		// Generic command strings
-		addD("command.lotrextended.generic_error.only_player", "This command can only be run by a player");
+		// item names for base gear
+		addD("item.lotrextended.base_gear.chestplate", "Base Chestplate");
+		addD("item.lotrextended.base_gear.helmet", "Base Helmet");
+		addD("item.lotrextended.base_gear.leggings", "Base Leggings");
+		addD("item.lotrextended.base_gear.boots", "Base Boots");
+		addD("item.lotrextended.base_gear.weapon", "Base Melee Weapon");
+		addD("item.lotrextended.base_gear.weapon_ranged", "Base Ranged Weapon");
+		addD("item.lotrextended.base_gear.weapon_mounted", "Base Mounted Weapon");
+		addD("item.lotrextended.base_gear.weapon_idle", "Base Idle Weapon");
+		addD("item.lotrextended.base_gear.weapon_idle_mounted", "Base Idle Mounted Weapon");
+		addD("item.lotrextended.base_gear.shield", "Base Shield");
+		addD("item.lotrextended.base_gear.tool", "Base Tool");
+	
+		addCommandLocalizations();
+		addContainerLocalizations();
+		addDeathLocalizations();
+		addDisconnectLocalizations();
+		addModifierLocalizations();
+	}
 
-		// Command strings
-		addD("command.lotrextended.info.listPatches", "Injected patches:");
-		addD("command.lotrextended.info.bane_progress", "Bane Progress (for item in your main hand):");
-		addD("command.lotrextended.info.server_timeUntilTrader", "Server timeUntilTrader: ");
-		addD("command.lotrextended.info.your_trader_cooldown", "Your trader cooldown (seconds): ");
-		addD("command.lotrextended.info.your_bandit_cooldown", "Your Bandit Spawn Attempt Cooldown (seconds): ");
-		addD("command.lotrextended.fellowship.error", "Fellowship does not exist or you are missing permissions!");
-		addD("command.lotrextended.fellowship.error.noexists", "No fellowship by that name exists!");
-		addD("command.lotrextended.fellowship.error.exists", "Fellowship with the name [%s] already exists!");
-		addD("command.lotrextended.fellowship.error.ownercant", "Owners can't leave Fellowships! You must disband or transfer ownership to leave!");
-		addD("command.lotrextended.fellowship.notexists", "No fellowship by that name exists!");
-		addD("command.lotrextended.fellowship.player.added", "Added %s to the fellowship");
-		addD("command.lotrextended.fellowship.player.removed", "Removed %s from the fellowship");
-		addD("command.lotrextended.fellowship.player.invited", "Invited %s to the fellowship");
-		addD("command.lotrextended.fellowship.player.setowner", "Transfered ownership of the fellowship to %s");
-		addD("command.lotrextended.fellowship.client.invite.recieved", "You have recieved a fellowship invite!");
-		addD("command.lotrextended.fellowship.client.invite.rejected", "You have rejected a fellowship invite!");
-		addD("command.lotrextended.fellowship.client.invite.accepted", "You have accepted a fellowship invite!");
-		addD("command.lotrextended.fellowship.client.admin.added", "You been promoted to fellowship admin in %s");
-		addD("command.lotrextended.fellowship.client.admin.removed", "You been demoted from fellowship admin in %s");
-		addD("command.lotrextended.fellowship.client.removed", "You been removed from the fellowship %s");
-		addD("command.lotrextended.fellowship.client.transfered", "You have been transfered ownership of the fellowship %s");
-		addD("command.lotrextended.fellowship.client.created", "Fellowship created!");
-		addD("command.lotrextended.fellowship.client.leave", "You have left the fellowship");
-		addD("command.lotrextended.fellowship.client.disbanded", "The fellowship %s has been disbanded");
-		addD("command.lotrextended.fellowship.icon.set", "Fellowship icon set");
-		addD("command.lotrextended.fellowship.icon.removed", "Fellowship icon reset!");
-		addD("command.lotrextended.fellowship.disband", "Fellowship disbanded");
-		addD("command.lotrextended.fellowship.disband.error", "Failed to disbanded the fellowship!");
-		addD("command.lotrextended.fellowship.acceptinvite.error", "Invalid invite!");
-		addD("command.lotrextended.fellowship.admin.added", "Added fellowship admin: %s");
-		addD("command.lotrextended.fellowship.admin.removed", "Removed fellowship admin: %s");
-		addD("command.lotrextended.fellowship.renamed", "Successfully renamed fellowship: %s to %s");
-		addD("command.lotrextended.fellowship.pvp", "pvp");
-		addD("command.lotrextended.fellowship.hiredunitff", "hired unit friendly fire");
-		addD("command.lotrextended.fellowship.maplocation", "Fellowship map location is now");
-		addD("command.lotrextended.fellowship.left", "You have left %s");
-		addD("command.lotrextended.fellowship.list", "Joined Fellowships: %s");
-		addD("command.lotrextended.fellowship.data.name", "Fellowship Name: ");
-		addD("command.lotrextended.fellowship.data.pvp", "PVP: ");
-		addD("command.lotrextended.fellowship.data.hupvp", "Hired Units PVP: ");
-		addD("command.lotrextended.fellowship.data.maploc", "MapLoccation: ");
-		addD("command.lotrextended.fellowship.data.icon", "Icon: ");
-		addD("command.lotrextended.fellowship.data.owner", "Owner: ");
-		addD("command.lotrextended.fellowship.data.admins", "Admins: ");
-		addD("command.lotrextended.fellowship.data.members", "Members: ");
-		addD("command.lotrextended.fellowship.changecolor", "Faction color updated!");
-
-		//Config Command Values
-		addD("command.lotrextended.config.cant", "can only be edited in server config while server is off!");
-		addD("command.lotrextended.config.current_value", "Current %1$s value: %2$s");
-
-		//Version strings
-		addD("command.lotrextended.version.left", "A new version");
-		addD("command.lotrextended.version.right", "was found");
-
-		//Enchant Command Values
-		addD("command.lotrextended.enchant.only_one_bane", "Only one bane can be applied to a weapon.");
-		addD("command.lotrextended.enchant.no_present_modifiers", "Your item does not have any modifiers.");
-		addD("command.lotrextended.enchant.modifier_invalid", "Invalid modifier: %s.");
-		addD("command.lotrextended.enchant.modifier_cant_item", "%s can not be applied to this item.");
-		addD("command.lotrextended.enchant.modifier_duplicate", "Your item already contains that modifier.");
-		addD("command.lotrextended.enchant.modifier_missing", "Your item does not have that modifier.");
-		addD("command.lotrextended.enchant.modifier_removed_all", "All modifiers removed from %s.");
-		addD("command.lotrextended.enchant.modifier_added", "%s added to %s.");
-		addD("command.lotrextended.enchant.modifier_removed", "%s removed from %s.");
-		addD("command.lotrextended.enchant.modifier_cant_modifier", "%s can not be applied as there is a conflicting modifier.");
-		addD("command.lotrextended.enchant.generated", "Generated random modifiers.");
-
-		// Trigger Commands
-		addD("command.lotrextended.trigger.trader.success", "Attempt to spawn wandering trader at %s was successful.");
-		addD("command.lotrextended.trigger.trader.failure", "Attempt to spawn wandering trader at %s was unsuccessful.");
-		addD("command.lotrextended.trigger.bandit.success", "Attempt to spawn bandit at %s was successful.");
-		addD("command.lotrextended.trigger.bandit.failure", "Attempt to spawn bandit at %s was unsuccessful.");
-		addD("command.lotrextended.trigger.invasion.success", "An invasion was successfully spawned near %s.");
-		addD("command.lotrextended.trigger.invasion.failure", "Could not find an invasion to spawn near %s.");
-
-		//Extended containers
+	public void addContainerLocalizations() {
 		addD("container.lotrextended.reed_basket", "Reed Basket");
 		addD("container.lotrextended.stone_chest", "Stone Chest");
 		addD("container.lotrextended.orc_barrel", "Orc Barrel");
@@ -606,50 +646,9 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("container.lotrextended.repair.info.modifier_maxed", "Modifier is maxed!");
 		addD("container.lotrextended.repair.info.invalid_material", "Invalid Material!");
 		addD("container.lotrextended.repair.info.missing_material", "Missing Materials!");
+	}
 
-		// item names for base gear
-		addD("item.lotrextended.base_gear.chestplate", "Base Chestplate");
-		addD("item.lotrextended.base_gear.helmet", "Base Helmet");
-		addD("item.lotrextended.base_gear.leggings", "Base Leggings");
-		addD("item.lotrextended.base_gear.boots", "Base Boots");
-		addD("item.lotrextended.base_gear.weapon", "Base Melee Weapon");
-		addD("item.lotrextended.base_gear.weapon_ranged", "Base Ranged Weapon");
-		addD("item.lotrextended.base_gear.weapon_mounted", "Base Mounted Weapon");
-		addD("item.lotrextended.base_gear.weapon_idle", "Base Idle Weapon");
-		addD("item.lotrextended.base_gear.weapon_idle_mounted", "Base Idle Mounted Weapon");
-		addD("item.lotrextended.base_gear.shield", "Base Shield");
-		addD("item.lotrextended.base_gear.tool", "Base Tool");
-
-		// hired unit tooltips in unit GUI
-		addD("gui.lotrextended.hired_unit_tooltip.title.companion", "Companion:");
-		addD("gui.lotrextended.hired_unit_tooltip.title.health", "Health");
-		addD("gui.lotrextended.hired_unit_tooltip.title.armor", "Armor:");
-		addD("gui.lotrextended.hired_unit_tooltip.title.armor_points", "Points: %1$s");
-		addD("gui.lotrextended.hired_unit_tooltip.title.armor_toughness", "Toughness: %1$s");
-		addD("gui.lotrextended.hired_unit_tooltip.title.attack", "Attack:");
-		addD("gui.lotrextended.hired_unit_tooltip.title.attack_damage", "Damage: %1$s");
-		addD("gui.lotrextended.hired_unit_tooltip.title.attack_speed", "Speed: %1$s");
-		addD("gui.lotrextended.hired_unit_tooltip.title.level", "Combat Level: %1$s");
-		addD("gui.lotrextended.hired_unit_tooltip.title.xp", "Combat Xp: %1$s");
-		addD("gui.lotrextended.hired_unit_tooltip.title.mob_kills", "Mob Kills: %1$s");
-		addD("gui.lotrextended.hired_unit_farmhand.level", "Farming Level: %s");
-		addD("gui.lotrextended.hired_unit_farmhand.crops_farmed", "Crops Harvested: %s");
-		addD("gui.lotrextended.hired_unit_farmhand.level.tooltip", "%1$s of %2$s Xp earned towards next level.");
-		addD("gui.lotrextended.hired_unit_farmhand.info.tooltip", "A unit's farming level determines how many inventory slots it has and how efficient or fast it farms.");
-		addD("gui.lotrextended.hired_unit_farmhand.crop.tooltip", "Must contain at least one seed to continue farming!");
-
-		addD("gui.lotrextended.hired_unit_tooltip.description_disabled", "This task is disabled for this type of unit.");
-		addD("gui.lotrextended.hired_unit_tooltip.stationary_title", "Stationary: %s");
-		addD("gui.lotrextended.hired_unit_tooltip.stationary_on_description", "Hired NPC will not move unless defending itself.");
-		addD("gui.lotrextended.hired_unit_tooltip.stationary_off_description", "Disable Hired NPC from moving unless defending itself.");
-		addD("gui.lotrextended.hired_unit_tooltip.follows_title", "Follows: %s");
-		addD("gui.lotrextended.hired_unit_tooltip.follows_on_description", "Hired NPC will continuously follow you.");
-		addD("gui.lotrextended.hired_unit_tooltip.follows_off_description", "Disable Hired NPC from following you.");
-		addD("gui.lotrextended.hired_unit_tooltip.farming_title", "Farming: %s");
-		addD("gui.lotrextended.hired_unit_tooltip.farming_on_description", "Farmhand will tend the land.");
-		addD("gui.lotrextended.hired_unit_tooltip.farming_off_description", "Disable Farmhand from farming.");
-
-		// custom enchantments
+	public void addModifierLocalizations() {
 		addD("enchant.lotrextended.baneorc", "Orcbane");
 		addD("enchant.lotrextended.baneorc.race", "Orcs");
 		addD("enchant.lotrextended.banedwarf", "Dwarfbane");
@@ -753,21 +752,135 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("enchant.lotrextended.toughness.two", "Thick");
 		addD("enchant.lotrextended.toughness.three", "Unwavering");
 		addD("enchant.lotrextended.toughness.disc", "toughness");
-
 		addD("enchant.lotrextended.draw_speed.slow_one", "Heavy");
 		addD("enchant.lotrextended.draw_speed.one", "Light");
 		addD("enchant.lotrextended.draw_speed.two", "Brisk");
 		addD("enchant.lotrextended.draw_speed.three", "Breakneck");
 		addD("enchant.lotrextended.draw_speed.disc", "nominal draw time");
+	}
 
-		//Damage types
+	public void addDeathLocalizations() {
 		addD("death.attack.lotrextended.thrownaxe", "%1$s was precision-axed by %2$s");
 		addD("death.attack.lotrextended.thrownaxe.item", "%1$s was precision-axed by %2$s using %3$s");
 		addD("death.attack.lotrextended.poison_drink", "%1$s drank the wrong drink");
 		addD("death.attack.lotrextended.poison_drink.player", "%1$s drank the wrong drink whilst fighting %2$s");
+	}
 
-		// Invasions
-		addD("chat.lotrextended.invasion.started", "%s have launched an invasion nearby!");
+	public void addCommandLocalizations() {
+		// Generic command
+		addD("command.lotrextended.generic_error.only_player", "This command can only be run by a player");
+		// Info command
+		addD("command.lotrextended.info.listPatches", "Injected patches:");
+		addD("command.lotrextended.info.bane_progress", "Bane Progress (for item in your main hand):");
+		addD("command.lotrextended.info.server_timeUntilTrader", "Server timeUntilTrader: ");
+		addD("command.lotrextended.info.your_trader_cooldown", "Your trader cooldown (seconds): ");
+		addD("command.lotrextended.info.your_bandit_cooldown", "Your Bandit Spawn Attempt Cooldown (seconds): ");
+		// Fellowship command
+		addD("command.lotrextended.fellowship.error", "Fellowship does not exist or you are missing permissions!");
+		addD("command.lotrextended.fellowship.error.noexists", "No fellowship by that name exists!");
+		addD("command.lotrextended.fellowship.error.exists", "Fellowship with the name [%s] already exists!");
+		addD("command.lotrextended.fellowship.error.ownercant", "Owners can't leave Fellowships! You must disband or transfer ownership to leave!");
+		addD("command.lotrextended.fellowship.notexists", "No fellowship by that name exists!");
+		addD("command.lotrextended.fellowship.player.added", "Added %s to the fellowship");
+		addD("command.lotrextended.fellowship.player.removed", "Removed %s from the fellowship");
+		addD("command.lotrextended.fellowship.player.invited", "Invited %s to the fellowship");
+		addD("command.lotrextended.fellowship.player.setowner", "Transfered ownership of the fellowship to %s");
+		addD("command.lotrextended.fellowship.client.invite.recieved", "You have recieved a fellowship invite!");
+		addD("command.lotrextended.fellowship.client.invite.rejected", "You have rejected a fellowship invite!");
+		addD("command.lotrextended.fellowship.client.invite.accepted", "You have accepted a fellowship invite!");
+		addD("command.lotrextended.fellowship.client.admin.added", "You been promoted to fellowship admin in %s");
+		addD("command.lotrextended.fellowship.client.admin.removed", "You been demoted from fellowship admin in %s");
+		addD("command.lotrextended.fellowship.client.removed", "You been removed from the fellowship %s");
+		addD("command.lotrextended.fellowship.client.transfered", "You have been transfered ownership of the fellowship %s");
+		addD("command.lotrextended.fellowship.client.created", "Fellowship created!");
+		addD("command.lotrextended.fellowship.client.leave", "You have left the fellowship");
+		addD("command.lotrextended.fellowship.client.disbanded", "The fellowship %s has been disbanded");
+		addD("command.lotrextended.fellowship.icon.set", "Fellowship icon set");
+		addD("command.lotrextended.fellowship.icon.removed", "Fellowship icon reset!");
+		addD("command.lotrextended.fellowship.disband", "Fellowship disbanded");
+		addD("command.lotrextended.fellowship.disband.error", "Failed to disbanded the fellowship!");
+		addD("command.lotrextended.fellowship.acceptinvite.error", "Invalid invite!");
+		addD("command.lotrextended.fellowship.admin.added", "Added fellowship admin: %s");
+		addD("command.lotrextended.fellowship.admin.removed", "Removed fellowship admin: %s");
+		addD("command.lotrextended.fellowship.renamed", "Successfully renamed fellowship: %s to %s");
+		addD("command.lotrextended.fellowship.pvp", "pvp");
+		addD("command.lotrextended.fellowship.hiredunitff", "hired unit friendly fire");
+		addD("command.lotrextended.fellowship.maplocation", "Fellowship map location is now");
+		addD("command.lotrextended.fellowship.left", "You have left %s");
+		addD("command.lotrextended.fellowship.list", "Joined Fellowships: %s");
+		addD("command.lotrextended.fellowship.data.name", "Fellowship Name: ");
+		addD("command.lotrextended.fellowship.data.pvp", "PVP: ");
+		addD("command.lotrextended.fellowship.data.hupvp", "Hired Units PVP: ");
+		addD("command.lotrextended.fellowship.data.maploc", "MapLoccation: ");
+		addD("command.lotrextended.fellowship.data.icon", "Icon: ");
+		addD("command.lotrextended.fellowship.data.owner", "Owner: ");
+		addD("command.lotrextended.fellowship.data.admins", "Admins: ");
+		addD("command.lotrextended.fellowship.data.members", "Members: ");
+		addD("command.lotrextended.fellowship.changecolor", "Faction color updated!");
+		addD("command.lotrextended.fellowshipmessage.message", "[%1$s] %2$s: %3$s");
+		// config command
+		addD("command.lotrextended.config.cant", "can only be edited in server config while server is off!");
+		addD("command.lotrextended.config.current_value", "Current %1$s value: %2$s");
+		//Version strings
+		addD("command.lotrextended.version.left", "A new version");
+		addD("command.lotrextended.version.right", "was found");
+		// Modifier command
+		addD("command.lotrextended.enchant.only_one_bane", "Only one bane can be applied to a weapon.");
+		addD("command.lotrextended.enchant.no_present_modifiers", "Your item does not have any modifiers.");
+		addD("command.lotrextended.enchant.modifier_invalid", "Invalid modifier: %s.");
+		addD("command.lotrextended.enchant.modifier_cant_item", "%s can not be applied to this item.");
+		addD("command.lotrextended.enchant.modifier_duplicate", "Your item already contains that modifier.");
+		addD("command.lotrextended.enchant.modifier_missing", "Your item does not have that modifier.");
+		addD("command.lotrextended.enchant.modifier_removed_all", "All modifiers removed from %s.");
+		addD("command.lotrextended.enchant.modifier_added", "%s added to %s.");
+		addD("command.lotrextended.enchant.modifier_removed", "%s removed from %s.");
+		addD("command.lotrextended.enchant.modifier_cant_modifier", "%s can not be applied as there is a conflicting modifier.");
+		addD("command.lotrextended.enchant.generated", "Generated random modifiers.");
+		addD("command.lotrextended.modifiers.disabled", "Modifiers are disabled");
+		addD("command.lotrextended.modifiers.not_applicable", "Item not applicable for modifiers");
+		// Trigger command
+		addD("command.lotrextended.trigger.trader.success", "Attempt to spawn wandering trader at %s was successful.");
+		addD("command.lotrextended.trigger.trader.failure", "Attempt to spawn wandering trader at %s was unsuccessful.");
+		addD("command.lotrextended.trigger.bandit.success", "Attempt to spawn bandit at %s was successful.");
+		addD("command.lotrextended.trigger.bandit.failure", "Attempt to spawn bandit at %s was unsuccessful.");
+		addD("command.lotrextended.trigger.invasion.success", "An invasion was successfully spawned near %s.");
+		addD("command.lotrextended.trigger.invasion.failure", "Could not find an invasion to spawn near %s.");
+		// Conquest command
+		addD("command.lotrextended.seen.rate.get", "Global conquest rate is %1$s");
+		addD("command.lotrextended.conquest.rate.set", "Set global conquest gain rate to %1$s");
+		addD("command.lotrextended.conquest.rate.get", "Global conquest gain rate is %1$s");
+		addD("command.lotrextended.conquest.scale.get", "Conquest grid scale is %1$s, which is %2$s map pixels across");
+		addD("command.lotrextended.conquest.scale.set", "Set conquest grid scale to %1$s, which is %2$s map pixels across");
+		addD("command.lotrextended.conquest.clear", "Cleared all conquest");
+		addD("command.lotrextended.conquest.get", "%1$s has %2$s conquest strength at %3$s");
+		addD("command.lotrextended.conquest.get.failure", "No %1$s conquest present at %2$s");
+		addD("command.lotrextended.conquest.modify.set", "Set %1$s conquest strength to %2$s at %3$s");
+		addD("command.lotrextended.conquest.modify.add", "Added %1$s to %2$s conquest strength at %3$s");
+		addD("command.lotrextended.conquest.toggle", "%s conquest");
+		addD("command.lotrextended.conquest.decay.set", "Set global conquest decay rate to %1$s");
+		addD("command.lotrextended.conquest.decay.get", "Global conquest decay rate is %1$s");
+		// Player time command
+		addD("command.lotrextended.seen.joined", "%1$s first joined on %2$s");
+		addD("command.lotrextended.seen.online", "%1$s is currently online");
+		addD("command.lotrextended.seen.never", "%1$s has never logged out");
+		addD("command.lotrextended.seen.last", "%1$s was last seen %2$s");
+		// Chunk Delete command
+		addD("command.lotrextended.chunk_delete.delete", "Chunk %s queued for deletion");
+		addD("command.lotrextended.chunk_delete.delete_area", "Queued %s chunks for deletion");
+		addD("command.lotrextended.chunk_delete.undelete", "Chunk %s saved from deletion");
+		addD("command.lotrextended.chunk_delete.undelete.error", "Chunk %s is not queued for deletion");
+		addD("command.lotrextended.chunk_delete.undelete_area", "Removed %s chunks from deletion");
+		addD("command.lotrextended.chunk_delete.undelete_area.error", "No chunks in area queued for deletion");
+		addD("command.lotrextended.chunk_delete.save", "Confirmed %s chunks for deletion on next restart");
+		// Prune World command
+		addD("command.lotrextended.prune.starting", "Started world pruning...");
+		addD("command.lotrextended.prune.running", "Prune already running");
+		addD("command.lotrextended.prune.canceled", "Canceled world prune");
+	}
+
+	public void addDisconnectLocalizations() {
+		addD("multiplayer.disconnect.lotrextended.pruning.start", "World prune is starting");
+		addD("multiplayer.disconnect.lotrextended.pruning.progress", "Server prune in progress");
 	}
 
 	@Override

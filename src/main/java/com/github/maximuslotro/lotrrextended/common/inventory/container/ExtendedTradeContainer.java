@@ -10,14 +10,13 @@ import com.github.maximuslotro.lotrrextended.common.init.ExtendedContainerTypes;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedStats;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedSUpdateTradeQuantitiesPacket;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedItemStackUtils;
 
+import lotr.common.data.LOTRLevelData;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
 import lotr.common.entity.npc.NPCEntity;
-import lotr.common.init.ExtendedItems;
-import lotr.common.util.CoinUtils;
 import lotr.common.util.ExtendedTraderHelper;
-import lotr.common.util.TradeUtils;
 import lotr.common.util.representation.ExtendedTrade;
 import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
@@ -37,9 +36,7 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 
-/**
- * @author RichardB122
- */
+//TODO re-write entire container to directly access the trade inventory instead of using network packet changing
 public class ExtendedTradeContainer extends Container {
     public static final ITextComponent CONTAINER_TITLE = new TranslationTextComponent("container.lotrextended.trading");
 
@@ -232,7 +229,7 @@ public class ExtendedTradeContainer extends Container {
         	if(trader.getTraderData().isTradesLocked()) {
         		return ItemStack.EMPTY;
         	}
-            boolean canPerformTrade = CoinUtils.totalValueInPlayerInventory(player.inventory) >= soldPrices[index] && soldQuantities[index] > 0;
+            boolean canPerformTrade = ExtendedCoinUtils.totalValueInInventory(player.inventory) >= soldPrices[index] && soldQuantities[index] > 0;
 
             // note: always use ItemStack.isEmpty() and not .equals(ItemStack.EMPTY) - caused some really weird behavior that took quite a while to debug
             // Allow for pick-up buying only if held item is empty or the held item and buying item match, tags match, and stack count is allowed
@@ -241,7 +238,7 @@ public class ExtendedTradeContainer extends Container {
                             && player.inventory.getCarried().getCount() + displayInventory.getItem(index).getCount() <= displayInventory.getItem(index).getMaxStackSize());
             if (canPerformTrade && stackHasSpace) {
             	int price = soldPrices[index];
-            	if(!CoinUtils.removeCoins(player, player.inventory, price)) {
+            	if(!ExtendedCoinUtils.removeCoins(player, player.inventory, price)) {
             		return player.inventory.getCarried();
             	}
             	ExtendedTraderHelper.playTraderSound(traderNPC);
@@ -259,10 +256,7 @@ public class ExtendedTradeContainer extends Container {
                 }
                 player.inventory.setChanged();
 
-                if (!tradedYet) {
-                    player.awardStat(ExtendedStats.TRADERS_TRADED);
-                    tradedYet = true;
-                }
+                awardTradeStats();
                 if (!player.level.isClientSide()) {
                 	ExtendedCriteriaTriggers.TRAGER_TRADED_TRIGGER.trigger((ServerPlayerEntity)player, traderNPC.getType(), true, itemForTrade, price);
                 	trader.getTraderData().incrementTradeSoldToPlayerCount(price);
@@ -340,8 +334,8 @@ public class ExtendedTradeContainer extends Container {
     }
 
     @Override
-    public boolean stillValid(PlayerEntity playerEntity) {
-    	return true;
+    public boolean stillValid(PlayerEntity pPlayer) {
+    	return this.traderNPC.isAlive() && this.traderNPC.distanceTo(pPlayer) < 8.0F && ((ExtendedIMerchantEntity)traderNPC).isInteractingWithPlayer(pPlayer);
     }
    
     @Override
@@ -381,8 +375,9 @@ public class ExtendedTradeContainer extends Container {
     				}
 
     				int priceToSellAt = soldPrices[slot.index];
-    				if (tradesToPerform * priceToSellAt >= CoinUtils.totalValueInPlayerInventory(player.inventory)) {
-    					tradesToPerform = CoinUtils.totalValueInPlayerInventory(player.inventory) / priceToSellAt;
+    				int playerInvValue = ExtendedCoinUtils.totalValueInInventory(player.inventory);
+    				if (tradesToPerform * priceToSellAt >= playerInvValue) {
+    					tradesToPerform = playerInvValue / priceToSellAt;
     					lastTradeThatCanBePerformed = true;
     				}
 
@@ -390,16 +385,13 @@ public class ExtendedTradeContainer extends Container {
     					return ItemStack.EMPTY;
     				}
 
-    				if (!tradedYet) {
-    					player.awardStat(ExtendedStats.TRADERS_TRADED);
-    					tradedYet = true;
-    				}
+    				awardTradeStats();
 
     				// actually perform buy
     				stack.setCount(baseStackCount * tradesToPerform);
     				int priceToRemove = tradesToPerform * priceToSellAt;
 
-    				CoinUtils.removeCoins(player, player.inventory, priceToRemove);
+    				ExtendedCoinUtils.removeCoins(player, player.inventory, priceToRemove);
     				if (!player.inventory.add(stack)) {
     					level.addFreshEntity(new ItemEntity(level, player.getX(), player.getY(), player.getZ(), stack));
     				}
@@ -433,7 +425,7 @@ public class ExtendedTradeContainer extends Container {
     				return ItemStack.EMPTY;
     			}
     		// attempt to move items to sell slots
-    		}else if (!level.isClientSide && TradeUtils.isValidSellItem(slotItem, trader.getTraderData().getBuys()) && sellInventory.canAddItem(slotItem)) {
+    		}else if (!level.isClientSide && isValidSellItem(slotItem, trader.getTraderData().getBuys()) && sellInventory.canAddItem(slotItem)) {
     			ItemStack remaining = sellInventory.addItem(slotItem);
     			sellInventory.setChanged();
     			slot.set(remaining);
@@ -461,6 +453,14 @@ public class ExtendedTradeContainer extends Container {
     	return itemstack;
     }
 
+    public void awardTradeStats() {
+        if (!tradedYet) {
+            player.awardStat(ExtendedStats.TRADERS_TRADED);
+            LOTRLevelData.getSidedData(player).getFactionStatsData().getFactionStats(traderNPC.getFaction()).addTrade();
+            tradedYet = true;
+        }
+    }
+   
     /*
      * ONLY CALL SERVER SIDE!
      * */
@@ -499,9 +499,8 @@ public class ExtendedTradeContainer extends Container {
             }
         }
 
-        if (coinsGiven > 0 && !tradedYet) {
-            player.awardStat(ExtendedStats.TRADERS_TRADED, 1);
-            tradedYet = true;
+        if (coinsGiven > 0 ) {
+        	awardTradeStats();
         }
 
         if (!player.level.isClientSide()) {
@@ -513,20 +512,7 @@ public class ExtendedTradeContainer extends Container {
         }
 
         // give in the largest currencies first
-        List<ItemStack> itemsToGive = new ArrayList<>();
-        if (coinsGiven / 100 > 0) {
-            int hundreds = coinsGiven / 100;
-            itemsToGive.add(new ItemStack(ExtendedItems.SILVER_COIN_HUNDRED.get(), hundreds));
-            coinsGiven -= hundreds * 100;
-        }
-        if (coinsGiven / 10 > 0) {
-            int tens = coinsGiven / 10;
-            itemsToGive.add(new ItemStack(ExtendedItems.SILVER_COIN_TEN.get(), tens));
-            coinsGiven -= tens * 10;
-        }
-        if (coinsGiven > 0) {
-        	itemsToGive.add(new ItemStack(ExtendedItems.SILVER_COIN_ONE.get(), coinsGiven));
-        }
+        List<ItemStack> itemsToGive = ExtendedCoinUtils.convertAmountIntoCoins(coinsGiven);
 
         for (ItemStack stack : itemsToGive) {
             if (!player.inventory.add(stack)) {
@@ -549,4 +535,14 @@ public class ExtendedTradeContainer extends Container {
     public void setBoughtQuantities(int[] boughtQuantities) {
         this.boughtQuantities = boughtQuantities;
     }
+   
+	public static boolean isValidSellItem(ItemStack stack, List<ExtendedTrade> itemsBought) {
+		for (ExtendedTrade trade : itemsBought) {
+			ItemStack itemBought = trade.getStack();
+			if (itemBought.getItem().equals(stack.getItem())) {
+				return true;
+			}
+		}
+		return false;
+	}
 }

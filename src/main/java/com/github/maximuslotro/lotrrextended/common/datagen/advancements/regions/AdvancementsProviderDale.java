@@ -4,21 +4,23 @@ package com.github.maximuslotro.lotrrextended.common.datagen.advancements.region
 import java.util.List;
 
 import com.github.maximuslotro.lotrrextended.common.datagen.advancements.ExtendedBaseAdvancementType;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedBiomePointers;
 import com.google.common.collect.ImmutableList;
 
 import lotr.common.fac.FactionPointers;
-import lotr.common.init.LOTRBiomes;
+import lotr.common.init.ExtendedEntities;
 import lotr.common.init.LOTRBlocks;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.init.PreRegisteredLOTRBiome;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.FrameType;
 import net.minecraft.item.Items;
+import net.minecraft.util.RegistryKey;
+import net.minecraft.world.biome.Biome;
 
 
 public class AdvancementsProviderDale extends ExtendedBaseAdvancementType{
-	private static final List<PreRegisteredLOTRBiome> DALE_BIOMES = ImmutableList.of(LOTRBiomes.DALE, LOTRBiomes.NORTHERN_DALE);
+	private static final List<RegistryKey<Biome>> DALE_BIOMES = ImmutableList.of(ExtendedBiomePointers.DALE, ExtendedBiomePointers.NORTHERN_DALE);
 
 	@Override
 	public void generateAdvancements() {
@@ -28,8 +30,8 @@ public class AdvancementsProviderDale extends ExtendedBaseAdvancementType{
 
 		Advancement dale_slayer = build(true, data(Items.BONE, "dale_slayer", FrameType.TASK)
 				.setTitle("Dalishman Slayer").setDescription("Kill a Man of Dale."),
-				addKillEntityTriggers(make(), LOTREntities.DALE_MAN.get(), LOTREntities.DALE_BOWMAN.get(), LOTREntities.DALE_SOLDIER.get())
-				.parent(dale));
+				addKillEntityTriggers(make(), LOTREntities.DALE_MAN.get(), LOTREntities.DALE_BOWMAN.get(), LOTREntities.DALE_SOLDIER.get(), 
+					ExtendedEntities.DALE_CAPTAIN.get()).parent(dale));
 
 		Advancement dale_10 = build(true, data(LOTRItems.GOLD_RING.get(), "dale_guest", FrameType.TASK)
 				.setTitle("Barding Guest").setDescription("Reach +10.0 alignment with Dale."),
@@ -61,6 +63,10 @@ public class AdvancementsProviderDale extends ExtendedBaseAdvancementType{
 			.setTitle("For the North!").setDescription("Equip a full suit of Dalish armor."),
 			addArmorTrigger(make(), "dale", LOTRItems.DALE_HELMET.get(), LOTRItems.DALE_CHESTPLATE.get(),
 					LOTRItems.DALE_LEGGINGS.get(), LOTRItems.DALE_BOOTS.get()).parent(dale));
+
+		Advancement hire_dale = build(true, data(LOTRItems.DALE_SWORD.get(), "dalishmen_at_arms", FrameType.TASK)
+			.setTitle("Dalishmen at Arms").setDescription("Hire a unit from a Dalish Captain."),
+			addUnitHireTrigger(make(), ExtendedEntities.DALE_CAPTAIN.get()).parent(dale));
 	}
 
 	@Override

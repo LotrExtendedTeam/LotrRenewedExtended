@@ -1,16 +1,17 @@
 package com.github.maximuslotro.lotrextended.mixins.lotr.common.data;
 
 import java.util.List;
-import java.util.UUID;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
-import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
+import com.github.maximuslotro.lotrextended.api.events.player.ExtendedFactionEvent;
 import com.google.common.math.IntMath;
 
 import lotr.common.LOTRMod;
@@ -20,10 +21,13 @@ import lotr.common.data.PlayerDataModule;
 import lotr.common.fac.Faction;
 import lotr.common.fac.FactionRegion;
 import lotr.common.init.LOTRDimensions;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.RegistryKey;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.server.ServerLifecycleHooks;
 
 /**
@@ -111,41 +115,41 @@ public abstract class MixinAlignmentDataModule extends PlayerDataModule{
 	@Shadow(remap = false)
 	public float getAlignment(final Faction faction) {return 0.0f;}
 	/**
-	 * @author maximuslotro
 	 * @reason Adds a advancement hook for when a players alignment level changes
-	 * @Inject (method = "setAlignment(Llotr/common/fac/Faction;F)V", at = @At("TAIL"), remap = false)
 	 * @param faction The Faction for which the players alignment is being changed
-	 * @param alignment The new value for the alignment
+	 * @param newAlignment The new value for the alignment
 	 * @param ci The local CallbackInfo instance for this Inject
+	 * @param prevAlignment the previous alignment value
 	 * */
-	@Inject(method = "setAlignment(Llotr/common/fac/Faction;F)V", at = @At("TAIL"), remap = false)
-	public void setAlignment(Faction faction, float alignment, CallbackInfo ci) {
-		if(ServerLifecycleHooks.getCurrentServer() == null && LOTRMod.PROXY.isClient()) {
-			return;
-		}
-		UUID uuid = (((MixinPlayerDataModuleInvoker)(PlayerDataModule)(Object)this)).invokeGetPlayerUUID();
-		if(uuid!=null) {
-			boolean isPledged = getPledgeFaction()!=null ? getPledgeFaction()==faction : false;
-			ServerPlayerEntity player = ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(uuid);
-			ExtendedCriteriaTriggers.ALIGNMENT_TRIGGER.trigger(player, faction, alignment, isPledged);
+	@Inject(method = "setAlignment(Llotr/common/fac/Faction;F)V",
+		at = @At(value = "INVOKE", target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;", shift = At.Shift.AFTER),
+		locals = LocalCapture.CAPTURE_FAILHARD, remap = false)
+	public void onAlignmentChanged$Extended(Faction faction, float newAlignment, CallbackInfo ci, float prevAlignment) {
+		PlayerEntity player = findPlayer();
+		if (player != null) {
+			boolean isPledged = getPledgeFaction() != null && getPledgeFaction() == faction;
+			MinecraftForge.EVENT_BUS.post(new ExtendedFactionEvent.ExtendedAlignmentChangedEvent(player, faction, newAlignment, prevAlignment, isPledged));
 		}
 	}
+	@Unique
+	private PlayerEntity findPlayer() {
+		if (LOTRMod.PROXY.isClient()) {
+			return LOTRMod.PROXY.getClientPlayer();
+		}
+		final MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		return (PlayerEntity) server.getPlayerList().getPlayer((((MixinPlayerDataModuleInvoker)(PlayerDataModule)(Object)this)).invokeGetPlayerUUID());
+	}
 	/**
-	 * @author maximuslotro
 	 * @reason Adds a advancement hook for when a players pledge changes
-	 * @Inject (method = "setAlignment(Llotr/common/fac/Faction;F)V", at = @At("TAIL"), remap = false)
+	 * @Inject (method = "setAlignment(Llotr/common/fac/Faction;F)V", at = @At("HEAD"), remap = false)
 	 * @param faction The Faction for which the players is pledging to
 	 * @param ci The local CallbackInfo instance for this Inject
 	 * */
-	@Inject(method = "setPledgeFaction(Llotr/common/fac/Faction;)V", at = @At("TAIL"), remap = false)
-	public void setAlignment(Faction faction, CallbackInfo ci) {
-		if(ServerLifecycleHooks.getCurrentServer() == null && LOTRMod.PROXY.isClient()) {
-			return;
-		}
-		UUID uuid = (((MixinPlayerDataModuleInvoker)(PlayerDataModule)(Object)this)).invokeGetPlayerUUID();
-		if(uuid!=null) {
-			ServerPlayerEntity player = ServerLifecycleHooks.getCurrentServer().getPlayerList().getPlayer(uuid);
-			ExtendedCriteriaTriggers.ALIGNMENT_TRIGGER.trigger(player, faction, getAlignment(faction), true);
+	@Inject(method = "setPledgeFaction(Llotr/common/fac/Faction;)V", at = @At("HEAD"), remap = false)
+	public void setPledgeFaction$Extended(Faction faction, CallbackInfo ci) {
+		PlayerEntity player = findPlayer();
+		if (player != null) {
+			MinecraftForge.EVENT_BUS.post(new ExtendedFactionEvent.ExtendedPledgeChangeEvent(player, faction, getAlignment(faction), getPledgeFaction()));
 		}
 	}
 	/**

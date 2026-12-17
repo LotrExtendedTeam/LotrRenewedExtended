@@ -1,0 +1,85 @@
+package lotr.common.entity.npc;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
+
+import lotr.common.entity.npc.ai.goal.*;
+import net.minecraft.entity.EntityType;
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.ai.attributes.AttributeModifierMap;
+import net.minecraft.entity.ai.goal.AvoidEntityGoal;
+import net.minecraft.entity.ai.goal.LookAtGoal;
+import net.minecraft.entity.ai.goal.LookRandomlyGoal;
+import net.minecraft.entity.ai.goal.OpenDoorGoal;
+import net.minecraft.entity.ai.goal.PanicGoal;
+import net.minecraft.entity.ai.goal.SwimGoal;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.network.datasync.DataParameter;
+import net.minecraft.network.datasync.DataSerializers;
+import net.minecraft.network.datasync.EntityDataManager;
+import net.minecraft.pathfinding.GroundPathNavigator;
+import net.minecraft.pathfinding.PathNodeType;
+import net.minecraft.world.World;
+
+public abstract class ExtendedHobbitTraderEntity extends HobbitEntity implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
+	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedHobbitTraderEntity.class, DataSerializers.OPTIONAL_UUID);
+
+	public ExtendedHobbitTraderEntity(EntityType<? extends HobbitEntity> type, World w) {
+		super(type, w);
+	}
+
+	// Remove, drink, smoke and eat AIs
+	@Override
+	protected void addNPCAI() {
+		((GroundPathNavigator)this.getNavigation()).setCanOpenDoors(true);
+		this.getNavigation().setCanFloat(true);
+		this.setPathfindingMalus(PathNodeType.DANGER_FIRE, 16.0F);
+		this.setPathfindingMalus(PathNodeType.DAMAGE_FIRE, -1.0F);
+		this.initialiseAttackGoals(this.getAttackGoalsHolder());
+		this.addNPCTargetingAI();
+
+		this.goalSelector.addGoal(0, new SwimGoal(this));
+		this.goalSelector.addGoal(1, new AvoidEntityGoal<>(this, OrcEntity.class, 12.0F, 1.5, 1.8));
+		this.goalSelector.addGoal(2, new PanicGoal(this, 1.6));
+		this.goalSelector.addGoal(9, new OpenDoorGoal(this, true));
+		this.goalSelector.addGoal(10, new ExtendedInteractableTalkToCurrentGoal(this, this));
+		this.goalSelector.addGoal(11, new ExtendedInteractableFriendlyNPCConversationGoal(this, this, 0.001F));
+		this.goalSelector.addGoal(12, new WatchSunriseSunsetGoal(this, 0.01F));
+		this.goalSelector.addGoal(13, new ExtendedInteractableWaterAvoidingRandomWalkingGoal(this, this, 1.1));
+		this.goalSelector.addGoal(15, new LookAtGoal(this, PlayerEntity.class, 8.0F, 0.05F));
+		this.goalSelector.addGoal(15, new LookAtGoal(this, NPCEntity.class, 5.0F, 0.05F));
+		this.goalSelector.addGoal(16, new LookAtGoal(this, LivingEntity.class, 8.0F, 0.02F));
+		this.goalSelector.addGoal(17, new LookRandomlyGoal(this));
+	}
+
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
+	}
+
+	@Override
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
+	}
+
+	@Override
+	public Optional<UUID> getPlayerInteractingWith() {
+		return this.entityData.get(PLAYER_TRADING_WITH);
+	}
+
+	public static AttributeModifierMap.MutableAttribute createAttributes() {
+		return HobbitEntity.regAttrs();
+	}
+
+	@Override
+	protected void addNPCTargetingAI() {
+		if(ExtendedServerConfig.enableLegacyTraderPassiveBehavior.get()) {
+			this.addNonAggressiveTargetingGoals();
+		}else {
+			this.addAggressiveTargetingGoals();
+		}
+	}
+}

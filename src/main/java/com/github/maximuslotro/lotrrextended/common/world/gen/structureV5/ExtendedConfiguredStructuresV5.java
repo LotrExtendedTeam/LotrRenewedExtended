@@ -93,6 +93,16 @@ public class ExtendedConfiguredStructuresV5 {
 
 	public static StructureFeature<?, ?> CONFIGURED_IRON_HILLS_MINE = register(ExtendedStructuresV5.IRON_HILLS_MINE.get().configured(new ExtendedSinglePoolConfig("iron_hills/mine_entrance_pool")));
 
+	public static StructureFeature<?, ?> CONFIGURED_DALE_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/dale_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_DWARVEN_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/dwarven_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_GALADHRIM_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/galadhrim_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_GONDOR_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/gondor_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_HARNENNOR_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/harnennor_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_MORDOR_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/mordor_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_ROHAN_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/rohan_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_UMBAR_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/umbar_captain")));
+	public static StructureFeature<?, ?> CONFIGURED_WOODLAND_REALM_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/woodland_realm_captain")));
+
 	/**
      * Empty method intended to be called to ensure static initialization of this class
      * and the registration of configured structures.

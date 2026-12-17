@@ -1,7 +1,8 @@
 package lotr.common.entity.npc;
 
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
+
 import lotr.common.entity.npc.ai.goal.NPCMeleeAttackGoal;
-import lotr.common.init.ExtendedItems;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.SpawnReason;
@@ -18,10 +19,8 @@ import net.minecraft.world.World;
 public class ExtendedGundabadUrukEntity extends GundabadOrcEntity implements ExtendedINPCEntitySettings {
 	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(
 		ExtendedItems.GUNDABAD_URUK_CLEAVER, ExtendedItems.GUNDABAD_URUK_CLEAVER,
-		ExtendedItems.GUNDABAD_URUK_CLEAVER, ExtendedItems.GUNDABAD_URUK_CLEAVER,
-		ExtendedItems.GUNDABAD_URUK_CLEAVER, ExtendedItems.GUNDABAD_URUK_CLEAVER,
 		ExtendedItems.GUNDABAD_URUK_DAGGER, ExtendedItems.GUNDABAD_URUK_DAGGER,
-		ExtendedItems.GUNDABAD_URUK_SPEAR);
+		ExtendedItems.GUNDABAD_URUK_SPEAR, ExtendedItems.GUNDABAD_URUK_PIKE);
 
 	public ExtendedGundabadUrukEntity(EntityType<? extends GundabadOrcEntity> type, World w) {
 		super(type, w);

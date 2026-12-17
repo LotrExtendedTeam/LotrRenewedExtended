@@ -8,7 +8,7 @@
     "entity_unit_type": "entity.lotr.uruk"
   },
   "hiring": {
-    "hiringCost": 40,
+    "hiringCost": 80,
     "hiringRequiresPledge": false,
     "hiringAlignmentRequired": 150
   },
@@ -72,13 +72,20 @@
           "item": "lotr:uruk_spear",
           "nbt": "{langTitle:\"item.lotrextended.base_gear.weapon\",Damage:0,IsBaseArmor:1b}"
         }
+      },
+      {
+        "weight": 3,
+        "equipmentItem": {
+          "item": "lotrextended:uruk_pike",
+          "nbt": "{langTitle:\"item.lotrextended.base_gear.weapon\",Damage:0,IsBaseArmor:1b}"
+        }
       }
     ],
     "offhand": [
       {
         "weight": 1,
         "equipmentItem": {
-          "item": "lotr:uruk_shield",
+          "item": "lotrextended:uruk_shield",
           "nbt": "{langTitle:\"item.lotrextended.base_gear.shield\",Damage:0,IsBaseArmor:1b}"
         }
       },

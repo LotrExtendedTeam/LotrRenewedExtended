@@ -1,0 +1,10 @@
+{
+  "type": "lotrextended:stone_grinding",
+  "ingredient": {
+    "item": "lotr:gulduril_crystal"
+  },
+  "result": "lotr:gulduril",
+  "countMin": 1,
+  "countMax": 4,
+  "experience": 1.0
+}

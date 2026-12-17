@@ -3,13 +3,13 @@ package com.github.maximuslotro.lotrrextended.common.datagen.entity;
 import java.util.Arrays;
 import java.util.function.Consumer;
 
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedModifierScrollItem;
 import com.github.maximuslotro.lotrrextended.common.modifiers.ExtendedModifiers;
 import com.github.maximuslotro.lotrrextended.common.traders.ExtendedTraderProfile;
 import com.github.maximuslotro.lotrrextended.common.traders.ExtendedTraderTypes;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedDrinkUtils;
 
-import lotr.common.init.ExtendedItems;
 import lotr.common.init.LOTRItems;
 import lotr.common.item.VesselDrinkItem.Potency;
 import net.minecraft.data.DataGenerator;
@@ -36,6 +36,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(LOTRItems.CLAY_MUG, 1)
 		.addSBuy(LOTRItems.PIPEWEED_LEAF, 1)
 		.addSBuy(new ItemStack(Items.POTATO, 2), 1)
+		.addSBuy(new ItemStack(ExtendedItems.LEEK.get(), 2), 1)
 		.addSBuy(Items.COD, 2)
 		.addSBuy(Items.SALMON, 2)
 		.addSBuy(Items.WATER_BUCKET, 4)
@@ -44,7 +45,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(Items.BUCKET, 3)
 		.addSBuy(LOTRItems.FOUR_LEAF_CLOVER, 40)
 		.addSBuy(LOTRItems.HORN, 3)
-		// TODO add kegs, add berry juices, mushroom pie, cooked venison, orange juice
+		// TODO add kegs, mushroom pie, cooked venison, orange juice
 		.addSSell(Items.COOKED_BEEF, 7)
 		.addSSell(Items.COOKED_PORKCHOP, 7)
 		.addSSell(Items.COOKED_MUTTON, 7)
@@ -63,6 +64,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.GAMMON, 7)
 		.addSSell(Items.RABBIT_STEW, 10)
 		.addSSell(Items.MUSHROOM_STEW, 10)
+		.addSSell(ExtendedItems.LEEK_SOUP, 10)
 		.addSSell(ExtendedItems.BUTTER, 10)
 		.addSSell(ExtendedItems.HOBBIT_PANCAKE, 10)
 		.addSSell(ExtendedItems.HOBBIT_PANCAKE_SYRUP, 13)
@@ -77,6 +79,12 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addDrinkSell(LOTRItems.ALE, 6, 8, 10)
 		.addDrinkSell(LOTRItems.CIDER, 6, 8, 10)
 		.addDrinkSell(LOTRItems.PERRY, 6, 8, 10)
+		.addSSell(ExtendedItems.BLACKBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.BLUEBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.CRANBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.ELDERBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.RASPBERRY_JUICE, 5)
+		.addSSell(LOTRItems.SWEET_BERRY_JUICE, 5)
 		.save(pConsumer, ExtendedTraderTypes.HOBBIT_BARTENDER);
 
 		make(0)
@@ -86,7 +94,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(Items.IRON_HOE, 8)
 		.addSBuy(Items.BUCKET, 3)
 		.addSBuy(Items.WATER_BUCKET, 4)
-		//TODO add corn, corn stalk, leak
+		//TODO add corn, corn stalk
 		.addSSell(Items.HAY_BLOCK, 12)
 		.addSSell(Items.LEAD, 8)
 		.addSSell(LOTRItems.LETTUCE, 3)
@@ -96,6 +104,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(Items.POTATO, 2)
 		.addSSell(Items.WHEAT_SEEDS, 1)
 		.addSSell(Items.WHEAT, 2)
+		.addSSell(ExtendedItems.LEEK, 3)
 		.addMSell(2, Items.WHITE_WOOL,Items.BLACK_WOOL,
 			Items.BLUE_WOOL, Items.BROWN_WOOL,
 			Items.CYAN_WOOL, Items.GRAY_WOOL,
@@ -162,8 +171,12 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(ExtendedItems.PLUM, 1)
 		.addSBuy(Items.BUCKET, 3)
 		.addSBuy(Items.WATER_BUCKET, 4)
-		// TODO add berry juices
 		.addSSell(LOTRItems.APPLE_JUICE, 6)
+		.addSSell(ExtendedItems.BLACKBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.BLUEBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.CRANBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.ELDERBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.RASPBERRY_JUICE, 5)
 		.addSSell(LOTRItems.SWEET_BERRY_JUICE, 5)
 		.addDrinkSell(LOTRItems.ALE, 8, 10, 12)
 		.addKegSell(LOTRItems.ALE, Potency.MODERATE, 120)
@@ -250,6 +263,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(Items.CARROT, 3)
 		.addSSell(LOTRItems.LETTUCE, 3)
 		.addSSell(Items.POTATO, 2)
+		.addSSell(ExtendedItems.LEEK, 3)
 		.addSSell(Items.WHEAT_SEEDS, 1)
 		.addSSell(Items.WHEAT, 2)
 		.addSSell(LOTRItems.PIPEWEED_LEAF, 4)
@@ -307,13 +321,14 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.save(pConsumer, ExtendedTraderTypes.BREE_FLORIST);
 
 		make(0)
-		// TODO add raw venison, leek
+		// TODO add raw venison
 		.addSBuy(Items.BEEF, 3)
 		.addSBuy(Items.CHICKEN, 3)
 		.addSBuy(ExtendedItems.RAW_DUCK, 3)
 		.addSBuy(Items.MUTTON, 3)
 		.addSBuy(Items.RABBIT, 3)
-		.addSBuy(Items.POTATO, 1)
+		.addSBuy(new ItemStack(Items.POTATO, 2), 1)
+		.addSBuy(new ItemStack(ExtendedItems.LEEK.get(), 2), 1)
 		.addSBuy(Items.SALMON, 2)
 		.addSBuy(Items.COD, 2)
 		.addSBuy(new ItemStack(Items.WHEAT, 2), 1)
@@ -326,7 +341,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(Items.COD_BUCKET, 6)
 		.addSBuy(Items.SALMON_BUCKET, 6)
 		.addSBuy(new ItemStack(Items.COAL, 2), 1)
-		// TODO add cooked venison, mushroom pie, leek soup
+		// TODO add cooked venison, mushroom pie
 		.addSSell(Items.COOKED_BEEF, 7)
 		.addSSell(Items.COOKED_PORKCHOP, 7)
 		.addSSell(Items.COOKED_MUTTON, 7)
@@ -334,6 +349,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(ExtendedItems.COOKED_DUCK, 6)
 		.addSSell(Items.COOKED_RABBIT, 6)
 		.addSSell(Items.BREAD, 5)
+		.addSSell(ExtendedItems.LEEK_SOUP, 10)
 		.addSSell(new ItemStack(Items.BAKED_POTATO, 2), 7)
 		.addSSell(Items.COOKED_SALMON, 6)
 		.addSSell(Items.COOKED_COD, 6)
@@ -351,6 +367,12 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addDrinkSell(LOTRItems.PERRY, 8, 10, 12)
 		.addDrinkSell(LOTRItems.MEAD, 8, 10, 12)
 		.addSSell(LOTRItems.APPLE_JUICE, 6)
+		.addSSell(ExtendedItems.BLACKBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.BLUEBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.CRANBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.ELDERBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.RASPBERRY_JUICE, 5)
+		.addSSell(LOTRItems.SWEET_BERRY_JUICE, 5)
 		.addSSell(new ItemStack(LOTRItems.PIPEWEED.get(), 4), 8)
 		.addSSell(LOTRItems.SMOKING_PIPE, 25)
 		.addSSell(ExtendedItems.BUTTER, 10)
@@ -647,7 +669,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(ExtendedItems.SAPPHIRE, 12)
 		.addSBuy(ExtendedItems.TOPAZ, 8)
 		.addSBuy(LOTRItems.HORN, 3)
-		// TODO add iron battleaxe and pike, bronze battleaxe, crossbow bolts
+		// TODO add iron battleaxe and bronze pike, bronze battleaxe, crossbow bolts
 		.addSSell(LOTRItems.HORN, 6)
 		.addSSell(LOTRItems.BRONZE_HELMET, 10)
 		.addSSell(LOTRItems.BRONZE_CHESTPLATE, 14)
@@ -671,6 +693,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.IRON_DAGGER, 9)
 		.addSSell(Items.IRON_SWORD, 12)
 		.addSSell(LOTRItems.IRON_SPEAR, 15)
+		.addSSell(ExtendedItems.IRON_PIKE, 16)
 		.addSSell(LOTRItems.BLACKSMITH_HAMMER, 16)
 		.addSSell(ExtendedItems.BRANDING_IRON, 25)
 		.addSSell(ExtendedItems.BRONZE_CROSSBOW, 12)
@@ -841,7 +864,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(Items.COOKED_PORKCHOP, 3)
 		.addSBuy(Items.COOKED_RABBIT, 3)
 		.addSBuy(LOTRItems.GAMMON, 3)
-		// TODO add blue( battleaxe, pike, warhammer)
+		// TODO add blue( battleaxe, warhammer)
 		.addSSell(LOTRItems.BLUE_DWARVEN_HELMET, 25)
 		.addSSell(LOTRItems.BLUE_DWARVEN_CHESTPLATE, 26)
 		.addSSell(LOTRItems.BLUE_DWARVEN_LEGGINGS, 31)
@@ -852,6 +875,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.BLUE_DWARVEN_SHOVEL, 12)
 		.addSSell(LOTRItems.BLUE_DWARVEN_SPEAR, 18)
 		.addSSell(LOTRItems.BLUE_DWARVEN_SWORD, 16)
+		.addSSell(ExtendedItems.BLUE_DWARVEN_PIKE, 18)
 		.addSSell(ExtendedItems.BLUE_MOUNTAINS_BANNER, 50)
 		.addSSell(ExtendedItems.BLUE_MOUNTAINS_BANNER_PATTERN, 25)
 		.addSSell(ExtendedItems.BLUE_DWARVEN_THROWABLE_AXE, 15)
@@ -895,7 +919,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(ExtendedItems.PEARL, 25)
 		.addSBuy(ExtendedItems.CORAL, 6)
 		.addSBuy(ExtendedItems.DEAD_CORAL, 2)
-		// TODO add Rivendell bow, battlestaff, longspear
+		// TODO add Rivendell bow, battlestaff
 		.addSSell(LOTRItems.RIVENDELL_HELMET, 25)
 		.addSSell(LOTRItems.RIVENDELL_CHESTPLATE, 36)
 		.addSSell(LOTRItems.RIVENDELL_LEGGINGS, 30)
@@ -903,6 +927,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.RIVENDELL_DAGGER, 14)
 		.addSSell(LOTRItems.RIVENDELL_SPEAR, 21)
 		.addSSell(LOTRItems.RIVENDELL_SWORD, 21)
+		.addSSell(ExtendedItems.RIVENDELL_LONGSPEAR, 21)
 		// Sell at a x25 price increase compared to regular Rivendell armor
 		.addSSell(ExtendedItems.IMLADRIS_GUARD_HELMET, 10, 360, 1, false)
 		.addSSell(ExtendedItems.IMLADRIS_GUARD_CHESTPLATE, 10, 500, 1, false)
@@ -951,6 +976,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.GALADHRIM_SPEAR, 21)
 		.addSSell(LOTRItems.GALADHRIM_SWORD, 21)
 		.addSSell(LOTRItems.MALLORN_SWORD, 18)
+		.addSSell(ExtendedItems.LOTHLORIEN_BOW, 21)
 		.addSSell(new ItemStack(Items.ARROW, 4), 3)
 		.addSSell(new ItemStack(LOTRItems.MALLORN_PLANKS.get(), 4), 4)
 		.addSSell(new ItemStack(LOTRItems.BLUE_MALLORN_TORCH.get(), 4), 8)
@@ -1195,7 +1221,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(Items.LAVA_BUCKET, 16)
 		.addSBuy(new ItemStack(Items.STRING, 3), 1)
 		.addSBuy(LOTRItems.HORN, 3)
-		// TODO add Blue Dwarven(BattleAxe, Warhammer, pike)
+		// TODO add Blue Dwarven(BattleAxe, Warhammer)
 		.addSSell(LOTRItems.HORN, 6)
 		.addSSell(LOTRItems.BLUE_MOUNTAINS_CRAFTING_TABLE, 100)
 		.addSSell(LOTRItems.BLACKSMITH_HAMMER, 18)
@@ -1206,6 +1232,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.BLUE_DWARVEN_DAGGER, 13)
 		.addSSell(LOTRItems.BLUE_DWARVEN_AXE, 15)
 		.addSSell(LOTRItems.BLUE_DWARVEN_PICKAXE, 14)
+		.addSSell(ExtendedItems.BRONZE_PIKE, 18)
 		.addSSell(ExtendedItems.BLUE_DWARVEN_THROWABLE_AXE, 15)
 		.addSSell(LOTRItems.BLUE_DWARVEN_SHOVEL, 12)
 		.addSSell(LOTRItems.BLUE_DWARVEN_HELMET, 25)
@@ -1234,13 +1261,14 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.save(pConsumer, ExtendedTraderTypes.BLUE_MOUNTAINS_SMITH);
 
 		make(10)
-		// TODO add raw venison, leek
+		// TODO add raw venison
 		.addSBuy(Items.BEEF, 3)
 		.addSBuy(Items.CHICKEN, 3)
 		.addSBuy(ExtendedItems.RAW_DUCK, 3)
 		.addSBuy(Items.MUTTON, 3)
 		.addSBuy(Items.RABBIT, 3)
-		.addSBuy(Items.POTATO, 1)
+		.addSBuy(new ItemStack(Items.POTATO, 2), 1)
+		.addSBuy(new ItemStack(ExtendedItems.LEEK.get(), 2), 1)
 		.addSBuy(Items.SALMON, 2)
 		.addSBuy(Items.COD, 2)
 		.addSBuy(new ItemStack(Items.WHEAT, 2), 1)
@@ -1251,7 +1279,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(Items.COD_BUCKET, 6)
 		.addSBuy(Items.SALMON_BUCKET, 6)
 		.addSBuy(new ItemStack(Items.COAL, 2), 1)
-		// TODO add cooked venison, mushroom pie, leek soup
+		// TODO add cooked venison, mushroom pie
 		.addSSell(Items.COOKED_BEEF, 7)
 		.addSSell(Items.COOKED_PORKCHOP, 7)
 		.addSSell(Items.COOKED_MUTTON, 7)
@@ -1259,6 +1287,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(ExtendedItems.COOKED_DUCK, 6)
 		.addSSell(Items.COOKED_RABBIT, 6)
 		.addSSell(Items.BREAD, 5)
+		.addSSell(ExtendedItems.LEEK_SOUP, 10)
 		.addSSell(new ItemStack(Items.BAKED_POTATO, 2), 7)
 		.addSSell(Items.COOKED_SALMON, 6)
 		.addSSell(Items.COOKED_COD, 6)
@@ -1273,6 +1302,8 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addDrinkSell(LOTRItems.DWARVEN_ALE, 10, 12, 14)
 		.addDrinkSell(LOTRItems.MEAD, 8, 10, 12)
 		.addDrinkSell(LOTRItems.DWARVEN_TONIC, 16, 18, 20)
+		.addSSell(ExtendedItems.BLACKBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.ELDERBERRY_JUICE, 5)
 		.addSSell(new ItemStack(LOTRItems.PIPEWEED.get(), 4), 12)
 		.addSSell(LOTRItems.SMOKING_PIPE, 35)
 		.addSSell(ExtendedItems.BUTTER, 15)
@@ -1356,7 +1387,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(new ItemStack(Items.STRING, 3), 1)
 		.addSBuy(LOTRItems.MITHRIL_NUGGET, 40)
 		.addSBuy(LOTRItems.HORN, 3)
-		// TODO add Rivendell(BattleStaff, Longspear, horse armor)
+		// TODO add Rivendell(BattleStaff, horse armor)
 		.addSSell(LOTRItems.HORN, 6)
 		.addSSell(LOTRItems.RIVENDELL_CRAFTING_TABLE, 100)
 		.addSSell(LOTRItems.BLACKSMITH_HAMMER, 18)
@@ -1371,6 +1402,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.RIVENDELL_LEGGINGS, 22)
 		.addSSell(LOTRItems.RIVENDELL_BOOTS, 16)
 		.addSSell(ExtendedItems.RIVENDELL_BOW, 20)
+		.addSSell(ExtendedItems.RIVENDELL_LONGSPEAR, 20)
 		// Sell at a x15 price increase compared to regular Rivendell armor
 		.addSSell(ExtendedItems.IMLADRIS_GUARD_HELMET, 10, 270, 1, false)
 		.addSSell(ExtendedItems.IMLADRIS_GUARD_CHESTPLATE, 10, 375, 1, false)
@@ -1478,7 +1510,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(new ItemStack(Items.STRING, 3), 1)
 		.addSBuy(LOTRItems.MITHRIL_NUGGET, 40)
 		.addSBuy(LOTRItems.HORN, 3)
-		// TODO add Lindon (BattleStaff, Longspear, horse armor)
+		// TODO add Lindon (BattleStaff, horse armor)
 		.addSSell(LOTRItems.HORN, 6)
 		.addSSell(LOTRItems.LINDON_CRAFTING_TABLE, 100)
 		.addSSell(LOTRItems.BLACKSMITH_HAMMER, 18)
@@ -1492,6 +1524,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.LINDON_CHESTPLATE, 25)
 		.addSSell(LOTRItems.LINDON_LEGGINGS, 22)
 		.addSSell(LOTRItems.LINDON_BOOTS, 16)
+		.addSSell(ExtendedItems.LINDON_LONGSPEAR, 20)
 		.addSSell(ExtendedItems.LINDON_BOW, 20)
 		// Sell at a x20 price increase compared to regular LINDON armor
 		//.addSSell(ExtendedItems.GALAVORN_HELMET, 1, 360, 1, false)
@@ -1633,6 +1666,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.URUK_CLEAVER, 25)
 		.addSSell(ExtendedItems.BONE_SPEAR, 4)
 		.addSSell(LOTRItems.URUK_SPEAR, 23)
+		.addSSell(ExtendedItems.URUK_PIKE, 25)
 		.addSSell(ExtendedItems.BONE_DAGGER, 3)
 		.addSSell(LOTRItems.URUK_DAGGER, 14)
 		.addSSell(ExtendedItems.URUK_CROSSBOW, 18)
@@ -1685,7 +1719,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(new ItemStack(Items.WHEAT, 3), 1)
 		.addSBuy(Items.FEATHER, 2)
 		.addSBuy(LOTRItems.HORN, 3)
-		// TODO add Uruk(poisoned dagger, battleaxe, hammer, pike, bolt)
+		// TODO add Uruk(poisoned dagger, battleaxe, hammer, bolt)
 		.addSSell(new ItemStack(Items.ARROW, 4), 3)
 		.addSSell(LOTRItems.HORN, 6)
 		.addSSell(LOTRItems.URUK_CRAFTING_TABLE, 100)
@@ -1712,6 +1746,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(ExtendedItems.MAIL_WARG_ARMOR, 20)
 		.addSSell(ExtendedItems.ISENGARD_WARG_ARMOR, 25)
 		.addSSell(ExtendedItems.URUK_SHIELD, 20)
+		.addSSell(ExtendedItems.URUK_PIKE, 18)
 		.addSSell(ExtendedItems.COMBAT_TOME, 50)
 		.addSSell(ExtendedItems.ARTISAN_TOME, 75)
 		.addSSell(ExtendedItems.SMITH_TOME, 150)
@@ -1728,6 +1763,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(LOTRItems.CLAY_PLATE, 1)
 		.addSBuy(LOTRItems.CLAY_MUG, 1)
 		.addSBuy(new ItemStack(Items.POTATO, 2), 1)
+		.addSBuy(new ItemStack(ExtendedItems.LEEK.get(), 2), 1)
 		.addSBuy(Items.COD, 2)
 		.addSBuy(Items.SALMON, 2)
 		.addSBuy(new ItemStack(Items.WHEAT, 2), 1)
@@ -1764,6 +1800,12 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addDrinkSell(LOTRItems.MEAD, 6, 8, 10)
 		.addDrinkSell(LOTRItems.RUM, 9, 12, 15)
 		.addSSell(LOTRItems.APPLE_JUICE, 6)
+		.addSSell(ExtendedItems.BLACKBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.BLUEBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.CRANBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.ELDERBERRY_JUICE, 5)
+		.addSSell(ExtendedItems.RASPBERRY_JUICE, 5)
+		.addSSell(LOTRItems.SWEET_BERRY_JUICE, 5)
 		.save(pConsumer, ExtendedTraderTypes.DUNLENDING_BARTENDER);
 
 		make(0)
@@ -1787,7 +1829,6 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(ExtendedItems.TOPAZ, 8)
 		.addSBuy(LOTRItems.HORN, 2)
 		// TODO add iron battleaxe and pike, bronze battleaxe, crossbow bolts
-		.addSSell(LOTRItems.HORN, 6)
 		.addSSell(LOTRItems.DUNLENDING_HELMET, 10)
 		.addSSell(LOTRItems.DUNLENDING_CHESTPLATE, 14)
 		.addSSell(LOTRItems.DUNLENDING_LEGGINGS, 12)
@@ -1829,7 +1870,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSBuy(Items.IRON_HOE, 8)
 		.addSBuy(Items.BUCKET, 3)
 		.addSBuy(Items.WATER_BUCKET, 4)
-		//TODO add turnips, leak
+		//TODO add turnips
 		.addSSell(ExtendedItems.BLUEBERRY, 1)
 		.addSSell(ExtendedItems.BLACKBERRY, 1)
 		.addSSell(ExtendedItems.CRANBERRY, 1)
@@ -1839,6 +1880,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(Items.CARROT, 3)
 		.addSSell(LOTRItems.LETTUCE, 3)
 		.addSSell(Items.POTATO, 2)
+		.addSSell(ExtendedItems.LEEK, 3)
 		.addSSell(Items.HAY_BLOCK, 12)
 		.addSSell(LOTRItems.LETTUCE, 3)
 		.addSSell(Items.POTATO, 2)

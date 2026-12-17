@@ -10,12 +10,14 @@ import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedContainerTypes;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedBowItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedBrandingIronItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedChiselItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedCrossbowItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedDaggerItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedGemstoneColoringItem;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedModifierReforgeTomeItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedModifierRepairTomeItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedModifierScrollItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedThrowableAxeItem;
@@ -24,7 +26,6 @@ import com.github.maximuslotro.lotrrextended.common.modifiers.ExtendedModifiers;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedModifierUtils;
 
 import io.netty.buffer.Unpooled;
-import lotr.common.init.ExtendedItems;
 import lotr.common.init.LOTRItems;
 import lotr.common.item.DaggerItem;
 import lotr.common.item.ItemOwnership;
@@ -393,8 +394,9 @@ public class ExtendedRepairContainerNew extends Container {
 					}
 					/*************CHECK_TIER*******************/
 					// Use the lowest tier value if the modifier does not exist on the original item, so that the new item can override this lowest possible value.
+					boolean isUpgradable = mergingModifier.getModifierType().isUpgradable();
 					ExtendedModifier existingModifier = inputModifiers.stream()
-							.filter(m -> m.getModifierType() == mergingModifier.getModifierType())
+							.filter(m -> isUpgradable ? m.getModifierType() == mergingModifier.getModifierType() : m == mergingModifier)
 							.findFirst().orElse(ExtendedModifiers.UNKNOWN);// UNKNOWN's tier is 0 
 					int outputSlotLevel = 0;
 					// Split logic so a tier one modifier + unknown that defaults to lowest tier does trigger (slot1Level + 1)
@@ -408,8 +410,12 @@ public class ExtendedRepairContainerNew extends Container {
 							info("P4.3: Discarding invalid scroll tier modifier, rejecting");
 							break; // atomic merge rule
 						}
-						// If same then increase level, otherwise get the max of the two levels
-						outputSlotLevel = (slot0Level == slot1Level) ? slot1Level + 1 : Math.max(slot1Level, slot0Level);
+						if(!isUpgradable) {
+							outputSlotLevel = Math.max(slot0Level, slot1Level);
+						} else {
+							// If same then increase level, otherwise get the max of the two levels
+							outputSlotLevel = (slot0Level == slot1Level) ? slot1Level + 1 : Math.max(slot1Level, slot0Level);
+						}
 					}else {
 						outputSlotLevel = mergingModifier.getModifierTeir();
 					}
@@ -444,18 +450,24 @@ public class ExtendedRepairContainerNew extends Container {
 					}
 					/*************CHECK_MODIFIER_CAP***********/
 					// If modifier does not exist yet, and we are at max count, reject recipe
-					if (existingModifier.isUnknown() && mergingModifier.getRarity().countsTowardsLimit() && currentModifierCount >= 3) {
+					if(existingModifier.isUnknown() && mergingModifier.getRarity().countsTowardsLimit() && currentModifierCount >= 3) {
 						maximumModifiersReached = true;
 						info("P4.6: Rejecting to many modifers, rejecting");
 						break; // atomic merge rule
 					}
 					/*************GET_NEW_TIER*****************/
-					// Get the list of modifiers for this type
-					List<ExtendedModifier> list = ExtendedModifiers.MODIFIERS_BY_TYPE.get(mergingModifier.getModifierType());
-					// Find the modifier with the desired level
-					final int outputSlotLevelEffectiveFinal = outputSlotLevel;
-					ExtendedModifier result = list.stream().filter(m -> m.getModifierTeir() == outputSlotLevelEffectiveFinal).findFirst()
+					ExtendedModifier result;
+					if(!isUpgradable) {
+						result = mergingModifier;
+					} else {
+						// Get the list of modifiers for this type
+						List<ExtendedModifier> list = ExtendedModifiers.MODIFIERS_BY_TYPE.get(mergingModifier.getModifierType());
+						// Find the modifier with the desired level
+						final int outputSlotLevelEffectiveFinal = outputSlotLevel;
+						result = list.stream().filter(m -> m.getModifierTeir() == outputSlotLevelEffectiveFinal)
+							.findFirst()
 							.orElse(ExtendedModifiers.UNKNOWN); // fallback if no exact match
+					}
 					if(result.isUnknown()) {
 						info("P4.7: Found unknown modifer, rejecting");
 						// Should never happen because we checked tiers above, sanity check
@@ -597,6 +609,15 @@ public class ExtendedRepairContainerNew extends Container {
 				}
 			}
 		}
+		// Reforge Tomes are only used by the Reforge action.
+		// Keep the calculated reforgeCost, but prevent normal anvil
+		// operations from consuming the Tome.
+		if (mergableItem.getItem() instanceof ExtendedModifierReforgeTomeItem) {
+			this.resultSlots.setItem(0, ItemStack.EMPTY);
+			this.cost.set(0);
+			return;
+		}
+
 		boolean isGemColoring = false;
 		if(!mergableItem.isEmpty() && mergableItem.getItem() instanceof ExtendedGemstoneColoringItem) {
 			info("P7: Valid gem item");
@@ -717,10 +738,16 @@ public class ExtendedRepairContainerNew extends Container {
 		if (!inputItem.isEmpty() && reforgeCostCopy > 0) {
 			ItemStack resourceItem = this.inputSlots.getItem(2);
 			if(isValidRepairMaterial(inputItem, resourceItem) && resourceItem.getCount()>=reforgeCostCopy) {
+
+				// Do not consume materials if no modifiers can be generated.
+				if(ExtendedModifierUtils.getAvailableModifiersResults(true, inputItem, true, false, modifierItem).isEmpty()) {
+					return;
+				}
+
 				if(inputItem.isDamageableItem()) {
 					inputItem.setDamageValue(0);
 				}
-				ExtendedModifierUtils.generateItemModifiersTagged(this.player.random, inputItem, true, true, modifierItem);
+				ExtendedModifierUtils.generateItemModifiersTagged(this.player.getRandom(), inputItem, true, true, modifierItem);
 				hurtOrDamageAnvilSound();
 				if (resourceItem.getCount()>reforgeCostCopy) {
 					resourceItem.shrink(reforgeCostCopy);

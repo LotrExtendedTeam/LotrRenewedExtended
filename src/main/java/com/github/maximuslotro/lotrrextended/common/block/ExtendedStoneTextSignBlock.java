@@ -4,6 +4,7 @@ import java.util.Map;
 
 import javax.annotation.Nullable;
 
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedChiselItem;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedSOpenStoneTextSignPacket;
@@ -18,11 +19,13 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.ContainerBlock;
 import net.minecraft.block.HorizontalBlock;
 import net.minecraft.block.IWaterLoggable;
+import net.minecraft.block.WallSignBlock;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.fluid.Fluids;
 import net.minecraft.item.BlockItemUseContext;
+import net.minecraft.item.DyeColor;
 import net.minecraft.item.DyeItem;
 import net.minecraft.item.ItemStack;
 import net.minecraft.state.BooleanProperty;
@@ -37,6 +40,7 @@ import net.minecraft.util.Mirror;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.shapes.ISelectionContext;
 import net.minecraft.util.math.shapes.VoxelShape;
 import net.minecraft.world.IBlockReader;
@@ -44,9 +48,11 @@ import net.minecraft.world.IWorld;
 import net.minecraft.world.IWorldReader;
 import net.minecraft.world.World;
 
+/**
+ * Based on {@link WallSignBlock}
+ * */
 public class ExtendedStoneTextSignBlock extends ContainerBlock implements IWaterLoggable {
 	public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-
 	public static final DirectionProperty FACING = HorizontalBlock.FACING;
 	private static final Map<Direction, VoxelShape> AABBS = Maps.newEnumMap(ImmutableMap.of(Direction.NORTH, Block.box(0.0D, 0.0D, 15.0D, 16.0D, 16.0D, 16.0D), Direction.SOUTH, Block.box(0.0D, 0.0D, 0.0D, 16.0D, 16.0D, 1.0D), Direction.EAST, Block.box(0.0D, 0.0D, 0.0D, 1.0D, 16.0D, 16.0D), Direction.WEST, Block.box(15.0D, 0.0D, 0.0D, 16.0D, 16.0D, 16.0D)));
 
@@ -130,56 +136,56 @@ public class ExtendedStoneTextSignBlock extends ContainerBlock implements IWater
 	@Override
 	public ActionResultType use(BlockState pState, World pLevel, BlockPos pPos, PlayerEntity pPlayer, Hand pHand, BlockRayTraceResult pHit) {
 		ItemStack itemstack = pPlayer.getItemInHand(pHand);
-		if(itemstack.getItem() instanceof DyeItem) {
-			boolean flag = pPlayer.abilities.mayBuild;
-			if (pLevel.isClientSide) {
-				return flag ? ActionResultType.SUCCESS : ActionResultType.CONSUME;
-			} else {
-				TileEntity tileentity = pLevel.getBlockEntity(pPos);
-				if (tileentity instanceof ExtendedStoneTextSignTileEntity) {
-					ExtendedStoneTextSignTileEntity signtileentity = (ExtendedStoneTextSignTileEntity)tileentity;
-					if (flag) {
-						boolean flag1 = signtileentity.setColor(((DyeItem)itemstack.getItem()).getDyeColor());
-						if (flag1 && !pPlayer.isCreative()) {
+		boolean canBuild = pPlayer.abilities.mayBuild;
+		if (pLevel.isClientSide) {
+			return canBuild ? ActionResultType.SUCCESS : ActionResultType.CONSUME;
+		} else {
+			TileEntity tileentity = pLevel.getBlockEntity(pPos);
+			if (tileentity instanceof ExtendedStoneTextSignTileEntity) {
+				ExtendedStoneTextSignTileEntity signtileentity = (ExtendedStoneTextSignTileEntity)tileentity;
+				if (canBuild && itemstack.getItem() instanceof DyeItem && !pState.getValue(WATERLOGGED)) {
+					if (signtileentity.setColor(((DyeItem)itemstack.getItem()).getDyeColor())) {
+						if(!pPlayer.isCreative()){
 							itemstack.shrink(1);
 						}
-						// Extended Start
 						return ActionResultType.SUCCESS;
-						// Extended End
 					}
-					//return signtileentity.executeClickCommands(pPlayer) ? ActionResultType.SUCCESS : ActionResultType.PASS;
-					return ActionResultType.PASS;
-				}
-				return ActionResultType.PASS;
-			}
-		}else if(itemstack.getItem() instanceof ExtendedChiselItem) {
-			if (pLevel.isClientSide) {
-				return ActionResultType.SUCCESS;
-			} else {
-				TileEntity tileentity = pLevel.getBlockEntity(pPos);
-				if (tileentity instanceof ExtendedStoneTextSignTileEntity) {
-					ExtendedStoneTextSignTileEntity signtileentity = (ExtendedStoneTextSignTileEntity)tileentity;
+				}else if (canBuild && itemstack.getItem() instanceof ExtendedChiselItem) {
 					if (signtileentity.getPlayerWhoMayEdit()==null) {
 						signtileentity.setAllowedPlayerEditor(pPlayer);
+						signtileentity.setHasGlowingText(((ExtendedChiselItem)itemstack.getItem()).doesCauseGlowing());
+						if(((ExtendedChiselItem)itemstack.getItem()).doesCauseGlowing() && signtileentity.getColor()!=DyeColor.BLACK) {
+							signtileentity.setColor(DyeColor.LIGHT_GRAY);
+						}
 						ExtendedPacketHandler.sendToClient(new ExtendedSOpenStoneTextSignPacket(((ExtendedStoneTextSignTileEntity)pLevel.getBlockEntity(pPos)).getBlockPos()), (ServerPlayerEntity) pPlayer);
 						if (!pPlayer.isCreative()) {
 							itemstack.hurtAndBreak(1, pPlayer, (player) -> player.broadcastBreakEvent(pPlayer.getUsedItemHand()));
 						}
-						// Extended Start
 						return ActionResultType.SUCCESS;
-						// Extended End
 					}
-					//return signtileentity.executeClickCommands(pPlayer) ? ActionResultType.SUCCESS : ActionResultType.PASS;
-					return ActionResultType.PASS;
 				}
-				return ActionResultType.PASS;
+				return signtileentity.executeClickCommands(pPlayer) ? ActionResultType.SUCCESS : ActionResultType.PASS;
 			}
+			return ActionResultType.PASS;
 		}
-		return ActionResultType.PASS;
 	}
 
 	@Override
 	public FluidState getFluidState(BlockState pState) {
 		return pState.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
+	}
+
+	@Override
+	public ItemStack getPickBlock(BlockState state, RayTraceResult target, IBlockReader pLevel, BlockPos pPos, PlayerEntity player) {
+		TileEntity tileentity = pLevel.getBlockEntity(pPos);
+		if (tileentity instanceof ExtendedStoneTextSignTileEntity) {
+			ExtendedStoneTextSignTileEntity signtileentity = (ExtendedStoneTextSignTileEntity)tileentity;
+			if(signtileentity.hasGlowingText()) {
+				return new ItemStack(ExtendedItems.MOON_CHISEL.get());
+			}else {
+				return new ItemStack(ExtendedItems.CHISEL.get());
+			}
+		}
+		return super.getPickBlock(state, target, pLevel, pPos, player);
 	}
 }

@@ -1,0 +1,20 @@
+{
+  "type": "lotr:faction_shaped",
+  "table": "lotr:galadhrim",
+  "pattern": [
+    " S#",
+    "S #",
+    " S#"
+  ],
+  "key": {
+    "#": {
+      "item": "lotrextended:bowstring"
+    },
+    "S": {
+      "item": "lotr:mallorn_stick"
+    }
+  },
+  "result": {
+    "item": "lotrextended:lothlorien_bow"
+  }
+}

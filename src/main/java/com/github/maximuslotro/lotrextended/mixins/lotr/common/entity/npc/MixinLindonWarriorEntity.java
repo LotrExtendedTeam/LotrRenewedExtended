@@ -1,13 +1,19 @@
 package com.github.maximuslotro.lotrextended.mixins.lotr.common.entity.npc;
 
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
+
 import lotr.common.entity.npc.LindonElfEntity;
 import lotr.common.entity.npc.LindonWarriorEntity;
-import lotr.common.init.ExtendedItems;
+import lotr.common.entity.npc.SpawnEquipmentTable;
+import lotr.common.init.LOTRItems;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.SpawnReason;
@@ -30,6 +36,15 @@ import net.minecraft.world.World;
 */
 @Mixin(LindonWarriorEntity.class)
 public class MixinLindonWarriorEntity extends LindonElfEntity{
+	
+	@Final
+	@Mutable
+	@Shadow(remap=false)
+	private static final SpawnEquipmentTable WEAPONS = SpawnEquipmentTable.of(
+			LOTRItems.LINDON_SWORD, LOTRItems.LINDON_SWORD, LOTRItems.LINDON_SWORD, LOTRItems.LINDON_SWORD,
+			LOTRItems.LINDON_SPEAR, ExtendedItems.LINDON_LONGSPEAR);
+
+
 	/**
      * Required constructor for Mixins extending classes.
      * <p>
@@ -63,6 +78,6 @@ public class MixinLindonWarriorEntity extends LindonElfEntity{
 			at = @At("TAIL"))
 	public void finalizeSpawn$Extended(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag, CallbackInfoReturnable<ILivingEntityData> cir) {
 		setItemSlot(EquipmentSlotType.OFFHAND, new ItemStack(ExtendedItems.LINDON_SHIELD.get()));
-		this.npcItemsInv.setRangedWeapon(new ItemStack(ExtendedItems.RIVENDELL_BOW.get()));
+		this.npcItemsInv.setRangedWeapon(new ItemStack(ExtendedItems.LINDON_BOW.get()));
 	}
 }

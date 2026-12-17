@@ -7,37 +7,50 @@ import java.util.UUID;
 import java.util.function.Supplier;
 
 import com.github.maximuslotro.lotrrextended.ExtendedVanillaProtectionHandlers;
+import com.github.maximuslotro.lotrextended.api.events.player.ExtendedFactionEvent;
 import com.github.maximuslotro.lotrextended.api.events.world.ExtendedFastTravelWaypointEvent;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.bannerprotection.ExtendedServerProtectionManager;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedPlacedBooksBlock;
 import com.github.maximuslotro.lotrrextended.common.block.beds.ExtendedBedrollBlock;
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
+import com.github.maximuslotro.lotrrextended.common.data.ExtendedLevelData;
 import com.github.maximuslotro.lotrrextended.common.entity.npc.ExtendedLoreEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedBirdEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedCrabanEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedDuckEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHorseBoarEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.special.ExtendedInvasionSpawnerEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.special.ExtendedRespawnerEntity;
 import com.github.maximuslotro.lotrrextended.common.enums.ExtendedPlaceableBookTypes;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedBlocks;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedTags;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedBirdcageItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedDaggerItem;
+import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
+import com.github.maximuslotro.lotrrextended.common.network.ExtendedSDataRequestPacket;
+import com.github.maximuslotro.lotrrextended.common.staffserver.ExtendedCombatTracker;
+import com.github.maximuslotro.lotrrextended.common.staffserver.ExtendedModTracker;
+import com.github.maximuslotro.lotrrextended.common.tileentity.ExtendedBirdcageTileEntity;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedBlockStateUtils;
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedPlacementUtils;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedWorldRegenEngineWatcher;
 
-import lotr.common.data.ExtendedLevelData;
+import lotr.common.data.LOTRLevelData;
+import lotr.common.data.LOTRPlayerData;
 import lotr.common.entity.npc.ExtendedBarrowWightEntity;
 import lotr.common.entity.npc.ExtendedICaptainEntity;
 import lotr.common.entity.npc.ExtendedDunedainRangerEntity;
 import lotr.common.entity.npc.ExtendedINPCEntity;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
-import lotr.common.entity.npc.ExtendedIWanderingTraderEntity;
 import lotr.common.entity.npc.NPCEntity;
+import lotr.common.entity.npc.data.ExtendedNpcTraderInfoHolder;
 import lotr.common.entity.npc.data.NPCEntitySettings;
 import lotr.common.entity.npc.data.NPCEntitySettingsManager;
-import lotr.common.init.ExtendedBlocks;
-import lotr.common.init.LOTRBlocks;
-import lotr.common.init.LOTRDimensions;
-import lotr.common.init.LOTRItems;
-import lotr.common.init.LOTRMaterial;
+import lotr.common.fac.EntityFactionHelper;
+import lotr.common.fac.Faction;
+import lotr.common.init.*;
+import lotr.common.item.LOTRSpawnEggItem;
 import lotr.common.world.map.CustomWaypointStructureHandler;
 import net.minecraft.block.BellBlock;
 import net.minecraft.block.Block;
@@ -49,11 +62,13 @@ import net.minecraft.block.FarmlandBlock;
 import net.minecraft.block.SlabBlock;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntitySize;
+import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.item.ExperienceOrbEntity;
 import net.minecraft.entity.passive.ChickenEntity;
 import net.minecraft.entity.passive.CowEntity;
 import net.minecraft.entity.passive.PigEntity;
+import net.minecraft.entity.passive.SheepEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.projectile.AbstractArrowEntity;
@@ -76,6 +91,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.ITextComponent;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 import net.minecraftforge.event.TickEvent;
@@ -105,17 +121,17 @@ public class ExtendedWorldEventHandlers {
 	private static final Map<ResourceLocation, Supplier<Block>> MUD_TRANSFORMS = new HashMap<>();
 
 	static {
-	    MUD_TRANSFORMS.put(Blocks.DIRT.getRegistryName(), ExtendedBlocks.MUD);
-	    MUD_TRANSFORMS.put(ExtendedBlocks.DIRT_SLAB.get().getRegistryName(), ExtendedBlocks.MUD_SLAB);
-	    MUD_TRANSFORMS.put(Blocks.GRASS_BLOCK.getRegistryName(), ExtendedBlocks.MUD_GRASS);
-	    //MUD_TRANSFORMS.put(ExtendedBlocks.GRASS_BLOCK_SLAB.get().getRegistryName(), ExtendedBlocks.MUD_GRASS_SLAB);
-	    MUD_TRANSFORMS.put(Blocks.GRASS_PATH.getRegistryName(), ExtendedBlocks.MUD_PATH);
-	    MUD_TRANSFORMS.put(ExtendedBlocks.GRASS_PATH_SLAB.get().getRegistryName(), ExtendedBlocks.MUD_PATH_SLAB);
-	    MUD_TRANSFORMS.put(Blocks.FARMLAND.getRegistryName(), ExtendedBlocks.MUD_FARMLAND);
+		MUD_TRANSFORMS.put(Blocks.DIRT.getRegistryName(), ExtendedBlocks.MUD);
+		MUD_TRANSFORMS.put(ExtendedBlocks.DIRT_SLAB.get().getRegistryName(), ExtendedBlocks.MUD_SLAB);
+		MUD_TRANSFORMS.put(Blocks.GRASS_BLOCK.getRegistryName(), ExtendedBlocks.MUD_GRASS);
+		//MUD_TRANSFORMS.put(ExtendedBlocks.GRASS_BLOCK_SLAB.get().getRegistryName(), ExtendedBlocks.MUD_GRASS_SLAB);
+		MUD_TRANSFORMS.put(Blocks.GRASS_PATH.getRegistryName(), ExtendedBlocks.MUD_PATH);
+		MUD_TRANSFORMS.put(ExtendedBlocks.GRASS_PATH_SLAB.get().getRegistryName(), ExtendedBlocks.MUD_PATH_SLAB);
+		MUD_TRANSFORMS.put(Blocks.FARMLAND.getRegistryName(), ExtendedBlocks.MUD_FARMLAND);
 	}
 
 	@SubscribeEvent
-	public static void onServerStopping(FMLServerStoppingEvent event) {
+	public static void onServerStopping$Extended(FMLServerStoppingEvent event) {
 		// Cache player list to prevent ConcurrentModificationException
 		/* Still throws error, TODO rework code
 		List<ServerPlayerEntity> players = event.getServer().getPlayerList().getPlayers();
@@ -125,13 +141,36 @@ public class ExtendedWorldEventHandlers {
 	}
 
 	@SubscribeEvent
-	public static void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
-		ExtendedVanillaProtectionHandlers.extendedWarnedPlayers.remove(event.getPlayer().getUUID());
-		ExtendedVanillaProtectionHandlers.wasInProtection.remove(event.getPlayer().getUUID());
+	public static void onPlayerLogin$Extended(PlayerEvent.PlayerLoggedInEvent event) {
+		if (ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE != null && !ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE.isFinished() 
+			&& !event.getPlayer().getUUID().equals(ExtendedWorldRegenEngineWatcher.ACTIVE_PLAYER)) {
+		    ((ServerPlayerEntity)event.getPlayer()).connection.disconnect(new TranslationTextComponent("multiplayer.disconnect.lotrextended.pruning.progress"));
+		    return;
+		}
+		if (event.getPlayer() instanceof ServerPlayerEntity) {
+			// Handle first to ensure data is loaded
+			ExtendedLevelData.serverInstance().getPlayerData().login(event.getPlayer().getUUID());
+			ExtendedCombatTracker.playerLoggedInEvent((ServerPlayerEntity) event.getPlayer());
+			if(ExtendedServerConfig.enableStaffServer.get()) {
+				ExtendedPacketHandler.sendToClient(ExtendedSDataRequestPacket.requestModListPacket(), (ServerPlayerEntity) event.getPlayer());
+			}
+		}
 	}
 
 	@SubscribeEvent
-	public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+	public static void onPlayerLogout$Extended(PlayerEvent.PlayerLoggedOutEvent event) {
+		ExtendedVanillaProtectionHandlers.extendedWarnedPlayers.remove(event.getPlayer().getUUID());
+		ExtendedVanillaProtectionHandlers.wasInProtection.remove(event.getPlayer().getUUID());
+		if (event.getPlayer() instanceof ServerPlayerEntity) {
+			ExtendedCombatTracker.playerLoggedOutEvent((ServerPlayerEntity) event.getPlayer());
+			ExtendedModTracker.onPlayerLoggout(event.getPlayer().getUUID());
+			// Handle last to ensure data isn't lost
+			ExtendedLevelData.serverInstance().getPlayerData().logout(event.getPlayer().getUUID());
+		}
+	}
+
+	@SubscribeEvent
+	public static void onPlayerTick$Extended(TickEvent.PlayerTickEvent event) {
 		if (event.phase == TickEvent.Phase.END && event.player instanceof ServerPlayerEntity && ExtendedServerConfig.enableExtendedSpawnProtection.get()) {
 			ServerPlayerEntity player = (ServerPlayerEntity) event.player;
 
@@ -272,56 +311,105 @@ public class ExtendedWorldEventHandlers {
 			ExtendedIWanderingTraderEntity trader = (ExtendedIWanderingTraderEntity) event.getEntity();
 			if (trader.getEscortUUIDs() == null || trader.getEscortUUIDs().isEmpty()) {
 				return;
+	public static void handleEntityDeath$Extended(LivingDeathEvent event) {
+		LivingEntity deadEntity = event.getEntityLiving();
+		Entity killerEntity = event.getSource().getEntity();
+		if(!deadEntity.level.isClientSide()) {
+			if(killerEntity==null) {
+				killerEntity = deadEntity.getKillCredit();
 			}
-
-			AxisAlignedBB initial = new AxisAlignedBB(event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
-					event.getEntity().getX() + 1, event.getEntity().getY() + 1, event.getEntity().getZ() + 1);
-			List<NPCEntity> potentialEscorts = event.getEntity().level.getEntitiesOfClass(NPCEntity.class, initial.inflate(256));
-
-			for (NPCEntity entity : potentialEscorts) {
-				if (trader.getEscortUUIDs().contains(entity.getUUID())) {
-					entity.remove();
+			// Handle invasion kills
+			if(deadEntity.getPersistentData().hasUUID("lotr:invasion_id")||deadEntity.getPersistentData().contains("ExtInvasion")) {
+				//TODO remove old ID after a year or two from 1.11.0, by this point it should be out of use
+				UUID invasionId = deadEntity.getPersistentData().contains("lotr:invasion_id") ? 
+					event.getEntityLiving().getPersistentData().getUUID("lotr:invasion_id") : event.getEntityLiving().getPersistentData().getUUID("ExtInvasion");
+				ExtendedLevelData.serverInstance().getInvasionData().decrementEnemiesLeft(invasionId);
+				if (killerEntity instanceof ServerPlayerEntity) {
+					ExtendedLevelData.serverInstance().getInvasionData().trackRecentPlayerKill(invasionId, killerEntity.getUUID());
 				}
 			}
-
-			// notify all players that the wandering trader has died
-			for (PlayerEntity player : event.getEntity().level.players()) {
-				ITextComponent text = event.getSource().getLocalizedDeathMessage(event.getEntityLiving());
-				player.sendMessage(text, Util.NIL_UUID);
+			// Handle hired unit level ups
+			if(killerEntity instanceof ExtendedINPCEntity && ((ExtendedINPCEntity)killerEntity).getUnitInfo().isNpcActiveDuty()) {
+				// base amount of xp off kill alignment bonus
+				float xpPoints = 0;
+				if(deadEntity instanceof NPCEntity) {
+					NPCEntitySettings settings = NPCEntitySettingsManager.getEntityTypeSettings(deadEntity);
+					xpPoints = (settings != null && settings.getKillAlignmentBonus() > 0) ? settings.getKillAlignmentBonus() : 1;
+				} else {
+					if(deadEntity instanceof PigEntity ||
+						deadEntity instanceof ChickenEntity ||
+						deadEntity instanceof CowEntity ||
+						deadEntity instanceof SheepEntity ||
+						deadEntity instanceof ExtendedHorseBoarEntity ||
+						deadEntity instanceof ExtendedDuckEntity) {
+						xpPoints = 0.25f;
+					}
+				}
+				((ExtendedINPCEntity)killerEntity).getUnitInfo().giveExperiencePoints(xpPoints);
+				((ExtendedINPCEntity)killerEntity).getUnitInfo().incrementMobKills();
+				((ExtendedINPCEntity)killerEntity).getUnitInfo().markDirty();
 			}
-			return;
-		}
-		if(event.getEntity() instanceof MobEntity) {
-			MobEntity mob = (MobEntity) event.getEntity();
-			if((mob.isPersistenceRequired() && (mob instanceof ExtendedIMerchantEntity || mob instanceof ExtendedICaptainEntity || mob instanceof ExtendedLoreEntity))
-					|| (mob.getPersistentData().contains("ExtendedRespawn") && mob.getPersistentData().getBoolean("ExtendedRespawn")) 
-					|| (mob.getPersistentData().contains("ExtendedRespawnOnDeath") && mob.getPersistentData().getBoolean("ExtendedRespawnOnDeath"))) {
-				// Make entity respawner
-				ExtendedRespawnerEntity respawnerEntity = new ExtendedRespawnerEntity(mob.level);
-				//respawnerEntity.moveTo(npc.getX(), npc.getY()+(npc.getBbHeight()/2.0F), npc.getZ());
-				respawnerEntity.moveTo(mob.getX(), mob.getY()+mob.getBbHeight(), mob.getZ());
-
-				//Set entity Type
-				respawnerEntity.setEntityType(mob.getType());
-
-				//Save trader trades
-				CompoundNBT compound =  new CompoundNBT();
-				if(mob instanceof ExtendedIMerchantEntity) {
-					((ExtendedIMerchantEntity) mob).getTraderData().writeToNbt(compound);
+			// If an NPC is a wandering trader, no respawns, even it is a captain
+			if(deadEntity instanceof ExtendedINPCEntity && ((ExtendedINPCEntity) deadEntity).getTraderInfo().isTraderCurrentlyWandering()) {
+				ExtendedNpcTraderInfoHolder traderInfo = ((ExtendedINPCEntity)deadEntity).getTraderInfo();
+				if (traderInfo.getEscortUUIDs().isEmpty()) {
+					return;
 				}
-				if(mob instanceof ExtendedICaptainEntity) {
-					// IDK maybe captains have data to save in the future
-				}
-				respawnerEntity.setEntityData(compound);
 
-				//Save Trader Home info
-				if(mob.hasRestriction()){
-					respawnerEntity.setHomeInfo(mob.getRestrictCenter(), (int)mob.getRestrictRadius());
+				List<NPCEntity> escorts = deadEntity.level.getEntitiesOfClass(NPCEntity.class,  new AxisAlignedBB(deadEntity.blockPosition()).inflate(256), (e) -> traderInfo.getEscortUUIDs().contains(e.getUUID()));
+				escorts.forEach(NPCEntity::remove);
+
+				// notify all players that the wandering trader has died
+				for (PlayerEntity player : deadEntity.level.players()) {
+					ITextComponent text = event.getSource().getLocalizedDeathMessage(event.getEntityLiving());
+					player.sendMessage(text, Util.NIL_UUID);
 				}
-				if(mob.level instanceof ServerWorld) {
+			}else if(deadEntity instanceof MobEntity) {
+				// If not wandering, determine if it should respawn
+				MobEntity mob = (MobEntity) deadEntity;
+				if((mob.isPersistenceRequired() && (mob instanceof ExtendedIMerchantEntity || mob instanceof ExtendedICaptainEntity || mob instanceof ExtendedLoreEntity))
+					|| (mob.getPersistentData().contains("ExtendedRespawn") && mob.getPersistentData().getBoolean("ExtendedRespawn"))) {
+					// Make entity respawner
+					ExtendedRespawnerEntity respawnerEntity = new ExtendedRespawnerEntity(mob.level);
+					//respawnerEntity.moveTo(npc.getX(), npc.getY()+(npc.getBbHeight()/2.0F), npc.getZ());
+					respawnerEntity.moveTo(mob.getX(), mob.getY()+mob.getBbHeight(), mob.getZ());
+					//Set entity Type
+					respawnerEntity.setEntityType(mob.getType());
+					//Save trader trades
+					CompoundNBT compound =  new CompoundNBT();
+					if(mob instanceof ExtendedIMerchantEntity) {
+						((ExtendedIMerchantEntity) mob).getTraderData().writeToNbt(compound);
+					}
+					if(mob instanceof ExtendedICaptainEntity) {
+						// IDK maybe captains have data to save in the future
+					}
+					respawnerEntity.setEntityData(compound);
+					//Save Trader Home info
+					if(mob.hasRestriction()){
+						respawnerEntity.setHomeInfo(mob.getRestrictCenter(), (int)mob.getRestrictRadius());
+					}
+					// Should be server world at this code since can only execute on server
 					((ServerWorld)mob.level).addFreshEntityWithPassengers(respawnerEntity);
-				}else {
-					mob.level.addFreshEntity(respawnerEntity);
+				}
+			}
+			// Handle Conquest points
+			PlayerEntity conquestPlayer = null;
+			boolean fromHiredUnit = false;
+			if(killerEntity instanceof PlayerEntity) {
+				conquestPlayer = (PlayerEntity) killerEntity;
+			}else if(killerEntity instanceof ExtendedINPCEntity && ((ExtendedINPCEntity)killerEntity).getUnitInfo().isNpcActiveDuty()) {
+				if(((ExtendedINPCEntity)killerEntity).getUnitInfo().getUnitOwner()!=null) {
+					conquestPlayer = ((ExtendedINPCEntity)killerEntity).getUnitInfo().getUnitOwner();
+					fromHiredUnit = true;
+				}
+			}
+			if(conquestPlayer!=null) {
+				float conquestAmount = NPCEntitySettingsManager.getEntityTypeSettings(deadEntity).getKillAlignmentBonus();
+				LOTRPlayerData playerData = LOTRLevelData.getSidedData(conquestPlayer);
+				Faction deadFaction = EntityFactionHelper.getFaction(deadEntity);
+				Faction pedegeFaction = playerData.getAlignmentData().getPledgeFaction();
+				if(pedegeFaction!=null && pedegeFaction.isBadRelation(deadFaction) && conquestAmount>0) {
+					ExtendedLevelData.serverInstance().getConquestData().addConquest(conquestPlayer, conquestAmount, pedegeFaction, deadFaction, deadEntity.blockPosition(), fromHiredUnit);
 				}
 			}
 		}
@@ -353,11 +441,25 @@ public class ExtendedWorldEventHandlers {
 	}
 
 	@SubscribeEvent
-	public static void onEntityLeave(EntityLeaveWorldEvent event) {
-	    if (!event.getWorld().isClientSide() && event.getEntity() instanceof ExtendedInvasionSpawnerEntity && ExtendedLevelData.serverInstance().hasInvasion(event.getEntity().getUUID())) {
-	    	// Un-register invasion when spawner is unloaded or deleted.
-			ExtendedLevelData.serverInstance().unregisterInvasion(event.getEntity().getUUID());
-	    }
+	public static void onEntityLeave$Extended(EntityLeaveWorldEvent event) {
+		if (!event.getWorld().isClientSide() && event.getEntity() instanceof ExtendedInvasionSpawnerEntity && ExtendedLevelData.serverInstance().getInvasionData().hasInvasion(event.getEntity().getUUID())) {
+			// Un-register invasion when spawner is unloaded or deleted.
+			ExtendedLevelData.serverInstance().getInvasionData().unregisterInvasion(event.getEntity().getUUID());
+		}
+	}
+
+	@SubscribeEvent
+	public static void onEntityLeave$Extended(ExtendedFactionEvent.ExtendedAlignmentChangedEvent event) {
+		if (event.getPlayer() instanceof ServerPlayerEntity) {
+			ExtendedCriteriaTriggers.ALIGNMENT_TRIGGER.trigger((ServerPlayerEntity) event.getPlayer(), event.getFaction(), event.getNewAlignment(), event.isPledgedToFaction());
+		}
+	}
+
+	@SubscribeEvent
+	public static void onEntityLeave$Extended(ExtendedFactionEvent.ExtendedPledgeChangeEvent event) {
+		if (event.getPlayer() instanceof ServerPlayerEntity) {
+			ExtendedCriteriaTriggers.ALIGNMENT_TRIGGER.trigger((ServerPlayerEntity) event.getPlayer(), event.getNewPledgeFaction(), event.getNewFactionAlignment(), event.getNewPledgeFaction()!=null);
+		}
 	}
 
 	@SubscribeEvent
@@ -389,21 +491,22 @@ public class ExtendedWorldEventHandlers {
 			if(newBlock instanceof SlabBlock) {
 				newBlockState = ExtendedBlockStateUtils.copyBlockStateToBlockStateOverwriteSlab(newBlockState, clickedState);
 			}
-		    level.setBlock(event.getPos(), newBlockState, 3);
+			level.setBlock(event.getPos(), newBlockState, 3);
 			player.swing(event.getHand(), true);
 			ItemStack stack = event.getItemStack();
 			if (!player.abilities.instabuild) {
-                ItemStack emptyBottle = new ItemStack(Items.GLASS_BOTTLE);
-                stack.shrink(1);
-                if (stack.isEmpty()) {
-                	player.setItemInHand(event.getHand(), emptyBottle);
-                } else if (!player.inventory.add(emptyBottle)) {
-                	player.drop(emptyBottle, false);
-                } else if (player instanceof ServerPlayerEntity) {
-                   ((ServerPlayerEntity)player).refreshContainer(player.inventoryMenu);
-                }
-             }
+				ItemStack emptyBottle = new ItemStack(Items.GLASS_BOTTLE);
+				stack.shrink(1);
+				if (stack.isEmpty()) {
+					player.setItemInHand(event.getHand(), emptyBottle);
+				} else if (!player.inventory.add(emptyBottle)) {
+					player.drop(emptyBottle, false);
+				} else if (player instanceof ServerPlayerEntity) {
+					((ServerPlayerEntity)player).refreshContainer(player.inventoryMenu);
+				}
+			}
 			level.playSound((PlayerEntity)null, event.getPos(), SoundEvents.BOTTLE_EMPTY, SoundCategory.BLOCKS, 0.5F, 7.0F);
+			return;
 		}
 		if (clickedState.is(LOTRBlocks.WICKER_FENCE.get())) {
 			BlockPos checkPos = event.getPos().above();
@@ -451,19 +554,20 @@ public class ExtendedWorldEventHandlers {
 					player.swing(event.getHand(), true);
 				}
 				ExtendedDaggerItem.removePoison(event.getItemStack());
+				return;
 			}
 		}
 	}
 
 	@SubscribeEvent
-	public static void handleExtendedFastTravelWaypointEventPost(ExtendedFastTravelWaypointEvent.Post pEvent) {
+	public static void handleExtendedFastTravelWaypointEventPost$Extended(ExtendedFastTravelWaypointEvent.Post pEvent) {
 		ExtendedCriteriaTriggers.ABSTRACT_STRING_TRIGGER.trigger(pEvent.getPlayer(), "fastTraveled");
 	}
 
 	@SubscribeEvent
 	public static void onLivingAttacked$Extended(LivingAttackEvent event) {
-		if(ExtendedServerConfig.enableStaffServer.get() && event.getSource().getEntity() instanceof PlayerEntity && event.getEntityLiving() instanceof PlayerEntity) {
-			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), (PlayerEntity)event.getSource().getEntity(), true, true, false)) {
+		if(ExtendedServerConfig.enableStaffServer.get() && event.getSource().getEntity() instanceof ServerPlayerEntity && event.getEntityLiving() instanceof ServerPlayerEntity) {
+			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), ((ServerPlayerEntity)event.getSource().getEntity()), true, true, false)) {
 				event.setCanceled(true);
 				return;
 			}
@@ -499,6 +603,64 @@ public class ExtendedWorldEventHandlers {
 					}
 				}
 			}
+		}
+	}
+
+	@SubscribeEvent
+	public static void playerUseSpawnEggOnBirdCage(final PlayerInteractEvent.RightClickBlock event) {
+		if (!event.getWorld().isClientSide()
+				&& event.getWorld().getBlockEntity(event.getPos()) instanceof ExtendedBirdcageTileEntity
+				&& (event.getItemStack().getItem() instanceof LOTRSpawnEggItem)) {
+
+			LOTRSpawnEggItem item = (LOTRSpawnEggItem) event.getItemStack().getItem();
+
+			// TODO: Come up with a more generalized system that uses ExtendedBirdEntity
+			if (item.getType(item.getShareTag(event.getItemStack())) == ExtendedEntities.CRABAN.get()) {
+				ExtendedBirdcageTileEntity tileEntity = (ExtendedBirdcageTileEntity) event.getWorld().getBlockEntity(event.getPos());
+				assert tileEntity != null;
+				tileEntity.setBird("craban");
+				event.getItemStack().setCount(event.getItemStack().getCount() - 1);
+				event.setCanceled(true);
+			}
+
+		}
+	}
+
+	@SubscribeEvent
+	public static void playerRightClickCrabanWithBirdCage(final PlayerInteractEvent.EntityInteractSpecific event) {
+		if (event.getTarget() instanceof ExtendedBirdEntity) {
+			ExtendedBirdEntity bird = (ExtendedBirdEntity) event.getTarget();
+			ItemStack stack = event.getItemStack();
+			if (stack.isEmpty()) return;
+			if (stack.getItem() instanceof ExtendedBirdcageItem) {
+				String currentBird = "";
+				CompoundNBT nbt = stack.getTagElement("BlockEntityTag");
+				if (nbt != null) {
+					currentBird = nbt.getString("BirdType");
+				}
+
+				if (currentBird.isEmpty()) {
+					System.out.println("Is Bird Cage item");
+					CompoundNBT blockEntityTag = new CompoundNBT();
+					blockEntityTag.putString("BirdType", getKeyOfBird(bird));
+					stack.addTagElement("BlockEntityTag", blockEntityTag);
+					bird.remove();
+				} else {
+					if (!event.getWorld().isClientSide()) {
+						event.getPlayer().sendMessage(new TranslationTextComponent("chat.lotrextended.birdcapture.already_bas_bird"), Util.NIL_UUID);
+					}
+				}
+			}
+		}
+
+	}
+
+	// TODO: Add support for additional birds when we add them/and or build a better system for this
+	private static String getKeyOfBird(ExtendedBirdEntity entity) {
+		if (entity instanceof ExtendedCrabanEntity) {
+			return "craban";
+		} else {
+			return "";
 		}
 	}
 }

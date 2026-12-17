@@ -66,7 +66,7 @@
               }
             }
           ],
-          "name": "lotr:galvorn_ingot"
+          "name": "lotrextended:galvorn_ingot"
         },
         {
           "type": "minecraft:item",
@@ -357,7 +357,7 @@
               }
             }
           ],
-          "name": "lotr:lindon_bow"
+          "name": "lotrextended:lindon_bow"
         },
         {
           "type": "minecraft:item",
@@ -441,7 +441,28 @@
               }
             }
           ],
-          "name": "lotr:lindon_shield"
+          "name": "lotrextended:lindon_longspear"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "lotrextended:modifier_adder"
+            },
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.2,
+                "max": 0.85
+              }
+            }
+          ],
+          "name": "lotrextended:lindon_shield"
         },
         {
           "type": "minecraft:item",
@@ -536,7 +557,7 @@
               "count": 1
             }
           ],
-          "name": "lotr:lindon_banner"
+          "name": "lotrextended:lindon_banner"
         },
         {
           "type": "minecraft:item",
@@ -546,7 +567,7 @@
               "count": 1
             }
           ],
-          "name": "lotr:lindon_banner_pattern"
+          "name": "lotrextended:lindon_banner_pattern"
         },
         {
           "type": "minecraft:item",
@@ -578,7 +599,7 @@
               "count": 1
             }
           ],
-          "name": "lotr:artisan_tome"
+          "name": "lotrextended:artisan_tome"
         },
         {
           "type": "minecraft:item",
@@ -589,7 +610,7 @@
               "count": 1
             }
           ],
-          "name": "lotr:combat_tome"
+          "name": "lotrextended:combat_tome"
         },
         {
           "type": "minecraft:item",
@@ -600,7 +621,7 @@
               "count": 1
             }
           ],
-          "name": "lotr:smith_tome"
+          "name": "lotrextended:smith_tome"
         },
         {
           "type": "minecraft:item",

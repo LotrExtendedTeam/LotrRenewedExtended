@@ -2,7 +2,7 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": 1,
+      "rolls": 1.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -108,7 +108,7 @@
         },
         {
           "type": "minecraft:item",
-          "weight": 2,
+          "weight": 3,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -166,7 +166,7 @@
               }
             }
           ],
-          "name": "lotr:blue_dwarven_throwing_axe"
+          "name": "lotrextended:blue_dwarven_pike"
         },
         {
           "type": "minecraft:item",
@@ -187,7 +187,28 @@
               }
             }
           ],
-          "name": "lotr:blue_dwarven_mattock"
+          "name": "lotrextended:blue_dwarven_throwing_axe"
+        },
+        {
+          "type": "minecraft:item",
+          "weight": 2,
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": 1
+            },
+            {
+              "function": "lotrextended:modifier_adder"
+            },
+            {
+              "function": "minecraft:set_damage",
+              "damage": {
+                "min": 0.25,
+                "max": 0.7
+              }
+            }
+          ],
+          "name": "lotrextended:blue_dwarven_mattock"
         }
       ]
     }

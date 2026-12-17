@@ -1,6 +1,7 @@
 package com.github.maximuslotro.lotrrextended.common.block;
 
-import lotr.common.init.ExtendedItems;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedChiselItem;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.entity.player.PlayerEntity;
@@ -30,7 +31,7 @@ public class ExtendedAncientStoneRuneBlock extends Block {
 	@Override
 	public ActionResultType use(BlockState state, World world, BlockPos blockPos, PlayerEntity player, Hand pHand, BlockRayTraceResult p_225533_6_) {
 		ItemStack itemstack = player.getItemInHand(pHand);
-		if(itemstack.getItem()!=ExtendedItems.CHISEL.get()) {
+		if(!(itemstack.getItem() instanceof ExtendedChiselItem)) {
 			return ActionResultType.PASS;
 		}
 		int newType = state.getValue(TYPE) + 1;
