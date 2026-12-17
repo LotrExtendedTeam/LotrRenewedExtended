@@ -47,7 +47,7 @@ public class ExtendedGaladhrimLordEntity extends GaladhrimWarriorEntity implemen
 	@Override
 	public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
 		spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
-		this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.LINDON_SWORD.get()));
+		this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.GALADHRIM_SWORD.get()));
 		this.npcItemsInv.setRangedWeapon(new ItemStack(ExtendedItems.LOTHLORIEN_BOW.get()));
 		this.npcItemsInv.setIdleItemsFromMeleeWeapons();
 		setItemSlot(EquipmentSlotType.FEET, new ItemStack(LOTRItems.GALADHRIM_BOOTS.get()));

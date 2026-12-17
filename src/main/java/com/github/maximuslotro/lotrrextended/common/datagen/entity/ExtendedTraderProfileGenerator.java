@@ -976,6 +976,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.GALADHRIM_SPEAR, 21)
 		.addSSell(LOTRItems.GALADHRIM_SWORD, 21)
 		.addSSell(LOTRItems.MALLORN_SWORD, 18)
+		.addSSell(ExtendedItems.LOTHLORIEN_BOW, 21)
 		.addSSell(new ItemStack(Items.ARROW, 4), 3)
 		.addSSell(new ItemStack(LOTRItems.MALLORN_PLANKS.get(), 4), 4)
 		.addSSell(new ItemStack(LOTRItems.BLUE_MALLORN_TORCH.get(), 4), 8)
