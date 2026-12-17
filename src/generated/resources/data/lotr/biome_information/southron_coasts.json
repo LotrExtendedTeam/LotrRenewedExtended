@@ -2,5 +2,8 @@
   "id": "lotr:southron_coasts",
   "conquest_rate": 1.0,
   "bandit_chance": "RARE",
-  "invasion_data": {}
+  "invasion_data": {},
+  "trader_data": {
+    "lotr:oddment_collector": 20
+  }
 }

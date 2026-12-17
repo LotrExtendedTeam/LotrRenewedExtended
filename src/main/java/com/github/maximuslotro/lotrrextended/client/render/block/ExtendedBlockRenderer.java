@@ -169,8 +169,6 @@ public class ExtendedBlockRenderer {
 				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
 			}else if(block instanceof FlowerPotBlock) {
 				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
-			}else if(block instanceof ExtendedLargeFlowerPotBlock) {
-				RenderTypeLookup.setRenderLayer(block, RenderType.cutout());
 			}
 		}
 		RenderTypeLookup.setRenderLayer(ExtendedBlocks.BLACKBERRY_BUSH.get(), RenderType.cutout());

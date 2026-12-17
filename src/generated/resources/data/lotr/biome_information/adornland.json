@@ -8,5 +8,9 @@
     "lotr:rohan": "UNCOMMON",
     "lotr:isengard": "RARE",
     "lotrextended:dunland": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 25,
+    "lotr:oddment_collector": 50
   }
 }

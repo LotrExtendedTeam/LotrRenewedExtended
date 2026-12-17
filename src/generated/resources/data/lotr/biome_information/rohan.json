@@ -5,5 +5,9 @@
   "invasion_data": {
     "lotr:isengard": "UNCOMMON",
     "lotrextended:dunland": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 30,
+    "lotr:oddment_collector": 70
   }
 }

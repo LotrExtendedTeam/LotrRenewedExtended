@@ -5,13 +5,13 @@ import java.util.Collection;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedParticles;
 import com.github.maximuslotro.lotrrextended.common.world.spawning.BanditsSpawner;
 import com.github.maximuslotro.lotrrextended.common.world.spawning.InvasionSpawner;
+import com.github.maximuslotro.lotrrextended.common.world.spawning.WanderingTraderSpawner;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import lotr.common.entity.npc.ExtendedTolkienEntity;
-import lotr.common.world.spawning.WanderingTradersSpawner;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
 import net.minecraft.command.arguments.EntityArgument;
@@ -50,14 +50,14 @@ public class ExtendedTriggerCommand {
 
 	public static int triggerGuaranteedTraderSpawn(CommandSource source, Collection<? extends ServerPlayerEntity> pTargets) throws CommandSyntaxException {
 		for(ServerPlayerEntity serverplayerentity : pTargets) {
-			WanderingTradersSpawner.attemptSpawn(serverplayerentity.getLevel(), serverplayerentity, false, false);
+			WanderingTraderSpawner.attemptSpawn(serverplayerentity.getLevel(), serverplayerentity, false, false);
 		}
 		return Command.SINGLE_SUCCESS;
 	}
 
 	public static int triggerTraderSpawn(CommandSource source, boolean disableBanner, boolean disableAlignment, Collection<? extends ServerPlayerEntity> pTargets) throws CommandSyntaxException {
 		for(ServerPlayerEntity serverplayerentity : pTargets) {
-			boolean result = WanderingTradersSpawner.attemptSpawn(serverplayerentity.getLevel(), serverplayerentity, disableBanner, disableAlignment);
+			boolean result = WanderingTraderSpawner.attemptSpawn(serverplayerentity.getLevel(), serverplayerentity, disableBanner, disableAlignment);
 			if(result) {
 				source.sendSuccess(new TranslationTextComponent("command.lotrextended.trigger.trader.success", serverplayerentity.getDisplayName()), true);
 			} else {

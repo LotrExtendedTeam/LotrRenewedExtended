@@ -4,5 +4,8 @@
   "bandit_chance": "NONE",
   "invasion_data": {
     "lotr:woodland_realm": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 20
   }
 }

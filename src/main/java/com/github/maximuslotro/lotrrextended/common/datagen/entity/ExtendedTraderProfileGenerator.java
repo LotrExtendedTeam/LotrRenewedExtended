@@ -842,7 +842,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(ExtendedItems.GUNDABAD_SHIELD, 20)
 		.save(pConsumer, ExtendedTraderTypes.GUNDABAD_TRADER);
 
-		make(5).setTypicallyWandering()
+		make(0).setTypicallyWandering()
 		// TODO add venison
 		.addSBuy(LOTRItems.BRONZE_INGOT.get(), 3)
 		.addSBuy(LOTRItems.COPPER_INGOT, 3)
@@ -904,7 +904,7 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(ExtendedItems.BLUE_DWARVEN_SHIELD, 30)
 		.save(pConsumer, ExtendedTraderTypes.BLUE_MOUNTAINS_MERCHANT);
 
-		make(100).setTypicallyWandering()
+		make(75).setTypicallyWandering()
 		// TODO add toll bones
 		.addSBuy(Items.FEATHER, 2)
 		.addSBuy(Items.IRON_INGOT, 3)

@@ -4,5 +4,9 @@
   "bandit_chance": "RARE",
   "invasion_data": {
     "lotrextended:near_harad_umbar": "RARE"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 35,
+    "lotr:oddment_collector": 65
   }
 }

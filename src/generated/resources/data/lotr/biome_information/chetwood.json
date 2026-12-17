@@ -5,5 +5,12 @@
   "invasion_data": {
     "lotr:northern_orcs": "RARE",
     "lotr:northern_orcs_wargs": "RARE"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 20,
+    "lotr:bree_merchant": 35,
+    "lotr:galadhrim_wanderer": 7,
+    "lotr:oddment_collector": 45,
+    "lotr:rivendell_wanderer": 12
   }
 }

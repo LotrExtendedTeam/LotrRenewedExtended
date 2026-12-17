@@ -8,8 +8,8 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
+import com.github.maximuslotro.lotrrextended.common.world.spawning.WanderingTraderSpawner;
 
-import lotr.common.world.spawning.WanderingTradersSpawner;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.nbt.ListNBT;
@@ -130,7 +130,7 @@ public class ExtendedTraderDataHolder extends ExtendedAbstractLevelDataHolder {
 				UUID playerUUID = targetPlayer.getUUID();
 
 				// Attempt spawn (may fail based on biome/conditions, but resets clock regardless)
-				WanderingTradersSpawner.attemptSpawn(level, targetPlayer, false, false);
+				WanderingTraderSpawner.attemptSpawn(level, targetPlayer, false, false);
 				timeUntilTrader = 1200 * 5; // Reset global timer to 5 minutes
 				playerTraderSpawnCooldowns.put(playerUUID, 60 * 30); // Reset player's cooldown to 30 minutes
 				requireRandom = true;

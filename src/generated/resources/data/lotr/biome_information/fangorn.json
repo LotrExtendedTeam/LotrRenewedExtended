@@ -2,5 +2,8 @@
   "id": "lotr:fangorn",
   "conquest_rate": 0.2,
   "bandit_chance": "NONE",
-  "invasion_data": {}
+  "invasion_data": {},
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 100
+  }
 }

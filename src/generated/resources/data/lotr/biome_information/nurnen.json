@@ -2,5 +2,6 @@
   "id": "lotr:nurnen",
   "conquest_rate": 1.0,
   "bandit_chance": "NONE",
-  "invasion_data": {}
+  "invasion_data": {},
+  "trader_data": {}
 }

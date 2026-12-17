@@ -6,5 +6,9 @@
     "lotr:northern_orcs": "UNCOMMON",
     "lotr:northern_orcs_wargs": "UNCOMMON",
     "lotr:mordor": "RARE"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 20,
+    "lotr:oddment_collector": 20
   }
 }

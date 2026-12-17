@@ -2,8 +2,6 @@
   "id": "lotr:andrast",
   "conquest_rate": 1.0,
   "bandit_chance": "UNCOMMON",
-  "invasion_data": {
-    "lotr:mordor": "UNCOMMON",
-    "lotrextended:near_harad_umbar": "RARE"
-  }
+  "invasion_data": {},
+  "trader_data": {}
 }

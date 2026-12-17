@@ -6,5 +6,6 @@
     "lotr:mordor": "UNCOMMON",
     "lotr:gondor": "UNCOMMON",
     "lotrextended:near_harad_umbar": "RARE"
-  }
+  },
+  "trader_data": {}
 }

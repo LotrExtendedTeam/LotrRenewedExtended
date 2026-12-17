@@ -7,5 +7,9 @@
     "lotr:northern_orcs_wargs": "RARE",
     "lotr:dunedain_north": "RARE",
     "lotr:rohan": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 50,
+    "lotr:oddment_collector": 50
   }
 }

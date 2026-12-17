@@ -1,8 +1,12 @@
 {
   "id": "lotr:emyn_winion",
   "conquest_rate": 0.75,
-  "bandit_chance": "NONE",
+  "bandit_chance": "RARE",
   "invasion_data": {
     "lotr:mordor": "RARE"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 40,
+    "lotr:oddment_collector": 40
   }
 }

@@ -1,9 +1,13 @@
 {
   "id": "lotr:emyn_en_ernil",
-  "conquest_rate": 1.0,
+  "conquest_rate": 0.5,
   "bandit_chance": "RARE",
   "invasion_data": {
     "lotr:mordor": "RARE",
     "lotrextended:near_harad_umbar": "RARE"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 35,
+    "lotr:oddment_collector": 65
   }
 }

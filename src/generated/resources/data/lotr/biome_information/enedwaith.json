@@ -7,5 +7,8 @@
     "lotr:northern_orcs_wargs": "UNCOMMON",
     "lotr:dunedain_north": "RARE",
     "lotrextended:dunland": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:oddment_collector": 50
   }
 }

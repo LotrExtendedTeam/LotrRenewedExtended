@@ -5,5 +5,9 @@
   "invasion_data": {
     "lotr:northern_orcs": "RARE",
     "lotr:northern_orcs_wargs": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 40,
+    "lotr:oddment_collector": 60
   }
 }

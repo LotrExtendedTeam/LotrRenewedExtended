@@ -4,5 +4,10 @@
   "bandit_chance": "NONE",
   "invasion_data": {
     "lotr:northern_orcs": "RARE"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 25,
+    "lotr:galadhrim_wanderer": 40,
+    "lotr:rivendell_wanderer": 35
   }
 }

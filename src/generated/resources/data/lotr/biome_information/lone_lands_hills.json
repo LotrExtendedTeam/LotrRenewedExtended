@@ -7,5 +7,12 @@
     "lotr:northern_orcs": "COMMON",
     "lotr:northern_orcs_wargs": "COMMON",
     "lotr:dunedain_north": "COMMON"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 24,
+    "lotr:bree_merchant": 30,
+    "lotr:galadhrim_wanderer": 8,
+    "lotr:oddment_collector": 30,
+    "lotr:rivendell_wanderer": 8
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "lotrextended:rivendell_wanderer",
-  "tradingAlignmentRequired": 100,
+  "tradingAlignmentRequired": 75,
   "isTypicallyWandering": true,
   "minimumTradesOffered": 3,
   "maximumAdditionalTradesOffered": 6,

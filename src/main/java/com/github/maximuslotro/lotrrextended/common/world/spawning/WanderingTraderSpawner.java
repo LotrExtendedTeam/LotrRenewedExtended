@@ -1,15 +1,17 @@
-package lotr.common.world.spawning;
+package com.github.maximuslotro.lotrrextended.common.world.spawning;
 
-import java.util.Optional;
-
+import java.util.List;
 import com.github.maximuslotro.lotrrextended.ExtendedLog;
+import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedBiomeInformationManager;
+import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedBiomeInformation.ExtendedWeightedTraderData;
 
 import lotr.common.data.ExtendedLOTRPlayerData;
 import lotr.common.data.LOTRLevelData;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
 import lotr.common.entity.npc.ExtendedINPCEntity;
 import lotr.common.entity.npc.NPCEntity;
-import lotr.common.world.spawning.WanderingTradersList.ExtendedWanderingTraderData;
+import lotr.common.entity.npc.data.NPCEntitySettingsManager;
+import lotr.common.fac.Faction;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.LeavesBlock;
 import net.minecraft.block.SlabBlock;
@@ -19,6 +21,7 @@ import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Util;
+import net.minecraft.util.WeightedRandom;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.Color;
@@ -28,8 +31,9 @@ import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.gen.Heightmap;
 import net.minecraft.world.server.ServerWorld;
+import net.minecraftforge.fml.server.ServerLifecycleHooks;
 
-public class WanderingTradersSpawner {
+public class WanderingTraderSpawner {
 
 	public static boolean attemptSpawn(ServerWorld world, PlayerEntity player, boolean disableBannerChecks, boolean disableAlignmentChecks) {
 		// only make a max of 16 attempts to spawn the traveling trader
@@ -42,16 +46,17 @@ public class WanderingTradersSpawner {
 			BlockPos position = new BlockPos(x, y, z);
 
 			// get the biome and pick a wandering trader for the location that was selected
-			Optional<ExtendedWanderingTraderData> entityData = WanderingTradersList.pickTraderFromBiomeId(world, world.getBiomeName(position));
-			// probably in a biome that just doesn't support wandering traders
-			if (!entityData.isPresent()) {
+			List<ExtendedWeightedTraderData> traderList = ExtendedBiomeInformationManager.INSTANCE.get(world.getBiomeName(position).get()).getTraderMap();
+			if(traderList.isEmpty()) {
+				// A biome that just doesn't support wandering traders
 				return false;
 			}
+			EntityType<?> type = WeightedRandom.getRandomItem(world.random, traderList).getTraderType();
+			Faction traderFaction = NPCEntitySettingsManager.serverInstance().getCurrentLoadedEntitySettings().getEntityTypeSettings(type).getAssignedFaction(ServerLifecycleHooks.getCurrentServer().overworld());
 			// Disable spawning for players with opposing alignment
-			if (LOTRLevelData.serverInstance().getData(player).getAlignmentData().getAlignment(entityData.get().traderFaction)<0 && !disableAlignmentChecks) {
+			if (LOTRLevelData.serverInstance().getData(player).getAlignmentData().getAlignment(traderFaction)<0 && !disableAlignmentChecks) {
 				continue;
 			}
-			EntityType<?> type = entityData.get().traderType;
 			BlockPos plusOneY = position.above();
 			if (y > 62 && !world.getBlockState(position).isSuffocating(world, position) && !world.getBlockState(plusOneY).isSuffocating(world, plusOneY)) {
 				BlockState state = world.getBlockState(position.below());
