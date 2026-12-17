@@ -10,6 +10,7 @@ import com.github.maximuslotro.lotrrextended.ExtendedVanillaProtectionHandlers;
 import com.github.maximuslotro.lotrextended.api.events.player.ExtendedFactionEvent;
 import com.github.maximuslotro.lotrextended.api.events.world.ExtendedFastTravelWaypointEvent;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
+import com.github.maximuslotro.lotrrextended.common.bannerprotection.ExtendedServerProtectionManager;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedPlacedBooksBlock;
 import com.github.maximuslotro.lotrrextended.common.block.beds.ExtendedBedrollBlock;
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
@@ -98,6 +99,7 @@ import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.EntityLeaveWorldEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
+import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingSetAttackTargetEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -140,10 +142,9 @@ public class ExtendedWorldEventHandlers {
 
 	@SubscribeEvent
 	public static void onPlayerLogin$Extended(PlayerEvent.PlayerLoggedInEvent event) {
-		if (ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE != null && !ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE.isFinished() 
-			&& !event.getPlayer().getUUID().equals(ExtendedWorldRegenEngineWatcher.ACTIVE_PLAYER)) {
-		    ((ServerPlayerEntity)event.getPlayer()).connection.disconnect(new TranslationTextComponent("multiplayer.disconnect.lotrextended.pruning.progress"));
-		    return;
+		if (ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE != null && !ExtendedWorldRegenEngineWatcher.ACTIVE_ENGINE.isFinished() && !event.getPlayer().getUUID().equals(ExtendedWorldRegenEngineWatcher.ACTIVE_PLAYER)) {
+			((ServerPlayerEntity)event.getPlayer()).connection.disconnect(new TranslationTextComponent("multiplayer.disconnect.lotrextended.pruning.progress"));
+			return;
 		}
 		if (event.getPlayer() instanceof ServerPlayerEntity) {
 			// Handle first to ensure data is loaded
@@ -229,8 +230,7 @@ public class ExtendedWorldEventHandlers {
 	@SubscribeEvent(priority=EventPriority.LOWEST)
 	public static void handleBlockBreakAdvancement$Extended(BlockEvent.BreakEvent event) {
 		if(ExtendedServerConfig.enableStaffServer.get() && event.getPlayer() instanceof ServerPlayerEntity) {
-			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getPlayer()).getLevel(), 
-				event.getPos(), event.getPlayer(), true, true, false)) {
+			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getPlayer()).getLevel(), event.getPos(), event.getPlayer(), true, true, false)) {
 				event.setCanceled(true);
 				return;
 			}
@@ -238,6 +238,21 @@ public class ExtendedWorldEventHandlers {
 		if(event.getPlayer() instanceof ServerPlayerEntity) {
 			ServerPlayerEntity player = (ServerPlayerEntity)event.getPlayer();
 			ExtendedCriteriaTriggers.PLAYER_BREAK_BLOCK_TRIGGER.trigger(player, event.getPos(), player.getItemInHand(player.getUsedItemHand()));
+		}
+	}
+
+	@SubscribeEvent
+	public static void handleLivingDamage$Extended(LivingDamageEvent event) {
+		if(ExtendedServerConfig.enableStaffServer.get() && event.getEntityLiving() instanceof ServerPlayerEntity) {
+			ServerPlayerEntity damagedPlayer = (ServerPlayerEntity) event.getEntityLiving();
+			PlayerEntity sourcePlayer = event.getSource().getEntity()!=null && event.getSource().getEntity() instanceof PlayerEntity ? (PlayerEntity)event.getSource().getEntity() : null;
+			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(damagedPlayer.getLevel(), damagedPlayer.blockPosition(), sourcePlayer, true, true, false)) {
+				event.setCanceled(true);
+				return;
+			}else if(ExtendedServerProtectionManager.isProtected(damagedPlayer.getLevel(), damagedPlayer.blockPosition(), sourcePlayer)) {
+				event.setCanceled(true);
+				return;
+			}
 		}
 	}
 
@@ -252,8 +267,7 @@ public class ExtendedWorldEventHandlers {
 			// Handle invasion kills
 			if(deadEntity.getPersistentData().hasUUID("lotr:invasion_id")||deadEntity.getPersistentData().contains("ExtInvasion")) {
 				//TODO remove old ID after a year or two from 1.11.0, by this point it should be out of use
-				UUID invasionId = deadEntity.getPersistentData().contains("lotr:invasion_id") ? 
-					event.getEntityLiving().getPersistentData().getUUID("lotr:invasion_id") : event.getEntityLiving().getPersistentData().getUUID("ExtInvasion");
+				UUID invasionId = deadEntity.getPersistentData().contains("lotr:invasion_id") ? event.getEntityLiving().getPersistentData().getUUID("lotr:invasion_id") : event.getEntityLiving().getPersistentData().getUUID("ExtInvasion");
 				ExtendedLevelData.serverInstance().getInvasionData().decrementEnemiesLeft(invasionId);
 				if (killerEntity instanceof ServerPlayerEntity) {
 					ExtendedLevelData.serverInstance().getInvasionData().trackRecentPlayerKill(invasionId, killerEntity.getUUID());
@@ -268,11 +282,11 @@ public class ExtendedWorldEventHandlers {
 					xpPoints = (settings != null && settings.getKillAlignmentBonus() > 0) ? settings.getKillAlignmentBonus() : 1;
 				} else {
 					if(deadEntity instanceof PigEntity ||
-						deadEntity instanceof ChickenEntity ||
-						deadEntity instanceof CowEntity ||
-						deadEntity instanceof SheepEntity ||
-						deadEntity instanceof ExtendedHorseBoarEntity ||
-						deadEntity instanceof ExtendedDuckEntity) {
+							deadEntity instanceof ChickenEntity ||
+							deadEntity instanceof CowEntity ||
+							deadEntity instanceof SheepEntity ||
+							deadEntity instanceof ExtendedHorseBoarEntity ||
+							deadEntity instanceof ExtendedDuckEntity) {
 						xpPoints = 0.25f;
 					}
 				}
@@ -299,7 +313,7 @@ public class ExtendedWorldEventHandlers {
 				// If not wandering, determine if it should respawn
 				MobEntity mob = (MobEntity) deadEntity;
 				if((mob.isPersistenceRequired() && (mob instanceof ExtendedIMerchantEntity || mob instanceof ExtendedICaptainEntity || mob instanceof ExtendedLoreEntity))
-					|| (mob.getPersistentData().contains("ExtendedRespawn") && mob.getPersistentData().getBoolean("ExtendedRespawn"))) {
+						|| (mob.getPersistentData().contains("ExtendedRespawn") && mob.getPersistentData().getBoolean("ExtendedRespawn"))) {
 					// Make entity respawner
 					ExtendedRespawnerEntity respawnerEntity = new ExtendedRespawnerEntity(mob.level);
 					//respawnerEntity.moveTo(npc.getX(), npc.getY()+(npc.getBbHeight()/2.0F), npc.getZ());
@@ -498,8 +512,7 @@ public class ExtendedWorldEventHandlers {
 	@SubscribeEvent
 	public static void onLivingAttacked$Extended(LivingAttackEvent event) {
 		if(ExtendedServerConfig.enableStaffServer.get() && event.getSource().getEntity() instanceof ServerPlayerEntity && event.getEntityLiving() instanceof ServerPlayerEntity) {
-			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), 
-				event.getEntityLiving().blockPosition(), ((ServerPlayerEntity)event.getSource().getEntity()), true, true, false)) {
+			if(ExtendedVanillaProtectionHandlers.isUnderSpawnProtection(((ServerPlayerEntity) event.getEntityLiving()).getLevel(), event.getEntityLiving().blockPosition(), ((ServerPlayerEntity)event.getSource().getEntity()), true, true, false)) {
 				event.setCanceled(true);
 				return;
 			}

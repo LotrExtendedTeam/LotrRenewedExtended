@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
@@ -42,7 +43,7 @@ public class ExtendedVanillaProtectionHandlers {
 					int j = MathHelper.abs(pPos.getZ() - blockpos.getZ());
 					int k = Math.max(i, j);
 					boolean isProtected = k <= ExtendedServerConfig.overworldSpawnProtectionRadius.get();
-					if(isProtected && shouldWarning && canSendWarning(pPlayer)) {
+					if(isProtected && shouldWarning && pPlayer!= null && canSendWarning(pPlayer)) {
 						pPlayer.sendMessage(new StringTextComponent("This land is under spawn protection").withStyle(TextFormatting.RED), Util.NIL_UUID);
 					}
 					return isProtected;
@@ -52,7 +53,7 @@ public class ExtendedVanillaProtectionHandlers {
 					return false;
 				} else if (ExtendedServerConfig.middleEarthSpawnProtectionRadius.get() <= 0) {
 					return false;
-				} else if (allowOps && playerList.isOp(pPlayer.getGameProfile())) {
+				} else if (allowOps && pPlayer!= null && playerList.isOp(pPlayer.getGameProfile())) {
 					return false;
 				}  else {
 					BlockPos blockpos = pLevel.getSharedSpawnPos();
@@ -63,7 +64,7 @@ public class ExtendedVanillaProtectionHandlers {
 					if(pLevel.getBlockState(pPos).getBlock() instanceof FactionCraftingTableBlock && blockCheckBypass) {
 						isProtected = false;
 					}
-					if(isProtected && shouldWarning && canSendWarning(pPlayer)) {
+					if(isProtected && shouldWarning && pPlayer!= null && canSendWarning(pPlayer)) {
 						pPlayer.sendMessage(new StringTextComponent("This land is under Middle Earth spawn protection").withStyle(TextFormatting.RED), Util.NIL_UUID);
 					}
 					return isProtected;
@@ -73,10 +74,7 @@ public class ExtendedVanillaProtectionHandlers {
 		return false;
 	}
 
-	private static boolean canSendWarning(@Nullable PlayerEntity player) {
-		if(player==null) {
-			return false;
-		}
+	private static boolean canSendWarning(@Nonnull PlayerEntity player) {
 	    long now = System.currentTimeMillis();
 	    UUID id = player.getUUID();
 
