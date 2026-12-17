@@ -3,6 +3,7 @@ package lotr.common.entity.npc.data;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.UUID;
 
 import javax.annotation.Nonnull;
 
@@ -20,7 +21,6 @@ import lotr.common.data.ExtendedLOTRPlayerData;
 import lotr.common.data.LOTRLevelData;
 import lotr.common.entity.npc.ExtendedINPCEntity;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
-import lotr.common.entity.npc.ExtendedIWanderingTraderEntity;
 import lotr.common.entity.npc.NPCEntity;
 import lotr.common.util.ExtendedTraderHelper;
 import lotr.common.util.representation.ExtendedTrade;
@@ -61,8 +61,9 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 	private boolean loadedData = false;
 	/**
 	 * Tick count used for item tick backs
-	 * */
+	 */
 	private int lastTickCooldownReduced = 0;
+	private List<UUID> escorts = new ArrayList<>();
 
 	public ExtendedNpcTraderInfoHolder(NPCEntity thisEntity) {
 		this.thisEntity = thisEntity;
@@ -85,14 +86,14 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 		// Get random list of trade pool items
 		List<ExtendedTraderPoolItem> randomElements = new ArrayList<>();
 		for (int i = 0; i < tradeCount; i++) {
-		    ExtendedTraderPoolItem chosen = WeightedRandom.getRandomItem(rand, profileTradePool);
-		    // Catch end of list
-		    if (chosen == null) {
-		    	ExtendedLog.warn("Profile: "+getProfile().getId() + " is trying to generate null pool items :(");
-		    	break;
-		    }
-		    randomElements.add(chosen);
-		    profileTradePool.remove(chosen);
+			ExtendedTraderPoolItem chosen = WeightedRandom.getRandomItem(rand, profileTradePool);
+			// Catch end of list
+			if (chosen == null) {
+				ExtendedLog.warn("Profile: "+getProfile().getId() + " is trying to generate null pool items :(");
+				break;
+			}
+			randomElements.add(chosen);
+			profileTradePool.remove(chosen);
 		}
 		// Generate a random price for each entry
 		randomElements.forEach(entry -> {
@@ -133,17 +134,18 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 		return null;
 	}
 
+	@Deprecated // TODO re-write container handling
 	public Inventory getDisplayInventory() {
 		Inventory result = new Inventory(18);
 
-		int max = Math.min(getBuys().size(), 9);
+		int max = Math.min(getSells().size(), 9);
 		for (int i = 0; i < max; i++) {
-			result.setItem(i, getBuys().get(i).getStack());
+			result.setItem(i, getSells().get(i).getStack());
 		}
 
-		max = Math.min(getSells().size(), 9);
+		max = Math.min(getBuys().size(), 9);
 		for (int i = 0; i < max; i++) {
-			result.setItem(9 + i, getSells().get(i).getStack());
+			result.setItem(9 + i, getBuys().get(i).getStack());
 		}
 
 		return result;
@@ -258,30 +260,40 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 			}
 			// Handle trade pool ticks
 			// every 1 minute allow one more trade in both buys and sells to be done again
-	        // TODO: Add support for different trades to tick back at different rates - e.g. a rare powerful sword should take
-	        //  20-30 minutes to become available again whereas selling another individual pipe-weed might be just a few seconds
-	        if (lastTickCooldownReduced >= 1200) {
-	            for (ExtendedTrade trade : getSells()) {
-	            	if(trade.shouldTradePersist() && (trade.getQuantityLeft() < trade.getOriginalQuantity())) {
-	            		trade.incrementQuantityLeft();
-	            	}
-	            }
+			// TODO: Add support for different trades to tick back at different rates - e.g. a rare powerful sword should take
+			//  20-30 minutes to become available again whereas selling another individual pipe-weed might be just a few seconds
+			if (lastTickCooldownReduced >= 1200) {
+				for (ExtendedTrade trade : getSells()) {
+					if(trade.shouldTradePersist() && (trade.getQuantityLeft() < trade.getOriginalQuantity())) {
+						trade.incrementQuantityLeft();
+					}
+				}
 
-	            for (ExtendedTrade trade : getBuys()) {
-	                if (trade.shouldTradePersist() && (trade.getQuantityLeft() < trade.getOriginalQuantity())) {
-	                	trade.incrementQuantityLeft();
-	                }
-	            }
-	            lastTickCooldownReduced = 0;
-	            markDirty();
-	        } else {
-	        	lastTickCooldownReduced+=1;
-	        }
+				for (ExtendedTrade trade : getBuys()) {
+					if (trade.shouldTradePersist() && (trade.getQuantityLeft() < trade.getOriginalQuantity())) {
+						trade.incrementQuantityLeft();
+					}
+				}
+				lastTickCooldownReduced = 0;
+				markDirty();
+			} else {
+				lastTickCooldownReduced+=1;
+			}
 			// Re-send data if changed
 			if (resendData) {
 				sendDataToAllBeings();
 				resendData = false;
 			}
+			// Release trader player lock if player is offline (check every 5 seconds for performance)
+			if (thisEntity.tickCount % 100==0) {
+				if (((ExtendedIMerchantEntity)thisEntity).getPlayerInteractingWith().isPresent()) {
+					UUID uuid = ((ExtendedIMerchantEntity)thisEntity).getPlayerInteractingWith().get();
+					if (thisEntity.level.getPlayerByUUID(uuid) == null) {
+						((ExtendedIMerchantEntity)thisEntity).setPlayerInteractingWith(null);
+					}
+				}
+			}
+
 			tickWanderingTrader(thisEntity);
 		}
 	}
@@ -326,6 +338,7 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 				itemsSoldByTrader = sells;
 				loadedData=true;
 			}
+			loadEscortUUIDs(holder);
 		}else {
 			loadedData=false;
 		}
@@ -333,6 +346,10 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 		if(nbt.contains("isWanderingTrader") || nbt.contains("IsWanderingTrader")) {
 			isWanderingTrader = nbt.getBoolean("IsWanderingTrader");
 			wanderingTraderAliveTime = nbt.getInt("WanderingTraderTimeLeft");
+		}
+		// Handle pre-1.11.0 wandering trader escort data
+		if(nbt.contains("escorts")) {
+			loadEscortUUIDs(nbt);
 		}
 	}
 
@@ -354,6 +371,7 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 			holder.putInt("CurrentTraderLockTicksAmount", currentTraderLockTicksAmount);
 			saveAllTrades(ExtendedTradeType.BUY_FROM_PLAYER, getBuys(), holder);
 			saveAllTrades(ExtendedTradeType.SELL_TO_PLAYER, getSells(), holder);
+			saveWanderingTraderEscortUUIDs(nbt);
 			nbt.put("TraderInfo", holder);
 		} catch (NullPointerException e) {
 			// The only place a NPE can come from is saving the trader pools when they don't exist.
@@ -453,7 +471,7 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 	 * @return True if should handle NPC as wandering.
 	 * */
 	public boolean isTraderCurrentlyWandering() {
-		return isWanderingTrader;
+		return this.thisEntity instanceof ExtendedIMerchantEntity && isWanderingTrader;
 	}
 
 	/**
@@ -476,7 +494,7 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 		if (isTraderCurrentlyWandering()) {
 			if (wanderingTraderAliveTime < 1) {
 				// notify players the traveling trader has departed
-				Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(((ExtendedIWanderingTraderEntity) npc).getFactionColor()));
+				Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(npc.getFaction().getColor()));
 				for (PlayerEntity player : npc.level.players()) {
 					if(((ExtendedLOTRPlayerData)LOTRLevelData.serverInstance().getData(player)).getExtendedMiscData().doHighContrastMessages()) {
 						player.sendMessage(new TranslationTextComponent("chat.wandering_trader.left_the_area", npc.getName().copy().withStyle(npcNameStyle)), Util.NIL_UUID);
@@ -485,36 +503,71 @@ public class ExtendedNpcTraderInfoHolder implements ExtendedNpcDataInterface {
 					}
 				}
 
-                npc.remove();
+				npc.remove();
 
-                if (((ExtendedIWanderingTraderEntity)npc).getEscortUUIDs() != null && !((ExtendedIWanderingTraderEntity)npc).getEscortUUIDs().isEmpty()) {
-                    AxisAlignedBB initial = new AxisAlignedBB(npc.getX(), npc.getY(), npc.getZ(),
-                            npc.getX() + 1, npc.getY() + 1, npc.getZ() + 1);
-                    List<NPCEntity> potentialEscorts = npc.level.getEntitiesOfClass(NPCEntity.class, initial.inflate(256));
+				if (!getEscortUUIDs().isEmpty()) {
+					List<NPCEntity> potentialEscorts = npc.level.getEntitiesOfClass(NPCEntity.class, new AxisAlignedBB(npc.blockPosition()).inflate(256));
+					for (NPCEntity entity : potentialEscorts) {
+						if (getEscortUUIDs().contains(entity.getUUID())) {
+							entity.remove();
+						}
+					}
+				}
 
-                    for (NPCEntity entity : potentialEscorts) {
-                        if (((ExtendedIWanderingTraderEntity)npc).getEscortUUIDs().contains(entity.getUUID())) {
-                            entity.remove();
-                        }
-                    }
-                }
+			} else {
+				wanderingTraderAliveTime-=1;
+				// warn players nearby at 4 minutes left
+				if (wanderingTraderAliveTime == 2400) {
+					List<PlayerEntity> playersInRange = npc.level.getEntitiesOfClass(PlayerEntity.class, new AxisAlignedBB(npc.blockPosition()).inflate(128));
+					Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(npc.getFaction().getColor()));
+					for (PlayerEntity player : playersInRange) {
+						if(((ExtendedLOTRPlayerData)LOTRLevelData.serverInstance().getData(player)).getExtendedMiscData().doHighContrastMessages()) {
+							player.sendMessage(new TranslationTextComponent(((ExtendedIMerchantEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(npcNameStyle), player.getName()), Util.NIL_UUID);
+						}else {
+							player.sendMessage(new TranslationTextComponent(((ExtendedIMerchantEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(TextFormatting.YELLOW), player.getName()), Util.NIL_UUID);
+						}
+					}
+				}
+			}
+		}
+	}
 
-            } else {
-            	wanderingTraderAliveTime-=1;
-                // warn players nearby at 4 minutes left
-                if (wanderingTraderAliveTime == 2400) {
-                    AxisAlignedBB initial = new AxisAlignedBB(npc.getX(), npc.getY(), npc.getZ(), npc.getX() + 1, npc.getY() + 1, npc.getZ() + 1);
-                    List<PlayerEntity> playersInRange = npc.level.getEntitiesOfClass(PlayerEntity.class, initial.inflate(80));
-                    Style npcNameStyle = Style.EMPTY.withColor(Color.fromRgb(((ExtendedIWanderingTraderEntity) npc).getFactionColor()));
-                    for (PlayerEntity player : playersInRange) {
-                    	if(((ExtendedLOTRPlayerData)LOTRLevelData.serverInstance().getData(player)).getExtendedMiscData().doHighContrastMessages()) {
-    						player.sendMessage(new TranslationTextComponent(((ExtendedIWanderingTraderEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(npcNameStyle), player.getName()), Util.NIL_UUID);
-    					}else {
-    						player.sendMessage(new TranslationTextComponent(((ExtendedIWanderingTraderEntity)npc).getDepartureLine(), npc.getName().copy().withStyle(TextFormatting.YELLOW), player.getName()), Util.NIL_UUID);
-    					}
-                    }
-                }
-            }
-        }
-    }
+	public List<UUID> getEscortUUIDs() {
+		return this.escorts;
+	}
+
+	public void addEscort(UUID uuid) {
+		this.escorts.add(uuid);
+	}
+
+	public void saveWanderingTraderEscortUUIDs(CompoundNBT tag) {
+		ListNBT listnbt = new ListNBT();
+		for(UUID escort : escorts) {
+			CompoundNBT compoundnbt = new CompoundNBT();
+			compoundnbt.putString("UUID", escort.toString());
+			listnbt.add(compoundnbt);
+		}
+		tag.put("escorts", listnbt);
+	}
+
+	public void loadEscortUUIDs(CompoundNBT tag) {
+		escorts.clear();
+		ListNBT listnbt = tag.getList("escorts", 10);
+		if(listnbt.isEmpty()) {
+			return;
+		}
+		for(int i = 0; i < listnbt.size(); ++i) {
+			CompoundNBT compoundnbt = listnbt.getCompound(i);
+			String strUUID = compoundnbt.getString("UUID");
+			UUID uuid = null;
+			try {
+				uuid = UUID.fromString(strUUID);
+			} catch (Exception ex) {
+				ExtendedLog.error(strUUID + " could not be parsed as a UUID - ignoring");
+				continue;
+			}
+			escorts.add(uuid);
+		}
+	}
+
 }

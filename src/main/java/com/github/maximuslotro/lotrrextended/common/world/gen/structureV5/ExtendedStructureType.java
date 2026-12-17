@@ -6,6 +6,7 @@ package com.github.maximuslotro.lotrrextended.common.world.gen.structureV5;
  * Each constant corresponds to a specific thematic or regional structure category.
  */
 public enum ExtendedStructureType {
+	ANY,
 	/** Ranger-themed structures. */
 	RANGER,
 	/** Ranger-themed structures. */

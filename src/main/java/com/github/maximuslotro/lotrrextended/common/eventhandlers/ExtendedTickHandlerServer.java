@@ -1,6 +1,7 @@
 package com.github.maximuslotro.lotrrextended.common.eventhandlers;
 
 import com.github.maximuslotro.lotrrextended.common.data.ExtendedLevelData;
+import com.github.maximuslotro.lotrrextended.common.utils.world.ExtendedChunkDeleteManager;
 
 import lotr.common.init.LOTRDimensions;
 import net.minecraft.world.World;
@@ -10,11 +11,17 @@ import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.fml.event.server.FMLServerAboutToStartEvent;
 
 public class ExtendedTickHandlerServer {
 
 	public ExtendedTickHandlerServer() {
 		MinecraftForge.EVENT_BUS.register(this);
+	}
+
+	@SubscribeEvent
+	public void onServerAboutToStart$Extended(FMLServerAboutToStartEvent event) {
+		ExtendedChunkDeleteManager.onWorldStart(event.getServer());
 	}
 
 	@SubscribeEvent

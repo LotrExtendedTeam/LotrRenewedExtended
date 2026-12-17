@@ -163,8 +163,8 @@ public class ExtendedCrucibleRecipiesGenerator extends ExtendedCraftingHelper {
 		makeCrucibleRecipe(consumer, LOTRItems.GOLD_BARS, ()->Items.GOLD_NUGGET, 3);
 		makeCrucibleRecipe(consumer, LOTRItems.SILVER_BARS, LOTRItems.SILVER_NUGGET, 3);
 		makeCrucibleRecipe(consumer, LOTRItems.ORC_BARS, ExtendedItems.ORC_STEEL_NUGGET, 3);
-		//makeCrucibleRecipe(consumer, LOTRItems.BLUE_DWARVEN_BARS, ExtendedItems.DWARVEN_STEEL_NUGGET, 3);
-		//makeCrucibleRecipe(consumer, LOTRItems.DWARVEN_BARS, ExtendedItems.DWARVEN_STEEL_NUGGET, 3);
+		makeCrucibleRecipe(consumer, LOTRItems.BLUE_DWARVEN_BARS, ExtendedItems.DWARVEN_STEEL_NUGGET, 3);
+		makeCrucibleRecipe(consumer, LOTRItems.DWARVEN_BARS, ExtendedItems.DWARVEN_STEEL_NUGGET, 3);
 
 		makeCrucibleRecipe(consumer, LOTRItems.GOLD_RING, ()->Items.GOLD_NUGGET, 8);
 		makeCrucibleRecipe(consumer, LOTRItems.MITHRIL_RING, LOTRItems.MITHRIL_NUGGET, 8);
@@ -415,23 +415,33 @@ public class ExtendedCrucibleRecipiesGenerator extends ExtendedCraftingHelper {
 
 	private void buildExtendedRecipes(Consumer<IFinishedRecipe> consumer) {
 		makeCrucibleRecipe(consumer, ExtendedItems.SKULL_GOBLET, LOTRItems.TIN_INGOT);
-		makeCrucibleRecipe(consumer, ExtendedItems.BRANDING_IRON, ()->Items.IRON_INGOT, 2);
-
 		makeCrucibleRecipe(consumer, ExtendedItems.CONQUEST_TABLE, LOTRItems.BRONZE_INGOT, 3);
+		makeCrucibleRecipe(consumer, ExtendedItems.CRUCIBLE, ()->Items.IRON_INGOT, 3);
+		makeCrucibleRecipe(consumer, ExtendedItems.STONE_GRINDER, ()->Items.IRON_INGOT, 3);
 		makeCrucibleRecipe(consumer, ExtendedItems.NUMENOREAN_BARS, ()->Items.IRON_NUGGET, 3);
 		makeCrucibleRecipe(consumer, ExtendedItems.GOLDEN_TAURETHRIM_BRICK, ()->Items.GOLD_INGOT);
 		makeCrucibleRecipe(consumer, ExtendedItems.GOLDEN_TAURETHRIM_PILLAR, ()->Items.GOLD_INGOT);
 		makeCrucibleRecipe(consumer, ExtendedItems.HIGH_ELVEN_CHAIN, LOTRItems.SILVER_INGOT, 1, LOTRItems.SILVER_NUGGET, 2);
 		makeCrucibleRecipe(consumer, ExtendedItems.ORC_CHAIN, LOTRItems.ORC_STEEL_INGOT, 1, ExtendedItems.ORC_STEEL_NUGGET, 2);
-		makeCrucibleRecipe(consumer, ExtendedItems.ORC_CHANDELIER, LOTRItems.ORC_STEEL_INGOT);
 		makeCrucibleRecipe(consumer, ExtendedItems.ORC_STEEL_DOOR, LOTRItems.ORC_STEEL_INGOT, 2);
 		makeCrucibleRecipe(consumer, ExtendedItems.ORC_STEEL_TRAPDOOR, LOTRItems.ORC_STEEL_INGOT, 2);
-
+		// Lanterns + Chandeliers 
+		makeCrucibleRecipe(consumer, ExtendedItems.MORGUL_BRAZIER, ExtendedItems.ORC_STEEL_NUGGET, 8);
+		makeCrucibleRecipe(consumer, ExtendedItems.HIGH_ELVEN_LANTERN, LOTRItems.SILVER_NUGGET, 8);
+		makeCrucibleRecipe(consumer, ExtendedItems.NUMENOREAN_LANTERN, ()->Items.IRON_NUGGET, 7);
+		makeCrucibleRecipe(consumer, ExtendedItems.BLUE_DWARVEN_CHANDELIER, ExtendedItems.DWARVEN_STEEL_NUGGET, 5);
+		makeCrucibleRecipe(consumer, ExtendedItems.DWARVEN_CHANDELIER, ExtendedItems.DWARVEN_STEEL_NUGGET, 5);
+		makeCrucibleRecipe(consumer, ExtendedItems.URUK_CHANDELIER, ExtendedItems.URUK_STEEL_NUGGET, 5);
+		makeCrucibleRecipe(consumer, ExtendedItems.MORGUL_CHANDELIER, ExtendedItems.MORGUL_STEEL_NUGGET, 5);
+		makeCrucibleRecipe(consumer, ExtendedItems.ORC_CHANDELIER, ExtendedItems.ORC_STEEL_NUGGET, 5);
+		// Birdcages
 		makeCrucibleRecipe(consumer, ExtendedItems.BRONZE_BIRDCAGE, LOTRItems.BRONZE_INGOT, 4, LOTRItems.BRONZE_NUGGET, 6);
 		makeCrucibleRecipe(consumer, ExtendedItems.IRON_BIRDCAGE, ()->Items.IRON_INGOT, 4, ()->Items.IRON_NUGGET, 6);
 		makeCrucibleRecipe(consumer, ExtendedItems.SILVER_BIRDCAGE, LOTRItems.SILVER_INGOT, 4, LOTRItems.SILVER_NUGGET, 6);
 		makeCrucibleRecipe(consumer, ExtendedItems.GOLDEN_BIRDCAGE, ()->Items.GOLD_INGOT, 4, ()->Items.GOLD_NUGGET, 6);
 		makeCrucibleRecipe(consumer, ExtendedItems.MITHRIL_BIRDCAGE, LOTRItems.MITHRIL_INGOT, 4, LOTRItems.MITHRIL_NUGGET, 6);
+		// Items
+		makeCrucibleRecipe(consumer, ExtendedItems.BRANDING_IRON, ()->Items.IRON_INGOT, 2);
 
 		makeCrucibleRecipe(consumer, ExtendedItems.BRONZE_THROWABLE_AXE, LOTRItems.BRONZE_INGOT, 2);
 		makeCrucibleRecipe(consumer, ExtendedItems.IRON_THROWABLE_AXE, ()->Items.IRON_INGOT, 2);

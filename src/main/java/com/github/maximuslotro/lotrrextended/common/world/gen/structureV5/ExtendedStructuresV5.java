@@ -103,6 +103,8 @@ public class ExtendedStructuresV5 {
 
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> IRON_HILLS_MINE = STRUCTURE_REGISTRY.register("iron_hills_mine", () -> new ExtendedCheckAreaChunkStructure(ExtendedStructureType.IRON_HILLS));
 
+	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> CAPTAIN_TOWERS = STRUCTURE_REGISTRY.register("captain_tower", () -> new ExtendedCheckAreaChunkStructure(ExtendedStructureType.ANY));
+
 	/**
 	 * Initializes and registers all custom structures with their generation parameters.
 	 * <p>
@@ -159,6 +161,7 @@ public class ExtendedStructuresV5 {
 		register(DUNLAND_HILLFORT.get(), true,         40, 15, 3759009);
 		register(DUNLAND_VILLAGE.get(), true,          30, 10, 79907);
 		register(IRON_HILLS_MINE.get(), false,         30, 15, 984898);
+		register(CAPTAIN_TOWERS.get(), false,          80, 30, 598385890);
 	}
 
 	/**

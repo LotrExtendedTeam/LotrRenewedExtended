@@ -43,7 +43,7 @@ public class ExtendedCStopInteractingWithInteractablePacket {
             }
 
             ExtendedIMerchantEntity interactable = (ExtendedIMerchantEntity) entity;
-            interactable.removePlayerFromInteracting(context.get().getSender());
+            interactable.setPlayerInteractingWith(null);
         }
         context.get().setPacketHandled(true);
     }

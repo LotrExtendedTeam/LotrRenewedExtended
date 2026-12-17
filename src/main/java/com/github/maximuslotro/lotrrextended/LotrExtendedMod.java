@@ -1,5 +1,6 @@
 package com.github.maximuslotro.lotrrextended;
 
+import com.github.maximuslotro.lotrextended.api.registries.ExtendedCoinRegistry;
 import com.github.maximuslotro.lotrrextended.client.ExtendedClientProxy;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedDeferredComposterInjector;
@@ -146,6 +147,9 @@ public class LotrExtendedMod{
 			ExtendedConfiguredStructuresV5.registerConfiguredStructures();
 			ExtendedDeferredComposterInjector.registerCompostables();
 			ExtendedFeatures.init();
+			ExtendedCoinRegistry.register(ExtendedItems.SILVER_COIN_ONE.get());
+			ExtendedCoinRegistry.register(ExtendedItems.SILVER_COIN_TEN.get());
+			ExtendedCoinRegistry.register(ExtendedItems.SILVER_COIN_HUNDRED.get());
 		});
 	}
 

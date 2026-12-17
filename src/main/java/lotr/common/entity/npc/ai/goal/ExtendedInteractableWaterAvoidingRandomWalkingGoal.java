@@ -16,7 +16,7 @@ public class ExtendedInteractableWaterAvoidingRandomWalkingGoal extends WaterAvo
 
     @Override
 	public boolean canUse() {
-        if (!interactableEntity.isInteractingWithPlayer()) {
+        if (!interactableEntity.getPlayerInteractingWith().isPresent()) {
             return super.canUse();
         } else {
             return false;
@@ -25,7 +25,7 @@ public class ExtendedInteractableWaterAvoidingRandomWalkingGoal extends WaterAvo
 
     @Override
 	public boolean canContinueToUse() {
-        if (!interactableEntity.isInteractingWithPlayer()) {
+        if (!interactableEntity.getPlayerInteractingWith().isPresent()) {
             return super.canContinueToUse();
         } else {
             return false;

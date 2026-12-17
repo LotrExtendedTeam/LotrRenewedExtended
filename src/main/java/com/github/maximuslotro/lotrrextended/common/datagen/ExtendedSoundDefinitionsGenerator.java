@@ -3,7 +3,6 @@ package com.github.maximuslotro.lotrrextended.common.datagen;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedSounds;
 
 import net.minecraft.data.DataGenerator;
@@ -16,151 +15,162 @@ import net.minecraftforge.common.data.SoundDefinitionsProvider;
 import net.minecraftforge.fml.RegistryObject;
 
 public class ExtendedSoundDefinitionsGenerator extends SoundDefinitionsProvider{
+	private final String superModId;
 
 	protected ExtendedSoundDefinitionsGenerator(DataGenerator generator, String modId, ExistingFileHelper helper) {
 		super(generator, modId, helper);
+		this.superModId = modId;
 	}
 
 	@Override
 	public void registerSounds() {
-		add(ExtendedSounds.HORN_BLOW, createMultipleSameWeight(ExtendedSounds.HORN_BLOW, 2, 0.4F, 0.5F, true, LotrExtendedMod.MODID+":item/horns/short"));
+		registerSound(ExtendedSounds.HORN_BLOW, spec().path("item/horns/short").variants(2).volume(0.4F).pitch(0.5F).subtitle("Horn blows"));
+		registerSound(ExtendedSounds.TRADE, spec().variants(4).subtitle("Coins jingle"));
 
-		add(ExtendedSounds.TRADE, createMultipleSameWeight(ExtendedSounds.TRADE, 4, true));
+		registerSound(ExtendedSounds.DUCK_AMBIANT, spec().variants(4).subtitle("Duck quacks"));
+		registerSound(ExtendedSounds.DUCK_HURT, spec().subtitle("Duck hurts"));
+		registerSound(ExtendedSounds.DUCK_DEATH, spec().subtitle("Duck dies"));
+		registerSound(ExtendedSounds.DUCK_STEP, spec().variants(3).subtitleKey("subtitles.block.generic.footsteps"));
+		registerSound(ExtendedSounds.DUCK_EGG, spec().path(new ResourceLocation("mob/chicken/plop")).subtitle("Duck plops").setVanillaHandeling());
 
-		add(ExtendedSounds.DUCK_AMBIANT, createMultipleSameWeight(ExtendedSounds.DUCK_AMBIANT, 4, true));
-		add(ExtendedSounds.DUCK_HURT, createMultipleSameWeight(ExtendedSounds.DUCK_HURT, 1, true));
-		add(ExtendedSounds.DUCK_DEATH, createMultipleSameWeight(ExtendedSounds.DUCK_DEATH, 1, true));
-		add(ExtendedSounds.DUCK_STEP, createMultipleSameWeight(ExtendedSounds.DUCK_STEP, 3, LotrExtendedMod.MODID+":entity/duck/step", "subtitles.block.generic.footsteps"));
-		add(ExtendedSounds.DUCK_EGG, createCustomPathSound(ExtendedSounds.DUCK_EGG, new ResourceLocation("mob/chicken/plop")));
+		registerSound(ExtendedSounds.BASKET_OPEN, spec().subtitle("Reed basket opens"));
+		registerSound(ExtendedSounds.BASKET_CLOSE, spec().subtitle("Reed basket closes"));
+		registerSound(ExtendedSounds.STONE_CHEST_OPEN, spec().subtitle("Stone chest opens"));
+		registerSound(ExtendedSounds.STONE_CHEST_CLOSE, spec().subtitle("Stone chest closes"));
+		registerSound(ExtendedSounds.CHEESE_SLICE, spec().subtitle("Cheese Wheel sliced"));
+		registerSound(ExtendedSounds.MILLSTONE_GRINDING, spec().variants(2).attenuationDistance(8).subtitle("Stone Grinder grinds"));
 
-		add(ExtendedSounds.BASKET_OPEN, createMultipleSameWeight(ExtendedSounds.BASKET_OPEN, 1, true));
-		add(ExtendedSounds.BASKET_CLOSE, createMultipleSameWeight(ExtendedSounds.BASKET_CLOSE, 1, true));
+		registerSound(ExtendedSounds.MOSS_BROKEN, spec().path("block/moss/place").variants(5).volume(0.93F).pitch(0.8F).attenuationDistance(16).subtitleKey("subtitles.block.generic.break"));
+		registerSound(ExtendedSounds.MOSS_PLACED, spec().variants(5).volume(0.93F).pitch(0.8F).attenuationDistance(16).subtitleKey("subtitles.block.generic.place"));
+		registerSound(ExtendedSounds.MOSS_HIT, spec().path("block/moss/step").variants(6).volume(0.25F).pitch(0.25F).attenuationDistance(16).subtitleKey("subtitles.block.generic.hit"));
+		registerSound(ExtendedSounds.MOSS_FALL, spec().path("block/moss/step").variants(6).volume(0.5F).pitch(0.5F).attenuationDistance(16));
+		registerSound(ExtendedSounds.MOSS_STEP, spec().variants(6).volume(0.15F).pitch(1.0F).attenuationDistance(16).subtitleKey("subtitles.block.generic.footsteps"));
 
-		add(ExtendedSounds.STONE_CHEST_OPEN, createMultipleSameWeight(ExtendedSounds.STONE_CHEST_OPEN, 1, true));
-		add(ExtendedSounds.STONE_CHEST_CLOSE, createMultipleSameWeight(ExtendedSounds.STONE_CHEST_CLOSE, 1, true));
+		registerSound(ExtendedSounds.WIGHT_AMBIENCE, spec().variants(4).subtitle("Creepy noises"));
+		registerSound(ExtendedSounds.WIGHT_SPAWN, spec().variants(2).subtitle("Wight spawns"));
+		registerSound(ExtendedSounds.WIGHT_DEATH, spec().variants(3).subtitle("Wight death"));
 
-		add(ExtendedSounds.CHEESE_SLICE, createMultipleSameWeight(ExtendedSounds.CHEESE_SLICE, 1, true));
+		registerSound(ExtendedSounds.ROPE_BROKEN, spec().variants(2).subtitleKey("subtitles.block.generic.break"));
+		registerSound(ExtendedSounds.ROPE_PLACED, spec().variants(1).subtitleKey("subtitles.block.generic.place"));
+		registerSound(ExtendedSounds.ROPE_STEP, spec().variants(2).subtitleKey("subtitles.block.generic.footsteps"));
 
-		add(ExtendedSounds.MILLSTONE_GRINDING, createMultipleSameWeight(ExtendedSounds.MILLSTONE_GRINDING, 2, 8));
+		registerSound(ExtendedSounds.CONQUEST_TABLE_OPEN, spec());
+		registerSound(ExtendedSounds.POT_FILLED, spec().variants(2));
 
-		add(ExtendedSounds.MOSS_BROKEN, createFull("block/moss/place", 5, 0.93f, 0.8f, 16, "subtitles.block.generic.break"));
-		add(ExtendedSounds.MOSS_PLACED, createFull("block/moss/place", 5, 0.93f, 0.8f, 16, "subtitles.block.generic.place"));
-		add(ExtendedSounds.MOSS_HIT, createFull("block/moss/step", 6, 0.25f, 0.25f, 16, "subtitles.block.generic.hit"));
-		add(ExtendedSounds.MOSS_FALL, createFull("block/moss/step", 6, 0.5f, 0.5f, 16, null));
-		add(ExtendedSounds.MOSS_STEP, createFull("block/moss/step", 6, 0.15f, 1.0f, 16, "subtitles.block.generic.footsteps"));
+		registerSound(ExtendedSounds.BOAR_AMBIENT, spec().variants(4).subtitle("Boar snorts"));
+		registerSound(ExtendedSounds.BOAR_ANGRY, spec().subtitle("Boar huffs"));
+		registerSound(ExtendedSounds.BOAR_ARMOR, spec().path(new ResourceLocation("mob/horse/armor")).subtitle("Boar armor equips").setVanillaHandeling());
+		registerSound(ExtendedSounds.BOAR_DEATH, spec().variants(3).subtitle("Boar dies"));
+		registerSound(ExtendedSounds.BOAR_EAT, spec().variants(3).subtitle("Boar eats"));
+		registerSound(ExtendedSounds.BOAR_HURT, spec().subtitle("Boar hurts"));
+		registerSound(ExtendedSounds.BOAR_JUMPS, spec().path(new ResourceLocation("mob/horse/jump")).subtitle("Boar jumps").setVanillaHandeling());
+		registerSound(ExtendedSounds.BOAR_STEP, spec().variants(4).subtitleKey("subtitles.block.generic.footsteps"));
+		registerSound(ExtendedSounds.BOAR_SADDLE, spec().path(new ResourceLocation("mob/horse/leather")).subtitleKey("subtitles.entity.horse.saddle").setVanillaHandeling());
 
-		add(ExtendedSounds.WIGHT_AMBIENCE, createMultipleSameWeight(ExtendedSounds.WIGHT_AMBIENCE, 4, true));
-		add(ExtendedSounds.WIGHT_SPAWN, createMultipleSameWeight(ExtendedSounds.WIGHT_SPAWN, 2, true));
-		add(ExtendedSounds.WIGHT_DEATH, createMultipleSameWeight(ExtendedSounds.WIGHT_DEATH, 3, true));
+		registerSound(ExtendedSounds.HEDGEHOG_AMBIENT, spec().path("entity/hedgehog/sniff").variants(3).subtitle("Hedgehog sniffs"));
+		registerSound(ExtendedSounds.HEDGEHOG_DEATH, spec().variants(2).subtitle("Hedgehog dies"));
+		// registerSound(ExtendedSounds.HEDGEHOG_EAT, spec().variants(3).subtitle("Hedgehog eats"));
+		registerSound(ExtendedSounds.HEDGEHOG_HURT, spec().variants(4).subtitle("Hedgehog hurts"));
 
-		add(ExtendedSounds.ROPE_BROKEN, createCustomSub("block/rope/break", 2, "subtitles.block.generic.break"));
-		add(ExtendedSounds.ROPE_PLACED, createCustomSub("block/rope/place", 1, "subtitles.block.generic.place"));
-		add(ExtendedSounds.ROPE_STEP, createCustomSub("block/rope/step", 2, "subtitles.block.generic.footsteps"));
-
-		add(ExtendedSounds.CONQUEST_TABLE_OPEN, createMultipleSameWeight(ExtendedSounds.CONQUEST_TABLE_OPEN, 1, false));
-
-		add(ExtendedSounds.POT_FILLED, createMultipleSameWeight(ExtendedSounds.POT_FILLED, 2, false));
-
-		add(ExtendedSounds.BOAR_AMBIENT, createMultipleSameWeight(ExtendedSounds.BOAR_AMBIENT, 4, true));
-		add(ExtendedSounds.BOAR_ANGRY, createMultipleSameWeight(ExtendedSounds.BOAR_ANGRY, 1, true));
-		add(ExtendedSounds.BOAR_ARMOR, createCustomPathSound(ExtendedSounds.BOAR_ARMOR, new ResourceLocation("mob/horse/armor")));
-		add(ExtendedSounds.BOAR_DEATH, createMultipleSameWeight(ExtendedSounds.BOAR_DEATH, 3, true));
-		add(ExtendedSounds.BOAR_EAT, createMultipleSameWeight(ExtendedSounds.BOAR_EAT, 3, true, LotrExtendedMod.MODID+":entity/boar/chew"));
-		add(ExtendedSounds.BOAR_HURT, createMultipleSameWeight(ExtendedSounds.BOAR_HURT, 1, true));
-		add(ExtendedSounds.BOAR_JUMPS, createCustomPathSound(ExtendedSounds.BOAR_JUMPS, new ResourceLocation("mob/horse/jump")));
-		add(ExtendedSounds.BOAR_STEP, createMultipleSameWeight(ExtendedSounds.BOAR_STEP, 4, LotrExtendedMod.MODID+":entity/boar/step", "subtitles.block.generic.footsteps"));
-		add(ExtendedSounds.BOAR_SADDLE, createCustomPathSound(ExtendedSounds.BOAR_SADDLE, new ResourceLocation("mob/horse/leather"), "subtitles.entity.horse.saddle"));
-		
-		add(ExtendedSounds.HEDGEHOG_AMBIENT, createMultipleSameWeight(ExtendedSounds.HEDGEHOG_AMBIENT, 3, true, LotrExtendedMod.MODID+":entity/hedgehog/sniff"));
-		add(ExtendedSounds.HEDGEHOG_DEATH, createMultipleSameWeight(ExtendedSounds.HEDGEHOG_DEATH, 2, true));
-		//add(ExtendedSounds.HEDGEHOG_EAT, createMultipleSameWeight(ExtendedSounds.HEDGEHOG_EAT, 3, true));
-		add(ExtendedSounds.HEDGEHOG_HURT, createMultipleSameWeight(ExtendedSounds.HEDGEHOG_HURT, 4, true));
+		registerSound(ExtendedSounds.MATCH_USE, spec().path(new ResourceLocation("fire/ignite")).subtitle("Match Strikes").setVanillaHandeling());
 	}
 
-	public static SoundDefinition createSimple(RegistryObject<SoundEvent> sound) {
-		return definition().subtitle("subtitles."+LotrExtendedMod.MODID+"."+sound.get().getRegistryName().getPath())
-		  .with(sound(new ResourceLocation(LotrExtendedMod.MODID, sound.get().getRegistryName().getPath().replace('.', '/'))));
-	}
+	private void registerSound(RegistryObject<SoundEvent> soundObj, SoundSpec spec) {
+		String eventPath = soundObj.getId().getPath();
+		ResourceLocation targetSoundFile = spec.soundPath != null ? spec.soundPath : new ResourceLocation(superModId, eventPath.replace('.', '/'));
 
-	public static SoundDefinition createCustomPathSound(RegistryObject<SoundEvent> sound, ResourceLocation location) {
-		return definition().subtitle("subtitles."+LotrExtendedMod.MODID+"."+sound.get().getRegistryName().getPath()).with(sound(location));
-	}
-
-	public static SoundDefinition createCustomPathSound(RegistryObject<SoundEvent> sound, ResourceLocation location, String subSound) {
-		return definition().subtitle(subSound).with(sound(location));
-	}
-
-	public static SoundDefinition createMultipleSameWeight(RegistryObject<SoundEvent> sound, int variants, boolean useSub) {
 		List<Sound> sounds = new ArrayList<>();
-		for(int i=0; i<variants; i++) {
-			sounds.add(sound(new ResourceLocation(LotrExtendedMod.MODID, sound.get().getRegistryName().getPath().replace('.', '/')+(i + 1))));
-		}if(useSub) {
-			return definition().subtitle("subtitles."+LotrExtendedMod.MODID+"."+sound.get().getRegistryName().getPath()).with(sounds.toArray(new Sound[0]));
+		for(int i = 1; i <= spec.variants; i++) {
+			if(spec.variants==1 && spec.vanillaHandeling) {
+				sounds.add(applyOptions(sound(new ResourceLocation(targetSoundFile.getNamespace(), targetSoundFile.getPath())), spec));
+			}else {
+				sounds.add(applyOptions(sound(new ResourceLocation(targetSoundFile.getNamespace(), targetSoundFile.getPath() + i)), spec));
+			}
 		}
-		return definition().with(sounds.toArray(new Sound[0]));
+		SoundDefinition def = definition().with(sounds.toArray(new Sound[0]));
+		if(spec.subtitleKey != null) {
+			def.subtitle(spec.subtitleKey);
+		} else if(spec.subtitleText != null) {
+			String key = "subtitles." + superModId + "." + eventPath;
+			def.subtitle(key);
+			DataGenValueHolder.soundEventHolder.put(key, spec.subtitleText);
+		}
+
+		add(soundObj, def);
+	}
+	
+	private Sound applyOptions(Sound s, SoundSpec spec) {
+		if (spec.volume != null) s.volume(spec.volume);
+		if (spec.pitch != null) s.pitch(spec.pitch);
+		if (spec.attenuationDistance != null) s.attenuationDistance(spec.attenuationDistance);
+		return s;
 	}
 
-	public static SoundDefinition createMultipleSameWeight(RegistryObject<SoundEvent> sound, int variants, boolean useSub, String filePath) {
-		List<Sound> sounds = new ArrayList<>();
-		for(int i=0; i<variants; i++) {
-			sounds.add(sound(new ResourceLocation(filePath+(i + 1))));
-		}if(useSub) {
-			return definition().subtitle("subtitles."+LotrExtendedMod.MODID+"."+sound.get().getRegistryName().getPath()).with(sounds.toArray(new Sound[0]));
-		}
-		return definition().with(sounds.toArray(new Sound[0]));
+	private SoundSpec spec() {
+		return new SoundSpec(this.superModId);
 	}
 
-	public static SoundDefinition createMultipleSameWeight(RegistryObject<SoundEvent> sound, int variants, String filePath, String subPath) {
-		List<Sound> sounds = new ArrayList<>();
-		for(int i=0; i<variants; i++) {
-			sounds.add(sound(new ResourceLocation(filePath+(i + 1))));
-		}
-		if(subPath!=null) {
-			return definition().subtitle(subPath).with(sounds.toArray(new Sound[0]));
-		}
-		return definition().with(sounds.toArray(new Sound[0]));
-	}
+	private static final class SoundSpec {
+		private String baseNamespace;
+		private ResourceLocation soundPath;
+		private int variants = 1;
+		private Float volume;
+		private Float pitch;
+		private Integer attenuationDistance;
+		private String subtitleText;
+		private String subtitleKey;
+		private boolean vanillaHandeling = false;
 
-	public static SoundDefinition createMultipleSameWeight(RegistryObject<SoundEvent> sound, int variants, float vol, float pitch, boolean useSub, String filePath) {
-		List<Sound> sounds = new ArrayList<>();
-		for(int i=0; i<variants; i++) {
-			sounds.add(sound(new ResourceLocation(filePath+(i + 1))).volume(vol).pitch(pitch));
+		public SoundSpec(String path) {
+			this.baseNamespace = path;
 		}
-		if(useSub) {
-			return definition().subtitle("subtitles."+LotrExtendedMod.MODID+"."+sound.get().getRegistryName().getPath()).with(sounds.toArray(new Sound[0]));
-		}
-		return definition().with(sounds.toArray(new Sound[0]));
-	}
 
-	public static SoundDefinition createMultipleSameWeight(RegistryObject<SoundEvent> sound, int variants, int distance) {
-		List<Sound> sounds = new ArrayList<>();
-		for(int i=0; i<variants; i++) {
-			sounds.add(sound(new ResourceLocation(LotrExtendedMod.MODID, sound.get().getRegistryName().getPath().replace('.', '/')+(i + 1))).attenuationDistance(distance));
+		public SoundSpec path(String location) {
+			this.soundPath = new ResourceLocation(baseNamespace, location);
+			return this;
 		}
-		return definition().subtitle("subtitles."+LotrExtendedMod.MODID+"."+sound.get().getRegistryName().getPath())
-		  .with(sounds.toArray(new Sound[0]));
-	}
 
-	public static SoundDefinition createCustomSub(String name, int variants, String subKey) {
-		List<Sound> sounds = new ArrayList<>();
-		for(int i=0; i<variants; i++) {
-			sounds.add(sound(new ResourceLocation(LotrExtendedMod.MODID, name+(i + 1))));
+		public SoundSpec path(ResourceLocation location) {
+			this.soundPath = location;
+			return this;
 		}
-		if(subKey!=null) {
-			return definition().subtitle(subKey).with(sounds.toArray(new Sound[0]));
-		}
-		return definition().with(sounds.toArray(new Sound[0]));
-	}
 
-	public static SoundDefinition createFull(String name, int variants, float vol, float pitch, int distance, String subKey) {
-		List<Sound> sounds = new ArrayList<>();
-		for(int i=0; i<variants; i++) {
-			sounds.add(sound(new ResourceLocation(LotrExtendedMod.MODID, name+(i + 1))).volume(vol).pitch(pitch).attenuationDistance(distance));
+		public SoundSpec variants(int count) {
+			this.variants = count;
+			return this;
 		}
-		if(subKey!=null) {
-			return definition().subtitle(subKey).with(sounds.toArray(new Sound[0]));
+
+		public SoundSpec volume(float vol) {
+			this.volume = vol;
+			return this;
 		}
-		return definition().with(sounds.toArray(new Sound[0]));
+
+		public SoundSpec pitch(float p) {
+			this.pitch = p;
+			return this;
+		}
+
+		public SoundSpec attenuationDistance(int dist) {
+			this.attenuationDistance = dist;
+			return this;
+		}
+
+		public SoundSpec subtitle(String subtitleText) {
+			this.subtitleText = subtitleText;
+			this.subtitleKey = null;
+			return this;
+		}
+
+		public SoundSpec subtitleKey(String subtitleKey) {
+			this.subtitleKey = subtitleKey;
+			this.subtitleText = null;
+			return this;
+		}
+
+		public SoundSpec setVanillaHandeling() {
+			this.vanillaHandeling = true;
+			return this;
+		}
 	}
 
 	@Override
