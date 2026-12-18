@@ -15,9 +15,13 @@ import com.github.maximuslotro.lotrrextended.common.signprocessors.ExtendedMessa
 import com.github.maximuslotro.lotrrextended.common.signprocessors.ExtendedSignTextList;
 import com.github.maximuslotro.lotrrextended.common.signprocessors.ExtendedSignTextProcessorManager;
 import com.github.maximuslotro.lotrrextended.common.tileentity.ExtendedStoneTextSignTileEntity;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.Pair;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.entity.Entity;
 import net.minecraft.fluid.FluidState;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.tileentity.SignTileEntity;
@@ -32,50 +36,17 @@ import net.minecraft.world.gen.feature.template.Template;
 import net.minecraft.world.gen.feature.template.Template.BlockInfo;
 
 /**
- * A Mixin targeting {@link Template} to customize structure placement behavior.
- * <p>
- * Specifically, this mixin enables random or dynamic sign text to be injected
- * into signs placed by structures at generation time.
- * </p>
+ * Mixin targeting {@link Template} to inject randomized sign text during
+ * structure placement and backport entity yaw calculation.
  * @Mixin (Template.class)
  */
 @Mixin(Template.class)
 public class MixinTemplate {
 
 	/**
-	 * Handles tile entity customization during structure placement, with a focus
-	 * on modifying {@link SignTileEntity} and {@link ExtendedStoneTextSignTileEntity}
-	 * contents.
-	 * <p>
-	 * This injection runs immediately after vanilla applies mirroring and rotation
-	 * to tile entities, ensuring the correct orientation of text and structure elements
-	 * before replacing sign contents.
-	 * </p>
-	 *
-	 * <h3>Behavior:</h3>
-	 * <ul>
-	 *   <li>If the tile entity is a standard {@link SignTileEntity}:
-	 *     <ul>
-	 *       <li>Check if the first line of text begins with {@code #}, marking it as a placeholder key.</li>
-	 *       <li>Look up the key in {@link ExtendedSignTextProcessorManager}.</li>
-	 *       <li>If a valid {@link ExtendedSignTextList} is found, replace the sign’s text
-	 *           with randomly selected lines from the list.</li>
-	 *     </ul>
-	 *   </li>
-	 *   <li>If the tile entity is a custom {@link ExtendedStoneTextSignTileEntity}:
-	 *     <ul>
-	 *       <li>Performs the same placeholder check and replacement, but fills an 8-line sign layout, 
-	 *           leaving blank lines for spacing.</li>
-	 *     </ul>
-	 *   </li>
-	 * </ul>
-	 *
-	 * <h3>Randomization:</h3>
-	 * <ul>
-	 *   <li>Each replacement is gated by a random roll: {@code pRandom.nextInt(10000) < 9999}, 
-	 *       which means ~99.99% of eligible signs are replaced, leaving a tiny chance of preserving the placeholder.</li>
-	 *   <li>Text may either come from a full entry ({@link ExtendedMessageEntryBasic}) or be assembled line-by-line.</li>
-	 * </ul>
+	 * Replaces {@code #}-prefixed placeholder lines on {@link SignTileEntity} and
+	 * {@link ExtendedStoneTextSignTileEntity} instances after vanilla applies
+	 * rotation and mirroring.
 	 *
 	 * @reason Uses a local-variable-capturing injection to gain access to the
 	 *         tile entity after vanilla rotation/mirroring is applied, ensuring
@@ -168,5 +139,28 @@ public class MixinTemplate {
 				}
 			}
 		}
+	}
+	/**
+	 * Adjusts the entity's yaw using the active {@link PlacementSettings} before moving it.
+	 *
+	 * @param entity    entity being positioned
+	 * @param x         target X coordinate
+	 * @param y         target Y coordinate
+	 * @param z         target Z coordinate
+	 * @param yaw       original yaw argument
+	 * @param pitch     original pitch argument
+	 * @param original  wrapped {@code moveTo} call
+	 * @param placement placement settings captured from the lambda arguments
+	 */
+	@SuppressWarnings("target")
+	@WrapOperation(method = "lambda$addEntitiesToWorld$5(Lnet/minecraft/world/gen/feature/template/PlacementSettings;Lnet/minecraft/util/math/vector/Vector3d;Lnet/minecraft/world/IServerWorld;Lnet/minecraft/nbt/CompoundNBT;Lnet/minecraft/entity/Entity;)V",
+	at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;moveTo(DDDFF)V"))
+	private static void backport$fixEntityYaw$Extended(Entity entity, double x, double y, double z, float yaw, float pitch, Operation<Void> original, @Local(argsOnly = true) PlacementSettings placement) {
+		if(placement != null) {
+			float f = entity.rotate(placement.getRotation());
+			f += entity.mirror(placement.getMirror()) - entity.yRot;
+			yaw = f;
+		}
+		original.call(entity, x, y, z, yaw, pitch);
 	}
 }
