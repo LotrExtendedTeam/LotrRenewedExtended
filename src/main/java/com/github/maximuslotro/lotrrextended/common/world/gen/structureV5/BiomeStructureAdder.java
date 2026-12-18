@@ -100,6 +100,7 @@ public class BiomeStructureAdder {
 		addStructureToMap(tempMap, ExtendedStructuresV5.DUNLAND_VILLAGE.get());
 		addStructureToMap(tempMap, ExtendedStructuresV5.IRON_HILLS_MINE.get());
 		addStructureToMap(tempMap, ExtendedStructuresV5.CAPTAIN_TOWERS.get());
+		addStructureToMap(tempMap, ExtendedStructuresV5.ADORNLAND_URUK_CAMP.get());
 		provider.generator.getSettings().structureConfig = tempMap;
 	}
 
@@ -327,6 +328,10 @@ public class BiomeStructureAdder {
 				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_GONDOR_CAPTAIN_TOWER);
 			}else if(biomeName.equals(ExtendedBiomePointers.WOODLAND_REALM.location())) {
 				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_WOODLAND_REALM_CAPTAIN_TOWER);
+			}else if(biomeName.equals(ExtendedBiomePointers.ADORNLAND.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_ADORNLAND_URUK_CAMP);
+			}else if(biomeName.equals(ExtendedBiomePointers.URUK_HIGHLANDS.location())) {
+				event.getGeneration().getStructures().add(() -> ExtendedConfiguredStructuresV5.CONFIGURED_URUK_HIGHLANDS_CAMP);
 			}
 		}
 	}
