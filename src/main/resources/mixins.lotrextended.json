@@ -20,7 +20,6 @@
 		"lotr.common.data.MixinLOTRLevelData",
 		"lotr.common.data.MixinLOTRPlayerData",
 		"lotr.common.data.MixinPlayerDataModuleInvoker",
-		"lotr.common.entity.item.MixinModBoatType",
 		"lotr.common.entity.npc.MixinBlueDwarfEntity",
 		"lotr.common.entity.npc.MixinBlueDwarfWarriorEntity",
 		"lotr.common.entity.npc.MixinBreeGuardEntity",

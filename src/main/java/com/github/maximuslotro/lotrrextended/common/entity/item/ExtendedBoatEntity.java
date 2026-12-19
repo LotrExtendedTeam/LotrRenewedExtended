@@ -66,19 +66,7 @@ public class ExtendedBoatEntity extends BoatEntity {
 
 	@Override
 	public Item getDropItem() {
-		switch(getBoatTypeExtended()) {
-		case CHESTNUT:
-		default:
-			return ExtendedItems.CHESTNUT_BOAT.get();
-		case BANANA:
-			return ExtendedItems.BANANA_BOAT.get();
-		case PLUM:
-			return ExtendedItems.PLUM_BOAT.get();
-		case WILLOW:
-			return ExtendedItems.WILLOW_BOAT.get();
-		case EBONY:
-			return ExtendedItems.EBONY_BOAT.get();
-		}
+		return getBoatTypeExtended().getBoat();
 	}
 
 	@Override
@@ -87,25 +75,21 @@ public class ExtendedBoatEntity extends BoatEntity {
 	}
 
 	public static enum Type {
-		CHESTNUT(ExtendedBlocks.CHESTNUT_PLANKS, "chestnut"),
-		BANANA(ExtendedBlocks.BANANA_PLANKS, "banana"),
-		PLUM(ExtendedBlocks.PLUM_PLANKS, "plum"),
-		WILLOW(ExtendedBlocks.WILLOW_PLANKS, "willow"),
-		EBONY(ExtendedBlocks.EBONY_PLANKS, "ebony");
+		CHESTNUT(ExtendedBlocks.CHESTNUT_PLANKS, ExtendedItems.CHESTNUT_BOAT, "chestnut"),
+		BANANA(ExtendedBlocks.BANANA_PLANKS, ExtendedItems.BANANA_BOAT, "banana"),
+		PLUM(ExtendedBlocks.PLUM_PLANKS, ExtendedItems.PLUM_BOAT, "plum"),
+		WILLOW(ExtendedBlocks.WILLOW_PLANKS, ExtendedItems.WILLOW_BOAT, "willow"),
+		EBONY(ExtendedBlocks.EBONY_PLANKS, ExtendedItems.EBONY_BOAT, "ebony");
 
 		private final String name;
 		private final Supplier<Block> planks;
+		private final Supplier<Item> boatItem;
 		private final ResourceLocation textureLocation;
 
-		private Type(Block pBlock, String pName) {
+		private Type(Supplier<Block> pSupplierPlanksBlock, Supplier<Item> pSupplierBoatItem, String pName) {
 			this.name = pName;
-			this.planks = ()->pBlock;
-			this.textureLocation = new ResourceLocation(LotrExtendedMod.MODID, String.format("textures/entity/boat/%s.png", pName));
-		}
-
-		private Type(Supplier<Block> pSupplierBlock, String pName) {
-			this.name = pName;
-			this.planks = pSupplierBlock;
+			this.planks = pSupplierPlanksBlock;
+			this.boatItem = pSupplierBoatItem;
 			this.textureLocation = new ResourceLocation(LotrExtendedMod.MODID, String.format("textures/entity/boat/%s.png", pName));
 		}
 
@@ -115,6 +99,10 @@ public class ExtendedBoatEntity extends BoatEntity {
 
 		public Block getPlanks() {
 			return this.planks.get();
+		}
+
+		public Item getBoat() {
+			return this.boatItem.get();
 		}
 
 		public ResourceLocation getTextureLocation() {
