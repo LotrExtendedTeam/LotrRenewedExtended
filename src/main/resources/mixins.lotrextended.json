@@ -29,6 +29,8 @@
 		"lotr.common.entity.npc.MixinElfEntity",
 		"lotr.common.entity.npc.MixinGaladhrimElfEntity",
 		"lotr.common.entity.npc.MixinGaladhrimWarriorEntity",
+		"lotr.common.entity.npc.MixinWoodElfEntity",
+		"lotr.common.entity.npc.MixinWoodElfWarriorEntity",
 		"lotr.common.entity.npc.MixinGundabadOrcArcherEntity",
 		"lotr.common.entity.npc.MixinGundabadOrcEntity",
 		"lotr.common.entity.npc.MixinHobbitEntity",

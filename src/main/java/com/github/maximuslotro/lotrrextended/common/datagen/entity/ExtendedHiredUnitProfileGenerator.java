@@ -693,7 +693,7 @@ public class ExtendedHiredUnitProfileGenerator extends ExtendedHiredUnitProfileP
 		.noArmor()
 		.addMeleePoolItem(new ItemStack(LOTRItems.WOOD_ELVEN_DAGGER.get()), 1)
 		.addShieldItem(ItemStack.EMPTY, 1)
-		.addRangedPoolItem(new ItemStack(Items.BOW), 1)
+		.addRangedPoolItem(new ItemStack(ExtendedItems.WOOD_ELVEN_BOW.get()), 1)
 		.disableIdleWeapon().save(pConsumer, ExtendedUnitTypes.WOOD_ELF);
 
 		make(LOTREntities.WOOD_ELF_WARRIOR.get(), ExtendedUnitCombatTypes.RANGED).setPurchaseInfo(100, true, 350)
@@ -706,7 +706,7 @@ public class ExtendedHiredUnitProfileGenerator extends ExtendedHiredUnitProfileP
 		.addMeleePoolItem(new ItemStack(LOTRItems.WOOD_ELVEN_SPEAR.get()), 2)
 		.addMeleePoolItem(new ItemStack(LOTRItems.WOOD_ELVEN_DAGGER.get()), 1)
 		.addShieldItem(new ItemStack(Items.SHIELD), 1)
-		.addRangedPoolItem(new ItemStack(Items.BOW), 1)
+		.addRangedPoolItem(new ItemStack(ExtendedItems.WOOD_ELVEN_BOW.get()), 1)
 		.setIdlePoolFromMeleePool().save(pConsumer, ExtendedUnitTypes.WOOD_ELF_WARRIOR);
 
 		make(LOTREntities.GALADHRIM_ELF.get(), ExtendedUnitCombatTypes.RANGED).setPurchaseInfo(60, false, 300)
