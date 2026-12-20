@@ -7,7 +7,8 @@ public enum ExtendedUnitOrders {
 	GUARD_AREA(1,    false, true,  false),		// Guard a specific spot, but have a walkable radius
 	FOLLOW_PLAYER(2, true,  true,  true),		// Follow the player
 	DISMISSED(3,     false, true,  true),		// Dismissed,
-	FARMING(4,       false, false, true);		// Farming
+	FARMING(4,       false, false, true),		// Farming
+	FORMATION(5,     false, true,  true);		// Move relative to the owner in a selected formation
 
 	private final int unchangingIndex;
 	private final boolean followingPlayer;

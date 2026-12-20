@@ -66,7 +66,9 @@ public class ExtendedCommandHornItem extends Item {
 				}
 			}
 			if(type.isHalt()) {
-				List<NPCEntity> followingUnits = world.getEntitiesOfClass(NPCEntity.class, area, unit -> isValidUnit(unit, itemstack, entityplayer, ExtendedUnitOrders.FOLLOW_PLAYER));
+				List<NPCEntity> followingUnits = world.getEntitiesOfClass(NPCEntity.class, area,
+					unit -> isValidUnit(unit, itemstack, entityplayer, ExtendedUnitOrders.FOLLOW_PLAYER)
+						|| isValidFormationUnit(unit, itemstack, entityplayer));
 				for(NPCEntity unit : followingUnits) {
 					((ExtendedINPCEntity)unit).getUnitInfo().trySetOrders(ExtendedUnitOrders.STATIONARY);
 				}
@@ -96,6 +98,16 @@ public class ExtendedCommandHornItem extends Item {
 			ExtendedNpcHiredUnitInfoHolder unitInfo = ((ExtendedINPCEntity) entity).getUnitInfo();
 			return unitInfo.isNpcActiveDuty() && unitInfo.getOwnerUUID().equals(player.getUUID()) 
 				&& unitInfo.getOrders() == requiredOrders && unitInfo.isSquad(getSquad(itemstack));
+		}
+		return false;
+	}
+
+	private boolean isValidFormationUnit(NPCEntity entity, ItemStack itemstack, LivingEntity player) {
+		if(entity instanceof ExtendedINPCEntity) {
+			ExtendedNpcHiredUnitInfoHolder unitInfo = ((ExtendedINPCEntity) entity).getUnitInfo();
+			return unitInfo.isNpcActiveDuty() && unitInfo.getOwnerUUID().equals(player.getUUID())
+				&& unitInfo.getOrders() == ExtendedUnitOrders.FORMATION
+				&& unitInfo.isSquad(getSquad(itemstack));
 		}
 		return false;
 	}

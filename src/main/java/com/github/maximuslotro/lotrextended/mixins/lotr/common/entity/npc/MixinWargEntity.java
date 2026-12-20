@@ -15,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredFollowGoal;
+import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredFormationGoal;
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredSitGoal;
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedPlayerTypedRunArroundLikeCrazyGoal;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedAttributes;
@@ -188,6 +189,7 @@ public abstract class MixinWargEntity extends NPCEntity implements IInventoryCha
 		goalSelector.addGoal(2, new ExtendedHiredSitGoal((WargEntity)(Object)this));
 		goalSelector.addGoal(5, new ExtendedPlayerTypedRunArroundLikeCrazyGoal((WargEntity)(Object)this, 1.2D));
 		goalSelector.addGoal(6, new ExtendedHiredFollowGoal((WargEntity)(Object)this, 1.3D, 8.0F, 6.0F));
+		goalSelector.addGoal(6, new ExtendedHiredFormationGoal((NPCEntity)(Object)this, 1.3D));
 	}
 
 	/**

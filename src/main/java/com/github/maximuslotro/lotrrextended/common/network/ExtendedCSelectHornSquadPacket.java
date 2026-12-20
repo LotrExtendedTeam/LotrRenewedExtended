@@ -6,6 +6,7 @@ import javax.annotation.Nullable;
 
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedCommandHornItem;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedFormationHornItem;
 
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.item.ItemStack;
@@ -36,9 +37,13 @@ public class ExtendedCSelectHornSquadPacket {
 		context.get().enqueueWork(()->{
 			ServerPlayerEntity player = context.get().getSender();
 			ItemStack itemstack = player.getMainHandItem();
-		    if (itemstack != null && itemstack.getItem() == ExtendedItems.COMMANDHORN.get()) {
-		    	ExtendedCommandHornItem.setSquad(itemstack, packet.squad);
-		    }
+			if (itemstack != null) {
+				if (itemstack.getItem() == ExtendedItems.COMMANDHORN.get()) {
+					ExtendedCommandHornItem.setSquad(itemstack, packet.squad);
+				} else if (itemstack.getItem() == ExtendedItems.FORMATIONHORN.get()) {
+					ExtendedFormationHornItem.setSquad(itemstack, packet.squad);
+				}
+			}
 		});
 		context.get().setPacketHandled(true);
 	}

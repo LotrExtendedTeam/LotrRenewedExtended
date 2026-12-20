@@ -3,6 +3,7 @@ package com.github.maximuslotro.lotrrextended.client.gui.screen;
 import com.github.maximuslotro.lotrrextended.client.gui.widget.ExtendedEmptyTextFieldWidget;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedCommandHornItem;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedFormationHornItem;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedCSelectHornSquadPacket;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
 import com.mojang.blaze3d.matrix.MatrixStack;
@@ -53,7 +54,9 @@ public class ExtendedHornSquadScreen extends ExtendedAbstractWindowedScreen {
 	public void tick() {
 		super.tick();
 		ItemStack itemstack = this.minecraft.player.getMainHandItem();
-		if (itemstack == null || itemstack.getItem() != ExtendedItems.COMMANDHORN.get()) {
+		if (itemstack == null
+			|| (itemstack.getItem() != ExtendedItems.COMMANDHORN.get()
+				&& itemstack.getItem() != ExtendedItems.FORMATIONHORN.get())) {
 			this.onClose();
 			return;
 		}
@@ -70,7 +73,13 @@ public class ExtendedHornSquadScreen extends ExtendedAbstractWindowedScreen {
 		this.font.draw(matStack, title, this.leftPos + ((this.imageWidth - font.width(title)) / 2), this.topPos + 10, 4210752);
 		super.render(matStack, mouseX, mouseY, tick);
 
-		ItemStack itemstack = ExtendedCommandHornItem.setSquad(this.minecraft.player.getMainHandItem().copy(), newSquadName);
+		ItemStack heldItem = this.minecraft.player.getMainHandItem();
+		ItemStack itemstack = heldItem.copy();
+		if (heldItem.getItem() == ExtendedItems.COMMANDHORN.get()) {
+			itemstack = ExtendedCommandHornItem.setSquad(itemstack, newSquadName);
+		} else if (heldItem.getItem() == ExtendedItems.FORMATIONHORN.get()) {
+			itemstack = ExtendedFormationHornItem.setSquad(itemstack, newSquadName);
+		}
 		itemRenderer.renderGuiItem(itemstack, this.leftPos + 9, this.topPos + 54);
 		if(isHovering(9, 54, 16, 16, mouseX, mouseY)) {
 			this.renderTooltip(matStack, itemstack, mouseX, mouseY);

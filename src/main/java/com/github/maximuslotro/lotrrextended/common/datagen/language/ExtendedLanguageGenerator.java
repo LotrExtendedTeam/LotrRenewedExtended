@@ -41,6 +41,7 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		for (RegistryObject<Item> item : ExtendedItems.ITEMS.getEntries()) {
 			addItem(item.get(), "");
 		}
+		addOverride("item.lotrextended.horn_of_formation", "Horn of Formation");
 		// Try Add New Biome Names
 		for (String biome : DataGenValueHolder.biomeNames) {
 			addD(biome);
@@ -575,6 +576,17 @@ public class ExtendedLanguageGenerator extends ExtendedLanguageHelper {
 		addD("gui.lotrextended.horn_of_command.type.reddy", "Ready Units");
 		addD("gui.lotrextended.horn_of_command.type.summon", "Summon Units");
 		addD("gui.lotrextended.horn_of_command.squad", "Squad: %1$s");
+		// Horn of Formation
+		addD("gui.lotrextended.horn_of_formation.type", "Current Formation - %1$s");
+		addD("gui.lotrextended.horn_of_formation.squad", "Squad: %1$s");
+		addD("gui.lotrextended.horn_of_formation.line", "Line");
+		addD("gui.lotrextended.horn_of_formation.square", "Square");
+		addD("gui.lotrextended.horn_of_formation.column", "Column");
+		addD("gui.lotrextended.horn_of_formation.wedge", "Wedge");
+		addD("gui.lotrextended.horn_of_formation.testudo", "Testudo");
+		addD("gui.lotrextended.horn_of_formation.circle", "Circle");
+		addD("gui.lotrextended.horn_of_formation.none", "No Formation");
+
 		// Orc bombs
 		addD("gui.lotrextended.orc_bomb.fire_message", "Ignites the surrounding area");
 		addD("gui.lotrextended.orc_bomb.strength_0", "Single Strength");

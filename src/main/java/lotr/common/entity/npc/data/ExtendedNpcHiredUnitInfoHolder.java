@@ -15,7 +15,9 @@ import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedUnitTypes
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfile;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfileManager;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedUnitCombatTypes;
+import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedUnitFormation;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedUnitOrders;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedPikeItem;
 import com.github.maximuslotro.lotrrextended.common.inventory.ExtendedUnitInventory;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedSNpcUnitInfoPacket;
@@ -41,7 +43,9 @@ import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.inventory.ItemStackHelper;
 import net.minecraft.item.BowItem;
+import net.minecraft.item.CrossbowItem;
 import net.minecraft.item.ItemStack;
+import lotr.common.item.LOTRShieldItem;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.server.management.PreYggdrasilConverter;
@@ -92,6 +96,9 @@ public class ExtendedNpcHiredUnitInfoHolder implements ExtendedNpcDataInterface 
 	private ExtendedUnitInventory internalUnitInventory = makeUnitInventory();
 	private @Nullable String squad;
 	private int guardRadius = 8;
+	private ExtendedUnitFormation formation = ExtendedUnitFormation.LINE;
+	private int formationSlot = -1;
+	private int formationSize = 0;
 
 	public ExtendedNpcHiredUnitInfoHolder(NPCEntity thisEntity) {
 		this.thisEntity = thisEntity;
@@ -251,6 +258,15 @@ public class ExtendedNpcHiredUnitInfoHolder implements ExtendedNpcDataInterface 
 				if(holder.contains("gradius")) {
 					this.setGuardRadius(holder.getInt("gradius"));
 				}
+				if(holder.contains("formation")) {
+					this.formation = ExtendedUnitFormation.getByUnchangingIndex(holder.getInt("formation"));
+				}
+				if(holder.contains("formation_slot")) {
+					this.formationSlot = holder.getInt("formation_slot");
+				}
+				if(holder.contains("formation_size")) {
+					this.formationSize = holder.getInt("formation_size");
+				}
 				markDirty();
 			}else {
 				this.isHired = false;
@@ -343,6 +359,9 @@ public class ExtendedNpcHiredUnitInfoHolder implements ExtendedNpcDataInterface 
 				holder.putString("squad", squad);
 			}
 			holder.putInt("gradius", guardRadius);
+			holder.putInt("formation", formation.getUnchangingIndex());
+			holder.putInt("formation_slot", formationSlot);
+			holder.putInt("formation_size", formationSize);
 		}
 		nbt.put("HiredUnitInfo", holder);
 	}
@@ -589,7 +608,62 @@ public class ExtendedNpcHiredUnitInfoHolder implements ExtendedNpcDataInterface 
 	public void trySetOrders(ExtendedUnitOrders orders) {
 		if(canTypeAcceptOrders(getUnitProfile().getUnitType(), orders)) {
 			setOrders(orders);
+			markDirty();
 		}
+	}
+	// ######################################### Hiring
+
+	// ######################################### Formation
+	public ExtendedUnitFormation getFormation() {
+		return formation;
+	}
+
+	public void setFormation(ExtendedUnitFormation formation) {
+		this.formation = formation == null ? ExtendedUnitFormation.LINE : formation;
+		markDirty();
+	}
+
+	public int getFormationSlot() {
+		return formationSlot;
+	}
+
+	public void setFormationSlot(int slot) {
+		this.formationSlot = slot;
+		markDirty();
+	}
+
+	public int getFormationSize() {
+		return formationSize;
+	}
+
+	public void setFormationSize(int size) {
+		this.formationSize = Math.max(0, size);
+		markDirty();
+	}
+
+	/**
+	 * True when this unit is currently carrying a shield in its offhand.
+	 * TODO: Confirm the final shield base-class behavior for every LOTR faction.
+	 */
+	public boolean isShieldUnit() {
+		return thisEntity.getItemBySlot(EquipmentSlotType.OFFHAND).getItem() instanceof LOTRShieldItem;
+	}
+
+	/**
+	 * True when this unit is currently carrying one of the custom pike weapons.
+	 * TODO: Replace or extend this check if future pike weapons do not extend ExtendedPikeItem.
+	 */
+	public boolean isPikeUnit() {
+		return thisEntity.getItemBySlot(EquipmentSlotType.MAINHAND).getItem() instanceof ExtendedPikeItem;
+	}
+
+	/**
+	 * True when this unit is currently holding a bow or crossbow.
+	 * TODO: Include ranged inventory weapons that are not currently held by the combat updater.
+	 */
+	public boolean isRangedUnit() {
+		ItemStack held = thisEntity.getItemBySlot(EquipmentSlotType.MAINHAND);
+		return held.getItem() instanceof BowItem || held.getItem() instanceof CrossbowItem;
 	}
 	// ######################################### Hiring
 

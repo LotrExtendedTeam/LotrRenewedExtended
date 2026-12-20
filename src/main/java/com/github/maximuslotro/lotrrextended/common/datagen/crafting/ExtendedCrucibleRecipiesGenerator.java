@@ -453,6 +453,7 @@ public class ExtendedCrucibleRecipiesGenerator extends ExtendedCraftingHelper {
 		makeCrucibleRecipe(consumer, ExtendedItems.GILDED_IRON_INGOT, ()->Items.IRON_INGOT, ()->Items.GOLD_NUGGET);
 
 		makeCrucibleRecipe(consumer, ExtendedItems.COMMANDHORN, LOTRItems.BRONZE_INGOT, 2);
+		makeCrucibleRecipe(consumer, ExtendedItems.FORMATIONHORN, LOTRItems.BRONZE_INGOT, 2);
 		makeCrucibleRecipe(consumer, ExtendedItems.CHISEL, ()->Items.IRON_INGOT);
 		makeCrucibleRecipe(consumer, ExtendedItems.MOON_CHISEL, ()->Items.IRON_INGOT);
 		makeCrucibleRecipe(consumer, ExtendedItems.BARROW_BLADE, ()->Items.IRON_INGOT, 2);
