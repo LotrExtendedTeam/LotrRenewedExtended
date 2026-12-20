@@ -951,6 +951,7 @@ public class ExtendedItems {
 	public static RegistryObject<Item> LEATHER_HAT = regItem("leather_hat", ExtendedLeatherHatItem::new);
 	public static RegistryObject<Item> BARROW_BLADE = regItem("barrow_blade", ()-> new ExtendedBarrowBlade(LOTRItemGroups.COMBAT));
 	public static RegistryObject<Item> COMMANDHORN = regItem("horn_of_command", ()-> new ExtendedCommandHornItem(new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
+	public static RegistryObject<Item> FORMATIONHORN = regItem("horn_of_formation", ()-> new ExtendedFormationHornItem(new Properties().stacksTo(1).tab(LOTRItemGroups.COMBAT)));
 
 	public static RegistryObject<Item> ANCIENT_ARMOR_PLATE = regItem("ancient_armor_plate", () -> new Item(new Properties().tab(LOTRItemGroups.MISC)));
 	public static RegistryObject<Item> ANCIENT_HELMET = regItem("ancient_helmet", () -> new ExtendedAncientItem(new Properties().tab(LOTRItemGroups.MISC), ExtendedLootTables.ANCIENT_ARMOR_HELMET));

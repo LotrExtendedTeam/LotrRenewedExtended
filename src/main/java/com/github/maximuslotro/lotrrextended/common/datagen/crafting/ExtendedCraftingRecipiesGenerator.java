@@ -1150,6 +1150,13 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		.define('X', Ingredient.of(HORNS))
 		.unlockedBy("has_horn", has(HORNS))
 		.save(consumer, ExtendedItems.COMMANDHORN);
+		GENERATEDRECIPES.add(ExtendedItems.FORMATIONHORN.get().getRegistryName().getPath());
+		ExtendedShapedRecipeBuilder.shaped(ExtendedItems.FORMATIONHORN.get())
+		.pattern("#X#")
+		.define('#', Ingredient.of(ExtendedTags.Items.BRONZE_INGOT))
+		.define('X', Ingredient.of(HORNS))
+		.unlockedBy("has_horn", has(HORNS))
+		.save(consumer, ExtendedItems.FORMATIONHORN);
 		ExtendedCustomRecipeBuilder.special(ExtendedRecipeSerializers.EXTENDED_BANNER_PROT_REMOVAL.get()).save(consumer, extendedLoc("banner_protection_removal"));
 		ExtendedCustomRecipeBuilder.special(ExtendedRecipeSerializers.EXTENDED_TIPPED_ARROW.get()).save(consumer, extendedLoc("tipped_arrow_poison"));
 		ExtendedCustomRecipeBuilder.special(ExtendedRecipeSerializers.EXTENDED_DAGGER_POISONING.get()).save(consumer, extendedLoc("dagger_poisoning"));

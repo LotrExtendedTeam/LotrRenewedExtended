@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredFollowGoal;
+import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredFormationGoal;
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredSitGoal;
 
 import lotr.common.entity.npc.AbstractMannishEntity;
@@ -41,5 +42,6 @@ public abstract class MixinManEntity extends AbstractMannishEntity {
 	protected void addNPCAIExtended(CallbackInfo ci) {
 		this.goalSelector.addGoal(1, new ExtendedHiredSitGoal((NPCEntity)(Object)this));
 		this.goalSelector.addGoal(3, new ExtendedHiredFollowGoal((NPCEntity)(Object)this, 1.3D, 8.0F, 6.0F));
+		this.goalSelector.addGoal(3, new ExtendedHiredFormationGoal((NPCEntity)(Object)this, 1.3D));
 	}
 }

@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedAvoidNonLivingEntityGoal;
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredFollowGoal;
+import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredFormationGoal;
 import com.github.maximuslotro.lotrrextended.common.entity.ai.goal.ExtendedHiredSitGoal;
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedOrcBombEntity;
 
@@ -43,5 +44,6 @@ public abstract class MixinOrcEntity extends NPCEntity {
 		this.goalSelector.addGoal(1, new ExtendedHiredSitGoal((NPCEntity)(Object)this));
 		this.goalSelector.addGoal(2, new ExtendedAvoidNonLivingEntityGoal<>((NPCEntity)(Object)this, ExtendedOrcBombEntity.class, 15.0f, 1.5, 2.0));
 		this.goalSelector.addGoal(5, new ExtendedHiredFollowGoal((NPCEntity)(Object)this, 1.3D, 8.0F, 6.0F));
+		this.goalSelector.addGoal(5, new ExtendedHiredFormationGoal((NPCEntity)(Object)this, 1.3D));
 	}
 }
