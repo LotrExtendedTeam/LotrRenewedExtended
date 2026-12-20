@@ -1,11 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "#X#"
+    "#XS"
   ],
   "key": {
     "#": {
       "tag": "forge:ingots/bronze"
+    },
+    "S": {
+      "tag": "forge:ingots/silver"
     },
     "X": {
       "tag": "forge:horns"

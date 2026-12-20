@@ -1152,8 +1152,9 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		.save(consumer, ExtendedItems.COMMANDHORN);
 		GENERATEDRECIPES.add(ExtendedItems.FORMATIONHORN.get().getRegistryName().getPath());
 		ExtendedShapedRecipeBuilder.shaped(ExtendedItems.FORMATIONHORN.get())
-		.pattern("#X#")
+		.pattern("#XS")
 		.define('#', Ingredient.of(ExtendedTags.Items.BRONZE_INGOT))
+		.define('S', Ingredient.of(ExtendedTags.Items.SILVER_INGOT))
 		.define('X', Ingredient.of(HORNS))
 		.unlockedBy("has_horn", has(HORNS))
 		.save(consumer, ExtendedItems.FORMATIONHORN);
