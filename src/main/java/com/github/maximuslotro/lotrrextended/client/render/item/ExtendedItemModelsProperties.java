@@ -54,9 +54,7 @@ public class ExtendedItemModelsProperties {
 		registerBowItemModelProperties(ExtendedItems.RIVENDELL_BOW.get());
 		registerBowItemModelProperties(ExtendedItems.LINDON_BOW.get());
 		registerBowItemModelProperties(ExtendedItems.ROHAN_BOW.get());
-<<<<<<< HEAD
 		registerBowItemModelProperties(ExtendedItems.LOTHLORIEN_BOW.get());
-=======
 		registerBowItemModelProperties(ExtendedItems.NUMENOREAN_BOW.get());
 		// CROSSBOWS
 		registerCrossbowItemModelProperties(ExtendedItems.BRONZE_CROSSBOW.get());
