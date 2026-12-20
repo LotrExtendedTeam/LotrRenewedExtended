@@ -911,6 +911,9 @@ public class ExtendedItems {
 	//Arnorian equipment
 	public static RegistryObject<Item> ARNOR_SHIELD = regItem("arnor_shield", () -> new LOTRShieldItem(LOTRMaterial.ARNOR));
 
+	//Gondor equipment
+	public static RegistryObject<Item> BLACKROOT_VALE_SHIELD = regItem("blackroot_vale_shield", () -> new LOTRShieldItem(LOTRMaterial.GONDOR));
+
 	//Blue Mountains equipment
 	public static RegistryObject<Item> DWARVEN_SHIELD = regItem("dwarven_shield", () -> new LOTRShieldItem(LOTRMaterial.DWARVEN));
 	public static RegistryObject<Item> BLUE_DWARVEN_SHIELD = regItem("blue_dwarven_shield", () -> new LOTRShieldItem(LOTRMaterial.BLUE_DWARVEN));

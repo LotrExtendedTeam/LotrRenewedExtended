@@ -369,6 +369,30 @@ public class ExtendedCraftingHelper extends RecipeProvider {
 			.save(consumer, shield);
 		}
 	}
+	protected void makeShieldExtraRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> shield, ITag<Item> reasource, Supplier<? extends Item> extraIng, @Nullable FactionBasedRecipeType<ICraftingRecipe> table) {
+		GENERATEDRECIPES.add(shield.get().getRegistryName().getPath());
+		if(table==null) {
+			ExtendedShapedRecipeBuilder.shaped(shield.get())
+			.pattern("PIP")
+			.pattern("PPP")
+			.pattern("EPE")
+			.define('I', Ingredient.of(reasource))
+			.define('P', Ingredient.of(PLANKS))
+			.define('E', Ingredient.of(extraIng.get()))
+			.unlockedBy("has_"+extraIng.get().getRegistryName().getPath(), has(extraIng.get()))
+			.save(consumer, shield);
+		} else {
+			ExtendedFactionShapedRecipeBuilder.shaped(shield.get(), table)
+			.pattern("PIP")
+			.pattern("PPP")
+			.pattern("EPE")
+			.define('I', Ingredient.of(reasource))
+			.define('P', Ingredient.of(PLANKS))
+			.define('E', Ingredient.of(extraIng.get()))
+			.unlockedBy("has_"+extraIng.get().getRegistryName().getPath(), has(extraIng.get()))
+			.save(consumer, shield);
+		}
+	}
 
 	protected void makeBoarArmorRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> armor, ITag<Item> reasource, String type, @Nullable FactionBasedRecipeType<ICraftingRecipe> table) {
 		GENERATEDRECIPES.add(armor.get().getRegistryName().getPath());
