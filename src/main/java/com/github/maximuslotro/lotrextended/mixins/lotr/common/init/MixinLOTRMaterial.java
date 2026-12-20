@@ -130,6 +130,12 @@ public class MixinLOTRMaterial {
 	private static final LOTRMaterial IRON = lE$addVariant("IRON", "iron", 2, 300, 6.0F, 2.0F, 10, 0.5F, SoundEvents.ARMOR_EQUIP_IRON, 0.0F,
 			() -> Ingredient.of(Tags.Items.INGOTS_IRON));
 	@Unique
+	private static final LOTRMaterial NUMENOREAN = lE$addVariant("NUMENOREAN", "numenorean", 2, 300, 6.0F, 2.0F, 10, 0.5F, SoundEvents.ARMOR_EQUIP_IRON, 0.0F,
+			() -> Ingredient.of(Tags.Items.INGOTS_IRON));
+	@Unique
+	private static final LOTRMaterial BLACK_NUMENOREAN = lE$addVariant("BLACK_NUMENOREAN", "black_numenorean", 2, 300, 6.0F, 2.0F, 10, 0.5F, SoundEvents.ARMOR_EQUIP_IRON, 0.0F,
+			() -> Ingredient.of(Tags.Items.INGOTS_IRON));
+	@Unique
 	private static final LOTRMaterial IMLADRIS_GUARD = lE$addVariant("IMLADRIS_GUARD", "imladris_guard", 0, 950, 0, 0, 10, 0.7F, SoundEvents.ARMOR_EQUIP_IRON, 0.0F,
 			() -> Ingredient.of(LOTRItems.ELVEN_STEEL_INGOT.get()));
 	@Unique

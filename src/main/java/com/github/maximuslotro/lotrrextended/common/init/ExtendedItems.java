@@ -947,6 +947,29 @@ public class ExtendedItems {
 	public static RegistryObject<Item> GALVORN_CHESTPLATE = regItem("galvorn_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.CHEST));
 	public static RegistryObject<Item> GALVORN_LEGGINGS = regItem("galvorn_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.LEGS));
 	public static RegistryObject<Item> GALVORN_BOOTS = regItem("galvorn_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.FEET));
+
+	// Numenorean
+	public static RegistryObject<Item> NUMENOREAN_HELMET = regItem("numenorean_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.HEAD, "helmet"));
+	public static RegistryObject<Item> NUMENOREAN_CHESTPLATE = regItem("numenorean_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.CHEST));
+	public static RegistryObject<Item> NUMENOREAN_LEGGINGS = regItem("numenorean_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.LEGS));
+	public static RegistryObject<Item> NUMENOREAN_BOOTS = regItem("numenorean_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("NUMENOREAN"), EquipmentSlotType.FEET));
+	public static RegistryObject<Item> NUMENOREAN_SWORD = regItem("numenorean_sword",() -> new ExtendedSwordItem(LOTRMaterial.valueOf("NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> NUMENOREAN_SPEAR = regItem("numenorean_spear",() -> new SpearItem(LOTRMaterial.valueOf("NUMENOREAN")));
+	public static RegistryObject<Item> NUMENOREAN_DAGGER = regItem("numenorean_dagger",() -> new ExtendedDaggerItem(LOTRMaterial.valueOf("NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> NUMENOREAN_SHIELD = regItem("numenorean_shield", () -> new LOTRShieldItem(LOTRMaterial.valueOf("NUMENOREAN")));
+	public static RegistryObject<Item> NUMENOREAN_BOW = regItem("numenorean_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.GUNDABAD_URUK));
+	public static RegistryObject<Item> NUMENOREAN_PIKE = regItem("numenorean_pike", () -> new ExtendedPikeItem(LOTRMaterial.valueOf("NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+
+	// Black Numenorean
+	public static RegistryObject<Item> BLACK_NUMENOREAN_HELMET = regItem("black_numenorean_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.HEAD, "helmet"));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_CHESTPLATE = regItem("black_numenorean_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.CHEST));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_LEGGINGS = regItem("black_numenorean_leggings",() -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.LEGS));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_BOOTS = regItem("black_numenorean_boots",() -> new LOTRArmorItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN"), EquipmentSlotType.FEET));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_SWORD = regItem("black_numenorean_sword",() -> new ExtendedSwordItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_SPEAR = regItem("black_numenorean_spear",() -> new SpearItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN")));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_DAGGER = regItem("black_numenorean_dagger",() -> new ExtendedDaggerItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_SHIELD = regItem("black_numenorean_shield", () -> new LOTRShieldItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN")));
+	public static RegistryObject<Item> BLACK_NUMENOREAN_PIKE = regItem("black_numenorean_pike", () -> new ExtendedPikeItem(LOTRMaterial.valueOf("BLACK_NUMENOREAN").asTool(), LOTRItemGroups.COMBAT));
 	// misc equipment
 	public static RegistryObject<Item> LEATHER_HAT = regItem("leather_hat", ExtendedLeatherHatItem::new);
 	public static RegistryObject<Item> BARROW_BLADE = regItem("barrow_blade", ()-> new ExtendedBarrowBlade(LOTRItemGroups.COMBAT));
