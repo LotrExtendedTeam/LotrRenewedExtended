@@ -1023,6 +1023,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.RIVENDELL_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.RIVENDELL_CRAFTING);
 		makeBowRecipe(consumer, ExtendedItems.LINDON_BOW, STICKS, "sticks", LOTRRecipes.LINDON_CRAFTING);
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.LINDON_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.LINDON_CRAFTING);
+		makeBowRecipe(consumer, ExtendedItems.WOOD_ELVEN_BOW, STICKS, "sticks", LOTRRecipes.WOOD_ELVEN_CRAFTING);
 		GENERATEDRECIPES.add(ExtendedItems.LOTHLORIEN_BOW.get().getRegistryName().getPath());
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.LOTHLORIEN_BOW.get(), LOTRRecipes.GALADHRIM_CRAFTING)
 		.pattern(" S#")

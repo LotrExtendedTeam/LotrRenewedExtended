@@ -18,6 +18,7 @@ public enum ExtendedBowMaterial {
 	RIVENDELL(1050, 16, 1.25F, 12, () -> Ingredient.of(ExtendedItems.BOWSTRING.get())),
 	LINDON(1050, 16, 1.25F, 12, () -> Ingredient.of(ExtendedItems.BOWSTRING.get())),
 	LOTHLORIEN(1050, 16, 1.25F, 12, () -> Ingredient.of(ExtendedItems.BOWSTRING.get())),
+	WOOD_ELVEN(1050, 16, 1.25F, 12, () -> Ingredient.of(ExtendedItems.BOWSTRING.get())),
 	ROHAN(525, 20, 1.04F, 12, () -> Ingredient.of(ExtendedItems.BOWSTRING.get()));
 
 	private final int bowDurability;
