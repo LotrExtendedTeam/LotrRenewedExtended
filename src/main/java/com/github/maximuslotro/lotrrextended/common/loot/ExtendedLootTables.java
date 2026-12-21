@@ -108,6 +108,7 @@ public class ExtendedLootTables {
 	public static final ResourceLocation ISENGARD_MINE_CHEST = registerChest("isengard_mine");
 	public static final ResourceLocation ISENGARD_ORTHANC_FOOD_CHEST = registerChest("isengard_orthanc_food");
 	public static final ResourceLocation ISENGARD_ORTHANC_BIRD_CHEST = registerChest("isengard_orthanc_bird");
+	public static final ResourceLocation ISENGARD_ORTHANC_PIPEWEED_CHEST = registerChest("isengard_orthanc_pipeweed");
 
 	public static final ResourceLocation DUNLAND_HOUSE_CHEST = registerChest("dunland_house");
 	public static final ResourceLocation DUNLAND_SMITHY_CHEST = registerChest("dunland_smithy");
