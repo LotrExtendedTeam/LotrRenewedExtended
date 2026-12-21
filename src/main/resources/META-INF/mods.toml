@@ -49,4 +49,3 @@ side="BOTH"
 [modproperties.lotrextended] 
 configuredBackground="lotrextended:textures/block/amethyst_block.png"
 catalogueItemIcon = "lotrextended:hobbit_marriage_ring"
-catalogueBackground = "assets/lotrextended/background.png" ## not used until 1.19.2
