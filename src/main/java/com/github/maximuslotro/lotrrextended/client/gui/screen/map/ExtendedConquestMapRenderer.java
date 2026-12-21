@@ -18,8 +18,6 @@ import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandle
 import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 
-import lotr.common.data.LOTRLevelData;
-import lotr.common.data.LOTRPlayerData;
 import lotr.common.fac.Faction;
 import lotr.common.fac.FactionRegion;
 import lotr.common.fac.FactionSettings;
@@ -62,12 +60,6 @@ public class ExtendedConquestMapRenderer {
 	public void init() {
 		rotateRegion();
 		sendRequestPacket();
-	}
-
-	public boolean isPledged() {
-		Minecraft mc = mapScreen.getMinecraft();
-		LOTRPlayerData pd = LOTRLevelData.clientInstance().getData(mc.player);
-		return pd.getAlignmentData().getPledgeFaction()!=null;
 	}
 
 	public void handleFactionSlider(double percent) {
@@ -120,7 +112,7 @@ public class ExtendedConquestMapRenderer {
 	}
 
 	public void renderConquest(MatrixStack matrixStack, int mouseX, int mouseY) {
-		if(selectedFaction==null || conquestData.isConquestMapEmpty() || !isPledged()) {
+		if(selectedFaction==null || conquestData.isConquestMapEmpty() || !conquestData.isPledged()) {
 			return;
 		}
 		matrixStack.pushPose();
@@ -201,7 +193,7 @@ public class ExtendedConquestMapRenderer {
 	}
 
 	public void renderConquestOverlay(MatrixStack matrixStack, int mouseX, int mouseY) {
-		if(!isPledged()) {
+		if(!conquestData.isPledged()) {
 			renderNotPledgedOverlay(matrixStack);
 			return;
 		}
