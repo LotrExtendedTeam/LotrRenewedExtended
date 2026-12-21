@@ -523,6 +523,7 @@ public class ExtendedCrucibleRecipiesGenerator extends ExtendedCraftingHelper {
 		makeCrucibleRecipe(consumer, ExtendedItems.DUNLENDING_SHIELD, ()->Items.IRON_INGOT);
 		makeCrucibleRecipe(consumer, ExtendedItems.ARNOR_SHIELD, ()->Items.IRON_INGOT);
 		makeCrucibleRecipe(consumer, ExtendedItems.BLACKROOT_VALE_SHIELD, ()->Items.IRON_INGOT);
+		makeCrucibleRecipe(consumer, ExtendedItems.PELARGIR_VALE_SHIELD, ()->Items.IRON_INGOT);
 
 		makeCrucibleRecipe(consumer, ExtendedItems.DOL_GULDUR_SWORD, LOTRItems.ORC_STEEL_INGOT, 2);
 		makeCrucibleRecipe(consumer, ExtendedItems.DOL_GULDUR_SHOVEL, LOTRItems.ORC_STEEL_INGOT);

@@ -1234,6 +1234,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeShieldRecipe(consumer, ExtendedItems.DUNLENDING_SHIELD, Tags.Items.INGOTS_IRON, "iron_ingot", LOTRRecipes.DUNLENDING_CRAFTING);
 		makeShieldRecipe(consumer, ExtendedItems.DWARVEN_SHIELD, ExtendedTags.Items.DWARVEN_STEEL_INGOT, "dwarven_steel_ingot", LOTRRecipes.DWARVEN_CRAFTING);
 		makeShieldExtraRecipe(consumer, ExtendedItems.BLACKROOT_VALE_SHIELD, Tags.Items.INGOTS_IRON, LOTRItems.BLACKROOT, LOTRRecipes.GONDOR_CRAFTING);
+		makeShieldExtraRecipe(consumer, ExtendedItems.PELARGIR_VALE_SHIELD, Tags.Items.INGOTS_IRON, ()->Items.COD, LOTRRecipes.GONDOR_CRAFTING);
 		//Banners and patterns
 		makeBannerAndPatternRecipe(consumer, ExtendedItems.DUNEDAIN_BANNER, ExtendedItems.DUNEDAIN_BANNER_PATTERN, LOTRRecipes.RANGER_CRAFTING);
 		makeBannerAndPatternRecipe(consumer, ExtendedItems.HOBBIT_BANNER, ExtendedItems.HOBBIT_BANNER_PATTERN, LOTRRecipes.HOBBIT_CRAFTING);

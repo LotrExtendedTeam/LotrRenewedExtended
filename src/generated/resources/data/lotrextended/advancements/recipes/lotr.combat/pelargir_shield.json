@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "lotrextended:pelargir_shield"
+    ]
+  },
+  "criteria": {
+    "has_cod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:cod"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "lotrextended:pelargir_shield"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_cod",
+      "has_the_recipe"
+    ]
+  ]
+}
