@@ -11,6 +11,7 @@ modId="lotrextended"
 version="${mod_version}"
 displayName="LOTR Renewed Extended"
 logoFile="logo.png"
+logoBlur=false
 updateJSONURL="https://raw.githubusercontent.com/maximuslotro/ModUpdateChecker/main/RenewedExtendedVersions.json"
 displayURL="https://curseforge.com/minecraft/mc-mods/lotr-renewed-extended"
 credits="I'd like to thank everyone who made this mod possable."
@@ -30,6 +31,7 @@ mandatory=true
 versionRange="${minecraft_version_range}"
 ordering="NONE"
 side="BOTH"
+
 [[dependencies.lotrextended]]
 modId="forge"
 mandatory=true
@@ -40,6 +42,11 @@ side="BOTH"
 [[dependencies.lotrextended]]
 modId="lotr"
 mandatory=true
-versionRange="[0,)"
+versionRange="[Renewed-5.5]"
 ordering="AFTER"
 side="BOTH"
+
+[modproperties.lotrextended] 
+configuredBackground="lotrextended:textures/block/amethyst_block.png"
+catalogueItemIcon = "lotrextended:hobbit_marriage_ring"
+catalogueBackground = "assets/lotrextended/background.png" ## not used until 1.19.2
