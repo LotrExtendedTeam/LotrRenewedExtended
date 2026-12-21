@@ -19,30 +19,27 @@ public class ExtendedSConquestDataPacket {
 	private final boolean shouldReset;
 	private final Map<ExtendedConquestPos, ExtendedConquestRegion> conquestMap;
 	private final int conquestScale;
-	private final boolean pledged;
 
-	private ExtendedSConquestDataPacket(boolean pShouldReset, boolean pPledged, int pConquestScale, Map<ExtendedConquestPos, ExtendedConquestRegion> pConquestMap) {
+	private ExtendedSConquestDataPacket(boolean pShouldReset, int pConquestScale, Map<ExtendedConquestPos, ExtendedConquestRegion> pConquestMap) {
 		this.shouldReset = pShouldReset;
-		this.pledged = pPledged;
 		this.conquestScale = pConquestScale;
 		this.conquestMap = pConquestMap;
 	}
 
 	public static ExtendedSConquestDataPacket forData(int pConquestScale, Map<ExtendedConquestPos, ExtendedConquestRegion> pConquestMap) {
-		return new ExtendedSConquestDataPacket(false, true, pConquestScale, pConquestMap);
+		return new ExtendedSConquestDataPacket(false, pConquestScale, pConquestMap);
 	}
 
 	public static ExtendedSConquestDataPacket makeResetPacket(int pConquestScale) {
-		return new ExtendedSConquestDataPacket(true, true, pConquestScale, Collections.emptyMap());
+		return new ExtendedSConquestDataPacket(true, pConquestScale, Collections.emptyMap());
 	}
 
 	public static ExtendedSConquestDataPacket makeNotPledged() {
-		return new ExtendedSConquestDataPacket(true, false, 0, Collections.emptyMap());
+		return new ExtendedSConquestDataPacket(true, 0, Collections.emptyMap());
 	}
 
 	public static void encode(ExtendedSConquestDataPacket packet, PacketBuffer buf) {
 		buf.writeBoolean(packet.shouldReset);
-		buf.writeBoolean(packet.pledged);
 		buf.writeInt(packet.conquestScale);
 		buf.writeInt(packet.conquestMap.size());
 		for(ExtendedConquestRegion region : packet.conquestMap.values()) {
@@ -52,7 +49,6 @@ public class ExtendedSConquestDataPacket {
 
 	public static ExtendedSConquestDataPacket decode(PacketBuffer buf) {
 		boolean shouldReset = buf.readBoolean();
-		boolean pledged = buf.readBoolean();
 		int conquestScale = buf.readInt();
 		int mapSize = buf.readInt();
 		Map<ExtendedConquestPos, ExtendedConquestRegion> conquestMap = new HashMap<>(Math.max(0, mapSize));
@@ -60,7 +56,7 @@ public class ExtendedSConquestDataPacket {
 			ExtendedConquestRegion region = ExtendedConquestRegion.readBuf(buf);
 			conquestMap.put(region.getConquestPos(), region);
 		}
-		return new ExtendedSConquestDataPacket(shouldReset, pledged, conquestScale, conquestMap);
+		return new ExtendedSConquestDataPacket(shouldReset, conquestScale, conquestMap);
 	}
 
 	public int getConquestScale() {
@@ -76,7 +72,6 @@ public class ExtendedSConquestDataPacket {
 		context.get().enqueueWork(() -> {
 			DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->  {
 				ExtendedConquestDataHolder holder = ExtendedLevelData.clientInstance().getConquestData();
-				holder.setPledged(packet.pledged);
 				if(packet.shouldReset) {
 					holder.setGridSquareScale(packet.conquestScale);
 					holder.clearConquestMap();

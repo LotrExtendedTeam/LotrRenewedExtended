@@ -45,8 +45,6 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private final float maxZoom = 16.0f;
 	private double zoomAnchorX;
 	private double zoomAnchorY;
-	private double zoomAnchorMapX;
-	private double zoomAnchorMapZ;
 	private static final int ZOOM_DURATION_TICKS = 8;
 	private int zoomTick = 0;
 	// Map render data
@@ -235,7 +233,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		if(isConquestPledgeBlocked() || super.mouseScrolled(mouseX, mouseY, delta)) {
 			return true;
 		}else {
-			if (delta != 0) {
+			if (delta != 0 && this.zoomTick == 0) {
 				return scrollByLevel(delta > 0 ? 1 : -1, mouseX, mouseY);
 			}
 			return false;
@@ -261,7 +259,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	}
 
 	public boolean isConquestPledgeBlocked() {
-		return this.showConquest && !this.conquestRenderer.conquestData.isPledged();
+		return this.showConquest && !this.conquestRenderer.isPledged();
 	}
 
 	public boolean scrollByLevel(int addition) {
@@ -274,7 +272,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			return false;
 		}
 		float newTargetZoom = MathHelper.clamp((float) Math.pow(2.0, newZoomLevel), this.minZoom, this.maxZoom);
-		if(Math.abs(newTargetZoom - this.zoomTarget) < 0.0001f && this.zoomTick > 0) {
+		if(Math.abs(newTargetZoom - this.zoomTarget) < 0.000001f && this.zoomTick > 0) {
 			return true;
 		}
 		this.zoomStart = this.zoom;
@@ -282,8 +280,6 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		this.zoomTarget = newTargetZoom;
 		this.zoomAnchorX = mouseX;
 		this.zoomAnchorY = mouseY;
-		this.zoomAnchorMapX = screenToMapPixelX(mouseX);
-		this.zoomAnchorMapZ = screenToMapPixelZ(mouseY);
 		this.zoomTick = 1;
 		return true;
 	}
@@ -337,7 +333,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			if(zoomProgress >= 1.0f) {
 				desiredZoom = this.zoomTarget;
 			}
-			if(previousFrameZoom > 0.0f && Math.abs(desiredZoom - previousFrameZoom) > 1e-6f) {
+			if(previousFrameZoom > 0.0f && Math.abs(desiredZoom - previousFrameZoom) > 1e-8f) {
 				float ratio = desiredZoom / previousFrameZoom;
 				this.offsetX = this.zoomAnchorX - (this.zoomAnchorX - this.offsetX) * ratio;
 				this.offsetZ = this.zoomAnchorY - (this.zoomAnchorY - this.offsetZ) * ratio;
