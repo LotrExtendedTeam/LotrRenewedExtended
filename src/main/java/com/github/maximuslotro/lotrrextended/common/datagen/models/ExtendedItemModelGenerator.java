@@ -9,38 +9,10 @@ import java.util.Set;
 import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.client.render.item.ExtendedItemModelsProperties;
 import com.github.maximuslotro.lotrrextended.client.render.model.ExtendedTransformWrapperModelBuilder;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedBarsBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedBirdcageBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedCakeBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedChainBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedCrystalChandelierBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedFlowerBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedFlowerEffectlessBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedLanternElvenBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedLargeFlowerPotBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedNarsilShardsBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedSaplingBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedStandingSignBlock;
-import com.github.maximuslotro.lotrrextended.common.block.ExtendedVineBlock;
+import com.github.maximuslotro.lotrrextended.common.block.*;
 import com.github.maximuslotro.lotrrextended.common.block.containers.ExtendedLargePotBlock;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedBerryItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedBowItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedBrandingIronItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedChiselItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedCoinItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedCommandHornItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedCrossbowItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedDaggerItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedEntitySpawnerItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedLeatherHatItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedMCBannerItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedMattockItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedSwordItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedModifierScrollItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedPikeItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedStaffItem;
-import com.github.maximuslotro.lotrrextended.common.item.ExtendedThrowableAxeItem;
+import com.github.maximuslotro.lotrrextended.common.item.*;
 import com.google.common.collect.ImmutableSet;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -61,6 +33,7 @@ import lotr.common.item.SpearItem;
 import lotr.common.item.VesselDrinkItem;
 import net.minecraft.block.CropsBlock;
 import net.minecraft.block.DoorBlock;
+import net.minecraft.client.renderer.model.BlockModel.GuiLight;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.DirectoryCache;
 import net.minecraft.data.IDataProvider;
@@ -76,6 +49,7 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.model.generators.ItemModelBuilder;
 import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.client.model.generators.ModelBuilder;
+import net.minecraftforge.client.model.generators.ModelBuilder.Perspective;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.registries.ForgeRegistryEntry;
@@ -87,7 +61,7 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 		"item/gondor_dagger", "item/harad_dagger", "item/iron_dagger", "item/lindon_dagger",
 		"item/mithril_dagger", "item/mordor_dagger", "item/rivendell_dagger", "item/rohan_dagger",
 		"item/stone_dagger", "item/umbar_dagger", "item/uruk_dagger", "item/wood_elven_dagger", "item/wooden_dagger");
-	private static final Gson GSON = (new GsonBuilder()).setPrettyPrinting().create();
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	public ExtendedItemModelGenerator(DataGenerator generator, String modid, ExistingFileHelper existingFileHelper) {
 		super(generator, modid, existingFileHelper);
@@ -301,11 +275,9 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 			}
 			if(item.get() instanceof LOTRShieldItem) {
 				try {
-					getExistingFile(itemLocation(item.get()));
-					getExistingFile(itemLocation(item.get(), "_blocking"));
+					genShield(item.get());
 				}catch(IllegalStateException e) {
-					System.out.println("Missing shield model: "+item.getId().getPath());
-					System.out.println("Missing shield model: "+item.getId().getPath()+"_blocking");
+					System.out.println(e.getMessage());
 				}
 				continue;
 			}
@@ -516,6 +488,27 @@ public class ExtendedItemModelGenerator extends ItemModelProvider {
 		builder.override().model(builder_golden).predicate(ExtendedItemModelsProperties.scroll_type, 3);
 		return builder_wooden;
 	}
+
+	private void genShield(Item item) {
+		ItemModelBuilder shieldModelGenerated = withExistingParent(item.getRegistryName().toString(), item.getRegistryName().getNamespace()+":template_"+item.getRegistryName().getPath().toString());
+		shieldModelGenerated.guiLight(GuiLight.FRONT);
+		shieldModelGenerated.transforms().transform(Perspective.GUI).rotation(19, 129, 0).translation(0, 4.25f, 0).scale(0.5f).end();
+		shieldModelGenerated.transforms().transform(Perspective.GROUND).translation(0, 5.75f, 0).scale(0.3f).end();
+		ItemModelBuilder shieldModelGeneratedBlocking = withExistingParent(item.getRegistryName().toString()+"_blocking", shieldModelGenerated.getLocation());
+		shieldModelGeneratedBlocking.transforms().transform(Perspective.THIRDPERSON_LEFT).rotation(36, -38, 4).translation(1.25f, 5.5f, 3.75f).scale(0.75f).end();
+		shieldModelGeneratedBlocking.transforms().transform(Perspective.THIRDPERSON_RIGHT).rotation(36, -38, 4).translation(1.25f, 5.5f, 3.75f).scale(0.75f).end();
+		shieldModelGeneratedBlocking.transforms().transform(Perspective.FIRSTPERSON_LEFT).rotation(0, -10, -2).translation(-4f, 3f, -1.75f).end();
+		shieldModelGeneratedBlocking.transforms().transform(Perspective.FIRSTPERSON_RIGHT).rotation(0, -10, -2).translation(-4f, 3f, -1.75f).end();
+		//shieldModelGeneratedBlocking.override().model(shieldModelGeneratedBlocking).predicate(new ResourceLocation("blocking"), 1);
+		shieldModelGenerated.override().model(shieldModelGeneratedBlocking).predicate(new ResourceLocation("blocking"), 1);
+		/* TODO validate BlockBench shield model for proper parent "lotr:item/template_shield"
+		ModelFile sheildModelBlockBench = shieldModelGenerated.parent;
+		ModelFile blockBenchModelParent = sheildModelBlockBench.parent;
+		if(!blockBenchModelParent.getLocation().toString().equals("lotr:item/template_shield")) {
+			ExtendedLog.warn("Shield Model {} does not have lotr:item/template_shield set as parent", blockBenchModelParent.getLocation().toString());
+		}*/
+	}
+
 
 	private ItemModelBuilder genCrossbow(Item item, ResourceLocation location) {
 		ItemModelBuilder builder = gen(withExistingParent(item.getRegistryName().toString(), mcLoc("item/crossbow")), new ResourceLocation(location.toString()+"_standby"));

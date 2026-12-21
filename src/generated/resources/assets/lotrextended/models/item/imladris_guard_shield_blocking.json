@@ -1,0 +1,73 @@
+{
+  "parent": "lotrextended:item/imladris_guard_shield",
+  "display": {
+    "thirdperson_lefthand": {
+      "rotation": [
+        36,
+        -38,
+        4
+      ],
+      "translation": [
+        1.25,
+        5.5,
+        3.75
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        36,
+        -38,
+        4
+      ],
+      "translation": [
+        1.25,
+        5.5,
+        3.75
+      ],
+      "scale": [
+        0.75,
+        0.75,
+        0.75
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -10,
+        -2
+      ],
+      "translation": [
+        -4,
+        3,
+        -1.75
+      ],
+      "scale": [
+        0,
+        0,
+        0
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -10,
+        -2
+      ],
+      "translation": [
+        -4,
+        3,
+        -1.75
+      ],
+      "scale": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}
