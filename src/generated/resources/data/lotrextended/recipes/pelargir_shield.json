@@ -1,0 +1,23 @@
+{
+  "type": "lotr:faction_shaped",
+  "table": "lotr:gondor",
+  "pattern": [
+    "PIP",
+    "PPP",
+    "EPE"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "E": {
+      "item": "minecraft:cod"
+    }
+  },
+  "result": {
+    "item": "lotrextended:pelargir_shield"
+  }
+}
