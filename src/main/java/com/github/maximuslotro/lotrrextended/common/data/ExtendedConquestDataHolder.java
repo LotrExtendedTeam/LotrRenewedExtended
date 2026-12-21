@@ -31,10 +31,7 @@ import net.minecraft.util.math.vector.Vector3d;
 import net.minecraft.util.math.vector.Vector3i;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.world.server.ServerWorld;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
 
-// TODO add missing logic
 public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder {
 	private final Map<ExtendedConquestPos, ExtendedConquestRegion> conquestMap = new ConcurrentHashMap<>();
 	private File conquestFilesFolder;
@@ -48,7 +45,6 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 	private float globalConquestDecayRate=1.0F;
 	private boolean lazyLoadedData = false;
 	// Only present on client
-	private boolean isPledged = false;
 
 	public ExtendedConquestDataHolder(ExtendedLevelData pHolder) {
 		super(pHolder);
@@ -319,16 +315,6 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 		this.gridSquareScale = pPacket.getConquestScale();
 		this.conquestMap.clear();
 		this.conquestMap.putAll(pPacket.getConquestMap());
-	}
-
-	@OnlyIn(value = Dist.CLIENT)
-	public boolean isPledged() {
-		return isPledged;
-	}
-
-	@OnlyIn(value = Dist.CLIENT)
-	public void setPledged(boolean isPledged) {
-		this.isPledged = isPledged;
 	}
 
 	@Override

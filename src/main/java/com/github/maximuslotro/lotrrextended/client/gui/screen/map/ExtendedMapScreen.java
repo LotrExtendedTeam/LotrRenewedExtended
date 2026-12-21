@@ -10,7 +10,10 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import lotr.client.LOTRKeyHandler;
+import lotr.client.MapImageTextures;
+import lotr.common.world.map.MapSettings;
 import lotr.common.world.map.MapSettingsManager;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
@@ -45,8 +48,6 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	private final float maxZoom = 16.0f;
 	private double zoomAnchorX;
 	private double zoomAnchorY;
-	private double zoomAnchorMapX;
-	private double zoomAnchorMapZ;
 	private static final int ZOOM_DURATION_TICKS = 8;
 	private int zoomTick = 0;
 	// Map render data
@@ -82,13 +83,14 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	@Override
 	protected void init() {
 		super.init();
-		MapSettingsManager mapSettings = MapSettingsManager.clientInstance();
-		this.mapOriginX = mapSettings.getCurrentLoadedMap().getOriginX();
-		this.mapOriginZ = mapSettings.getCurrentLoadedMap().getOriginZ();
-		this.mapWidth = mapSettings.getCurrentLoadedMap().getWidth();
-		this.mapHeight = mapSettings.getCurrentLoadedMap().getHeight();
-		this.mapScale = 1 << mapSettings.getCurrentLoadedMap().getScalePower();
+		MapSettings mapSettings = MapSettingsManager.clientInstance().getLoadedMapOrLoadDefault(Minecraft.getInstance().getResourceManager());
+		this.mapOriginX = mapSettings.getOriginX();
+		this.mapOriginZ = mapSettings.getOriginZ();
+		this.mapWidth = mapSettings.getWidth();
+		this.mapHeight = mapSettings.getHeight();
+		this.mapScale = 1 << mapSettings.getScalePower();
 		this.MAP_TEXTURE = new ResourceLocation("lotr", "textures/map/loaded_map.png");
+		MapImageTextures.INSTANCE.loadMapTexturesIfNew(mapSettings);
 		ResourceLocation overlay = new ResourceLocation("lotrextended", "textures/map/middle_earth_overlay.png");
 		if(getMinecraft().getResourceManager().hasResource(overlay)) {
 			this.MAP_TEXTURE_OVERLAY = overlay;
@@ -235,7 +237,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		if(isConquestPledgeBlocked() || super.mouseScrolled(mouseX, mouseY, delta)) {
 			return true;
 		}else {
-			if (delta != 0) {
+			if (delta != 0 && this.zoomTick == 0) {
 				return scrollByLevel(delta > 0 ? 1 : -1, mouseX, mouseY);
 			}
 			return false;
@@ -261,7 +263,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 	}
 
 	public boolean isConquestPledgeBlocked() {
-		return this.showConquest && !this.conquestRenderer.conquestData.isPledged();
+		return this.showConquest && !this.conquestRenderer.isPledged();
 	}
 
 	public boolean scrollByLevel(int addition) {
@@ -274,7 +276,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			return false;
 		}
 		float newTargetZoom = MathHelper.clamp((float) Math.pow(2.0, newZoomLevel), this.minZoom, this.maxZoom);
-		if(Math.abs(newTargetZoom - this.zoomTarget) < 0.0001f && this.zoomTick > 0) {
+		if(Math.abs(newTargetZoom - this.zoomTarget) < 0.000001f && this.zoomTick > 0) {
 			return true;
 		}
 		this.zoomStart = this.zoom;
@@ -282,8 +284,6 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		this.zoomTarget = newTargetZoom;
 		this.zoomAnchorX = mouseX;
 		this.zoomAnchorY = mouseY;
-		this.zoomAnchorMapX = screenToMapPixelX(mouseX);
-		this.zoomAnchorMapZ = screenToMapPixelZ(mouseY);
 		this.zoomTick = 1;
 		return true;
 	}
@@ -337,7 +337,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			if(zoomProgress >= 1.0f) {
 				desiredZoom = this.zoomTarget;
 			}
-			if(previousFrameZoom > 0.0f && Math.abs(desiredZoom - previousFrameZoom) > 1e-6f) {
+			if(previousFrameZoom > 0.0f && Math.abs(desiredZoom - previousFrameZoom) > 1e-8f) {
 				float ratio = desiredZoom / previousFrameZoom;
 				this.offsetX = this.zoomAnchorX - (this.zoomAnchorX - this.offsetX) * ratio;
 				this.offsetZ = this.zoomAnchorY - (this.zoomAnchorY - this.offsetZ) * ratio;
