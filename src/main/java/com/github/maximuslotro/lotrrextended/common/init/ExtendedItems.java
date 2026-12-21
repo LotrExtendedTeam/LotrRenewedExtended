@@ -942,6 +942,8 @@ public class ExtendedItems {
 	public static RegistryObject<Item> LINDON_LONGSPEAR = regItem("lindon_longspear", () -> new ExtendedPikeItem(LOTRMaterial.LINDON.asTool(), LOTRItemGroups.COMBAT));
 	// Lothlorien
 	public static RegistryObject<Item> LOTHLORIEN_BOW = regItem("lothlorien_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.LOTHLORIEN));
+	// Wood Elven
+	public static RegistryObject<Item> WOOD_ELVEN_BOW = regItem("wood_elven_bow", () -> new ExtendedBowItem(ExtendedBowMaterial.WOOD_ELVEN));
 	// Galvorn
 	public static RegistryObject<Item> GALVORN_HELMET = regItem("galvorn_helmet", () -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.HEAD, "helmet"));
 	public static RegistryObject<Item> GALVORN_CHESTPLATE = regItem("galvorn_chestplate",() -> new LOTRArmorItem(LOTRMaterial.valueOf("GALVORN"), EquipmentSlotType.CHEST));
