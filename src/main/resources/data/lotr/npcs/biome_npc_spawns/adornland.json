@@ -1,0 +1,34 @@
+{
+  "faction_spawn_lists": [
+    {
+      "faction": "lotr:isengard",
+      "base_weight": 5,
+      "lists": [
+        {
+          "list": "lotr:uruk_hai",
+          "weight": 3
+        },
+        {
+          "list": "lotr:isengard_wargs",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "faction": "lotr:dunland",
+      "base_weight": 50,
+      "lists": [
+        {
+          "list": "lotr:dunlendings",
+          "weight": 3
+        },
+        {
+          "list": "lotr:dunlending_warriors",
+          "weight": 1
+        }
+      ]
+    }
+  ],
+  "npc_density": 0.5,
+  "allow_darkness_spawns_in_daytime": true
+}
