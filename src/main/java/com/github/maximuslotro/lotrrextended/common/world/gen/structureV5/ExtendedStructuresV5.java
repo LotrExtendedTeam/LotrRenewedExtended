@@ -97,6 +97,7 @@ public class ExtendedStructuresV5 {
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> ISENGARD_GATEHOUSE = STRUCTURE_REGISTRY.register("isengard_gatehouse", () -> new ExtendedStructureIsengardGatehouse(ExtendedStructureType.ISENGARD));
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> ORTHANC = STRUCTURE_REGISTRY.register("orthanc", () -> new ExtendedStructureOrthanc(ExtendedStructureType.ISENGARD));
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> ISENGARD_CAMP = STRUCTURE_REGISTRY.register("isengard_camp", () -> new ExtendedIsengardStructure(ExtendedStructureType.ISENGARD));
+	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> URUK_HIGHLANDS_CAMP = STRUCTURE_REGISTRY.register("uruk_highlands_camp", () -> new ExtendedCheckAreaChunkFlatStructure(ExtendedStructureType.ISENGARD));
 
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> DUNLAND_HILLFORT = STRUCTURE_REGISTRY.register("dunland_hillfort", () -> new ExtendedCheckAreaCrossStructure(ExtendedStructureType.DUNLAND));
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> DUNLAND_VILLAGE = STRUCTURE_REGISTRY.register("dunland_village", () -> new ExtendedCheckAreaCrossStructure(ExtendedStructureType.DUNLAND));
@@ -104,6 +105,8 @@ public class ExtendedStructuresV5 {
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> IRON_HILLS_MINE = STRUCTURE_REGISTRY.register("iron_hills_mine", () -> new ExtendedCheckAreaChunkStructure(ExtendedStructureType.IRON_HILLS));
 
 	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> CAPTAIN_TOWERS = STRUCTURE_REGISTRY.register("captain_tower", () -> new ExtendedCheckAreaChunkStructure(ExtendedStructureType.ANY));
+
+	public static final RegistryObject<Structure<ExtendedSinglePoolConfig>> ADORNLAND_URUK_CAMP = STRUCTURE_REGISTRY.register("adornland_uruk_camp", () -> new ExtendedCheckAreaChunkFlatStructure(ExtendedStructureType.ANY));
 
 	/**
 	 * Initializes and registers all custom structures with their generation parameters.
@@ -162,6 +165,8 @@ public class ExtendedStructuresV5 {
 		register(DUNLAND_VILLAGE.get(), true,          30, 10, 79907);
 		register(IRON_HILLS_MINE.get(), false,         30, 15, 984898);
 		register(CAPTAIN_TOWERS.get(), false,          80, 30, 598385890);
+		register(ADORNLAND_URUK_CAMP.get(), true,      80, 30, 94094904);
+		register(URUK_HIGHLANDS_CAMP.get(), true,      45, 15, 476438344);
 	}
 
 	/**

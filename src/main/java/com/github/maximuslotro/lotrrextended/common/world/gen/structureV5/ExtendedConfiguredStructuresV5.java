@@ -103,6 +103,9 @@ public class ExtendedConfiguredStructuresV5 {
 	public static StructureFeature<?, ?> CONFIGURED_UMBAR_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/umbar_captain")));
 	public static StructureFeature<?, ?> CONFIGURED_WOODLAND_REALM_CAPTAIN_TOWER = register(ExtendedStructuresV5.CAPTAIN_TOWERS.get().configured(new ExtendedSinglePoolConfig("captains/woodland_realm_captain")));
 
+	public static StructureFeature<?, ?> CONFIGURED_ADORNLAND_URUK_CAMP = register(ExtendedStructuresV5.ADORNLAND_URUK_CAMP.get().configured(new ExtendedSinglePoolConfig("adornland/uruk_starts")));
+	public static StructureFeature<?, ?> CONFIGURED_URUK_HIGHLANDS_CAMP = register(ExtendedStructuresV5.URUK_HIGHLANDS_CAMP.get().configured(new ExtendedSinglePoolConfig("adornland/uruk_starts")));
+
 	/**
      * Empty method intended to be called to ensure static initialization of this class
      * and the registration of configured structures.
