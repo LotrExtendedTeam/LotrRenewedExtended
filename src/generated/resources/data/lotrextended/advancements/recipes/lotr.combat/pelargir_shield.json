@@ -6,12 +6,12 @@
     ]
   },
   "criteria": {
-    "has_cod": {
+    "has_cyan_dye": {
       "trigger": "minecraft:inventory_changed",
       "conditions": {
         "items": [
           {
-            "item": "minecraft:cod"
+            "item": "minecraft:cyan_dye"
           }
         ]
       }
@@ -25,7 +25,7 @@
   },
   "requirements": [
     [
-      "has_cod",
+      "has_cyan_dye",
       "has_the_recipe"
     ]
   ]

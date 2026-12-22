@@ -441,35 +441,43 @@ public class ExtendedCraftingHelper extends RecipeProvider {
 	}
 
 	protected void makeBannerAndPatternRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> banner, Supplier<? extends Item> pattern, FactionBasedRecipeType<ICraftingRecipe> table) {
-		GENERATEDRECIPES.add(banner.get().getRegistryName().getPath());
-		ExtendedFactionShapedRecipeBuilder.shaped(banner.get(), table)
-		.pattern("W")
-		.pattern("S")
-		.pattern("P")
-		.define('W', Ingredient.of(ExtendedTags.Items.WOOL_BLOCKS))
-		.define('S', Ingredient.of(STICKS))
-		.define('P', Ingredient.of(PLANKS))
-		.unlockedBy("has_wool", has(ExtendedTags.Items.WOOL_BLOCKS))
-		.save(consumer, banner);
-		GENERATEDRECIPES.add(pattern.get().getRegistryName().getPath());
-		ExtendedFactionShapelessRecipeBuilder.shapeless(pattern.get(), table)
-		.requires(Items.PAPER)
-		.requires(banner.get())
-		.unlockedBy("has_"+banner.get().getRegistryName().getPath(), has(banner.get()))
-		.save(consumer, pattern);
+		makeBannerAndPatternRecipe(consumer, banner, pattern, null, table);
 	}
-	protected void makeBannerRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> banner, FactionBasedRecipeType<ICraftingRecipe> table) {
+
+	protected void makeBannerAndPatternRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> banner, Supplier<? extends Item> pattern, Ingredient altItem, FactionBasedRecipeType<ICraftingRecipe> table) {
 		GENERATEDRECIPES.add(banner.get().getRegistryName().getPath());
-		ExtendedFactionShapedRecipeBuilder.shaped(banner.get(), table)
-		.pattern("W")
-		.pattern("S")
-		.pattern("P")
-		.define('W', Ingredient.of(ExtendedTags.Items.WOOL_BLOCKS))
-		.define('S', Ingredient.of(STICKS))
-		.define('P', Ingredient.of(PLANKS))
-		.unlockedBy("has_wool", has(ExtendedTags.Items.WOOL_BLOCKS))
-		.save(consumer, banner);
+		if(altItem!=null) {
+			ExtendedFactionShapedRecipeBuilder.shaped(banner.get(), table)
+			.pattern("WA")
+			.pattern("S ")
+			.pattern("P ")
+			.define('W', Ingredient.of(ExtendedTags.Items.WOOL_BLOCKS))
+			.define('S', Ingredient.of(STICKS))
+			.define('P', Ingredient.of(PLANKS))
+			.define('A', altItem)
+			.unlockedBy("has_wool", has(ExtendedTags.Items.WOOL_BLOCKS))
+			.save(consumer, banner);
+		}else {
+			ExtendedFactionShapedRecipeBuilder.shaped(banner.get(), table)
+			.pattern("W")
+			.pattern("S")
+			.pattern("P")
+			.define('W', Ingredient.of(ExtendedTags.Items.WOOL_BLOCKS))
+			.define('S', Ingredient.of(STICKS))
+			.define('P', Ingredient.of(PLANKS))
+			.unlockedBy("has_wool", has(ExtendedTags.Items.WOOL_BLOCKS))
+			.save(consumer, banner);
+		}
+		if(pattern!=null) {
+			GENERATEDRECIPES.add(pattern.get().getRegistryName().getPath());
+			ExtendedFactionShapelessRecipeBuilder.shapeless(pattern.get(), table)
+			.requires(Items.PAPER)
+			.requires(banner.get())
+			.unlockedBy("has_"+banner.get().getRegistryName().getPath(), has(banner.get()))
+			.save(consumer, pattern);
+		}
 	}
+
 	protected void makeBannerPatternRecipe(Consumer<IFinishedRecipe> consumer, Supplier<? extends Item> banner, Supplier<? extends Item> pattern, FactionBasedRecipeType<ICraftingRecipe> table) {
 		GENERATEDRECIPES.add(pattern.get().getRegistryName().getPath());
 		ExtendedFactionShapelessRecipeBuilder.shapeless(pattern.get(), table)

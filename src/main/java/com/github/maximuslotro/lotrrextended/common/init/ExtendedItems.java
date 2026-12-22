@@ -632,6 +632,7 @@ public class ExtendedItems {
 	public static RegistryObject<Item> RIVENDELL_BANNER = regItem("rivendell_banner", () -> new ExtendedMCBannerItem(ExtendedBlocks.RIVENDELL_BANNER.get(), ExtendedBlocks.RIVENDELL_WALL_BANNER.get(), new Properties().stacksTo(16).tab(LOTRItemGroups.DECO)));
 	public static RegistryObject<Item> ROHAN_BANNER = regItem("rohan_banner", () -> new ExtendedMCBannerItem(ExtendedBlocks.ROHAN_BANNER.get(), ExtendedBlocks.ROHAN_WALL_BANNER.get(), new Properties().stacksTo(16).tab(LOTRItemGroups.DECO)));
 	public static RegistryObject<Item> WOODLAND_REALM_BANNER = regItem("woodland_realm_banner", () -> new ExtendedMCBannerItem(ExtendedBlocks.WOODLAND_REALM_BANNER.get(), ExtendedBlocks.WOODLAND_REALM_WALL_BANNER.get(), new Properties().stacksTo(16).tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> PELARGIR_BANNER = regItem("pelargir_banner", () -> new ExtendedMCBannerItem(ExtendedBlocks.PELARGIR_BANNER.get(), ExtendedBlocks.PELARGIR_WALL_BANNER.get(), new Properties().stacksTo(16).tab(LOTRItemGroups.DECO)));
 
 	public static RegistryObject<Item> ELFSONG = regBlockItem(ExtendedBlocks.ELFSONG, LOTRItemGroups.DECO);
 	public static RegistryObject<Item> FANGORNS_BEARD = regBlockItem(ExtendedBlocks.FANGORNS_BEARD, LOTRItemGroups.DECO);
@@ -914,6 +915,7 @@ public class ExtendedItems {
 	//Gondor equipment
 	public static RegistryObject<Item> BLACKROOT_VALE_SHIELD = regItem("blackroot_vale_shield", () -> new LOTRShieldItem(LOTRMaterial.GONDOR));
 	public static RegistryObject<Item> PELARGIR_VALE_SHIELD = regItem("pelargir_shield", () -> new LOTRShieldItem(LOTRMaterial.GONDOR));
+	public static RegistryObject<Item> LEBENNIN_SHIELD = regItem("lebennin_shield", () -> new LOTRShieldItem(LOTRMaterial.GONDOR));
 
 	//Blue Mountains equipment
 	public static RegistryObject<Item> DWARVEN_SHIELD = regItem("dwarven_shield", () -> new LOTRShieldItem(LOTRMaterial.DWARVEN));
