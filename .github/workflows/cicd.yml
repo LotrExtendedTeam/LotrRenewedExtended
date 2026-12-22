@@ -129,7 +129,7 @@ jobs:
               WORLD_NOTE="**Do NOT Open Existing Worlds:** Always test on a brand-new world or a separate backup copy. Loading existing saves can cause world corruption or permanent data loss."
             fi
 
-            RELEASE_TITLE="LotR Renewed Extended ${VERSION} ${CHANNEL_SHORT} ${PRE_NUM}"
+            RELEASE_TITLE="Lotr Renewed Extended ${VERSION} ${CHANNEL_SHORT} ${PRE_NUM}"
             TAG_MSG="${RELEASE_TITLE} (${TAG_NAME})"
             FORMATTED_CHANGES="$(format_changes "$INPUT_PRE_CHANGES" "$DEFAULT_CHANGE")"
 
@@ -151,7 +151,7 @@ jobs:
             JAR_NAME=""
             TAR_NAME="lotr-1.16-extended-${VERSION}.tar.gz"
             ASSET_PATH="artifacts/${TAR_NAME}"
-            RELEASE_TITLE="LotR Renewed Extended ${VERSION}"
+            RELEASE_TITLE="Lotr Renewed Extended ${VERSION}"
             TAG_MSG="${RELEASE_TITLE} (${TAG_NAME})"
 
             {
@@ -233,12 +233,61 @@ jobs:
           git tag -a "$TAG_NAME" -m "$TAG_MSG"
           git push origin "$TAG_NAME"
 
+      - name: Generate auto release notes
+        id: notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO_SLUG: ${{ github.repository }}
+          INPUT_CHANNEL: ${{ inputs.channel }}
+          TAG_NAME: ${{ steps.meta.outputs.tag_name }}
+          BASE_BODY: ${{ steps.meta.outputs.release_body }}
+        run: |
+          set -euo pipefail
+
+          # Determine the previous tag to diff against
+          if [[ "$INPUT_CHANNEL" == "release" ]]; then
+            # Exclude -alpha-, -rc-, and -server-build- tags so it diffs against beta-1.10.3 / last full release
+            PREV_TAG="$(git tag -l --sort=-creatordate \
+              | grep -vE '-(alpha|rc|server-build)-' \
+              | grep -vxF "$TAG_NAME" \
+              | head -n 1 || true)"
+          else
+            # For alpha and rc, diff against the most recent tag of any kind
+            PREV_TAG="$(git tag -l --sort=-creatordate \
+              | grep -vxF "$TAG_NAME" \
+              | head -n 1 || true)"
+          fi
+
+          echo "Diffing $TAG_NAME against previous tag: ${PREV_TAG:-<initial>}"
+
+          if [[ -n "$PREV_TAG" ]]; then
+            AUTO_NOTES="$(gh api \
+              -X POST \
+              "repos/${REPO_SLUG}/releases/generate-notes" \
+              -f tag_name="$TAG_NAME" \
+              -f previous_tag_name="$PREV_TAG" \
+              --jq '.body')"
+          else
+            AUTO_NOTES="$(gh api \
+              -X POST \
+              "repos/${REPO_SLUG}/releases/generate-notes" \
+              -f tag_name="$TAG_NAME" \
+              --jq '.body')"
+          fi
+
+          {
+            echo "final_body<<__GH_RELEASE_EOF__"
+            printf "%s\n\n" "$BASE_BODY"
+            printf "%s\n" "$AUTO_NOTES"
+            echo "__GH_RELEASE_EOF__"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.meta.outputs.tag_name }}
           name: ${{ steps.meta.outputs.release_title }}
-          body: ${{ steps.meta.outputs.release_body }}
+          body: ${{ steps.notes.outputs.final_body }}
           prerelease: ${{ inputs.channel != 'release' }}
           files: ${{ steps.meta.outputs.asset_path }}
 
