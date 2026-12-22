@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Mod version (e.g., 1.11.0 -> tag beta-1.11.0, jar lotr-1.16-extended-1.11.0.jar)'
+        description: 'Mod version (e.g., 1.11.0 -> tag 1.11.0, jar lotr-1.16-extended-1.11.0.jar)'
         required: true
         type: string
       channel:
@@ -14,13 +14,14 @@ on:
         type: choice
         options:
           - release
+          - rc
           - alpha
-      alpha_num:
-        description: 'Alpha number (optional; auto-increments if left blank)'
+      pre_num:
+        description: 'Release number for alpha/rc (optional; auto-increments if left blank)'
         required: false
         type: string
-      alpha_changes:
-        description: 'Alpha changelog (separate items with | characters; ignored for releases)'
+      pre_changes:
+        description: 'Changelog for alpha/rc (separate items with | characters; ignored for releases)'
         required: false
         type: string
 
@@ -52,75 +53,96 @@ jobs:
         env:
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_CHANNEL: ${{ inputs.channel }}
-          INPUT_ALPHA_NUM: ${{ inputs.alpha_num }}
-          INPUT_ALPHA_CHANGES: ${{ inputs.alpha_changes }}
+          INPUT_PRE_NUM: ${{ inputs.pre_num }}
+          INPUT_PRE_CHANGES: ${{ inputs.pre_changes }}
           REPO_SLUG: ${{ github.repository }}
         run: |
           set -euo pipefail
 
-          VERSION="${INPUT_VERSION#beta-}"
-          VERSION="${VERSION#v}"
+          VERSION="${INPUT_VERSION#v}"
           VERSION="${VERSION// /}"
           if [[ -z "$VERSION" ]]; then
             echo "::error::Version cannot be empty."
             exit 1
           fi
 
-          BASE_TAG="beta-${VERSION}"
+          BASE_TAG="${VERSION}"
           ESCAPED_BASE_TAG="$(printf '%s\n' "$BASE_TAG" | sed -E 's/[][\/.^$*+?()|]/\\&/g')"
 
-          if [[ "$INPUT_CHANNEL" == "alpha" ]]; then
-            ALPHA_NUM="${INPUT_ALPHA_NUM// /}"
-            if [[ -z "$ALPHA_NUM" ]]; then
-              LAST_ALPHA_NUM="$(
-                git tag -l "${BASE_TAG}-alpha-*" \
-                  | grep -E "^${ESCAPED_BASE_TAG}-alpha-[0-9]+$" \
-                  | sed -E "s/^${ESCAPED_BASE_TAG}-alpha-([0-9]+)$/\1/" \
+          format_changes() {
+            local raw="$1"
+            local default_msg="$2"
+            local formatted=""
+            if [[ -n "${raw// /}" ]]; then
+              local normalized="${raw//\\n/$'\n'}"
+              normalized="${normalized//|/$'\n'}"
+              while IFS= read -r line; do
+                local trimmed
+                trimmed="$(printf '%s\n' "$line" | sed -E 's/^[[:space:]]*[-*]?[[:space:]]*//; s/[[:space:]]+$//')"
+                if [[ -n "$trimmed" ]]; then
+                  formatted+="- ${trimmed}"$'\n'
+                fi
+              done <<< "$normalized"
+            fi
+            if [[ -z "$formatted" ]]; then
+              formatted="- ${default_msg}"$'\n'
+            fi
+            printf '%s' "$formatted"
+          }
+
+          if [[ "$INPUT_CHANNEL" == "alpha" || "$INPUT_CHANNEL" == "rc" ]]; then
+            PRE_NUM="${INPUT_PRE_NUM// /}"
+            if [[ -z "$PRE_NUM" ]]; then
+              LAST_PRE_NUM="$(
+                git tag -l "${BASE_TAG}-${INPUT_CHANNEL}-*" \
+                  | grep -E "^${ESCAPED_BASE_TAG}-${INPUT_CHANNEL}-[0-9]+$" \
+                  | sed -E "s/^${ESCAPED_BASE_TAG}-${INPUT_CHANNEL}-([0-9]+)$/\1/" \
                   | sort -n \
                   | tail -n 1 || true
               )"
-              if [[ -n "$LAST_ALPHA_NUM" ]]; then
-                ALPHA_NUM=$((LAST_ALPHA_NUM + 1))
+              if [[ -n "$LAST_PRE_NUM" ]]; then
+                PRE_NUM=$((LAST_PRE_NUM + 1))
               else
-                ALPHA_NUM=1
+                PRE_NUM=1
               fi
-            elif ! [[ "$ALPHA_NUM" =~ ^[1-9][0-9]*$ ]]; then
-              echo "::error::alpha_num must be a positive integer, got '$INPUT_ALPHA_NUM'."
+            elif ! [[ "$PRE_NUM" =~ ^[1-9][0-9]*$ ]]; then
+              echo "::error::pre_num must be a positive integer, got '$INPUT_PRE_NUM'."
               exit 1
             fi
 
-            TAG_NAME="${BASE_TAG}-alpha-${ALPHA_NUM}"
-            JAR_NAME="lotr-1.16-extended-${VERSION}-alpha.${ALPHA_NUM}.jar"
+            TAG_NAME="${BASE_TAG}-${INPUT_CHANNEL}-${PRE_NUM}"
+            JAR_NAME="lotr-1.16-extended-${VERSION}-${INPUT_CHANNEL}.${PRE_NUM}.jar"
             TAR_NAME=""
-            RELEASE_TITLE="LotR Renewed Extended ${BASE_TAG} Alpha ${ALPHA_NUM}"
+            ASSET_PATH="artifacts/${JAR_NAME}"
+
+            if [[ "$INPUT_CHANNEL" == "rc" ]]; then
+              CHANNEL_LABEL="Release Candidate"
+              CHANNEL_SHORT="RC"
+              DEFAULT_CHANGE="Release candidate stabilization, bug fixes, and polish."
+              WARNING_LEAD="**Release Candidate Build** Near-final build for pre-release testing."
+              WORLD_NOTE="Back up existing worlds before testing; final changes are still possible before release."
+            else
+              CHANNEL_LABEL="Alpha"
+              CHANNEL_SHORT="Alpha"
+              DEFAULT_CHANGE="General work-in-progress updates and fixes."
+              WARNING_LEAD="**Alpha Build** This build contains active, in-development work."
+              WORLD_NOTE="**Do NOT Open Existing Worlds:** Always test on a brand-new world or a separate backup copy. Loading existing saves can cause world corruption or permanent data loss."
+            fi
+
+            RELEASE_TITLE="LotR Renewed Extended ${VERSION} ${CHANNEL_SHORT} ${PRE_NUM}"
             TAG_MSG="${RELEASE_TITLE} (${TAG_NAME})"
-
-            FORMATTED_CHANGES=""
-            if [[ -n "${INPUT_ALPHA_CHANGES// /}" ]]; then
-              NORMALIZED_CHANGES="${INPUT_ALPHA_CHANGES//\\n/$'\n'}"
-              NORMALIZED_CHANGES="${NORMALIZED_CHANGES//|/$'\n'}"
-              while IFS= read -r line; do
-                trimmed="$(printf '%s\n' "$line" | sed -E 's/^[[:space:]]*[-*]?[[:space:]]*//; s/[[:space:]]+$//')"
-                if [[ -n "$trimmed" ]]; then
-                  FORMATTED_CHANGES+="- ${trimmed}"$'\n'
-                fi
-              done <<< "$NORMALIZED_CHANGES"
-            fi
-
-            if [[ -z "$FORMATTED_CHANGES" ]]; then
-              FORMATTED_CHANGES="- General work-in-progress updates and fixes."$'\n'
-            fi
+            FORMATTED_CHANGES="$(format_changes "$INPUT_PRE_CHANGES" "$DEFAULT_CHANGE")"
 
             {
               echo "release_body<<__GH_RELEASE_EOF__"
               echo "> [!WARNING]"
-              echo "> **Pre-Release / Alpha Build** — This build contains active, in-development work."
+              echo "> ${WARNING_LEAD}"
               echo ">"
-              echo "> - **Unstable & Subject to Change:** Features, mechanics, and content are incomplete and may change or break at any time."
-              echo "> - **Do NOT Open Existing Worlds:** Always test on a brand-new world or a separate backup copy. Loading existing saves can cause world corruption or permanent data loss."
+              echo "> - **Unstable & Subject to Change:** Features, mechanics, and content may still change or break."
+              echo "> - ${WORLD_NOTE}"
               echo "> - **Report Issues:** Please report any bugs, crashes, or feedback on our discord server."
               echo ""
-              echo "### Changes in this Alpha"
+              echo "### Changes in this ${CHANNEL_LABEL}"
               printf "%s" "$FORMATTED_CHANGES"
               echo "__GH_RELEASE_EOF__"
             } >> "$GITHUB_OUTPUT"
@@ -128,7 +150,8 @@ jobs:
             TAG_NAME="${BASE_TAG}"
             JAR_NAME=""
             TAR_NAME="lotr-1.16-extended-${VERSION}.tar.gz"
-            RELEASE_TITLE="LotR Renewed Extended ${BASE_TAG}"
+            ASSET_PATH="artifacts/${TAR_NAME}"
+            RELEASE_TITLE="LotR Renewed Extended ${VERSION}"
             TAG_MSG="${RELEASE_TITLE} (${TAG_NAME})"
 
             {
@@ -155,6 +178,7 @@ jobs:
             echo "tag_name=$TAG_NAME"
             echo "jar_name=$JAR_NAME"
             echo "tar_name=$TAR_NAME"
+            echo "asset_path=$ASSET_PATH"
             echo "release_title=$RELEASE_TITLE"
             echo "tag_msg=$TAG_MSG"
           } >> "$GITHUB_OUTPUT"
@@ -172,7 +196,7 @@ jobs:
           set -euo pipefail
           mkdir -p artifacts
 
-          if [[ "$INPUT_CHANNEL" == "alpha" ]]; then
+          if [[ "$INPUT_CHANNEL" == "alpha" || "$INPUT_CHANNEL" == "rc" ]]; then
             mapfile -t BUILT_JARS < <(find build/libs -maxdepth 1 -type f -name "*.jar" \
               ! -name "*-sources.jar" \
               ! -name "*-javadoc.jar" \
@@ -192,7 +216,7 @@ jobs:
             fi
 
             cp "${BUILT_JARS[0]}" "artifacts/${TARGET_JAR_NAME}"
-            echo "Packaged alpha JAR: artifacts/${TARGET_JAR_NAME}"
+            echo "Packaged ${INPUT_CHANNEL} JAR: artifacts/${TARGET_JAR_NAME}"
           else
             git archive --format=tar.gz --prefix="lotr-1.16-extended-${VERSION}/" HEAD -o "artifacts/${TARGET_TAR_NAME}"
             echo "Packaged release tarball: artifacts/${TARGET_TAR_NAME}"
@@ -209,25 +233,14 @@ jobs:
           git tag -a "$TAG_NAME" -m "$TAG_MSG"
           git push origin "$TAG_NAME"
 
-      - name: Create GitHub Release (Alpha)
-        if: ${{ inputs.channel == 'alpha' }}
+      - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.meta.outputs.tag_name }}
           name: ${{ steps.meta.outputs.release_title }}
           body: ${{ steps.meta.outputs.release_body }}
-          prerelease: true
-          files: artifacts/${{ steps.meta.outputs.jar_name }}
-
-      - name: Create GitHub Release (Release)
-        if: ${{ inputs.channel == 'release' }}
-        uses: softprops/action-gh-release@v3
-        with:
-          tag_name: ${{ steps.meta.outputs.tag_name }}
-          name: ${{ steps.meta.outputs.release_title }}
-          body: ${{ steps.meta.outputs.release_body }}
-          prerelease: false
-          files: artifacts/${{ steps.meta.outputs.tar_name }}
+          prerelease: ${{ inputs.channel != 'release' }}
+          files: ${{ steps.meta.outputs.asset_path }}
 
       - name: Clean up build workspace
         if: always()
