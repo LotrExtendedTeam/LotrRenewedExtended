@@ -833,8 +833,8 @@ public class ExtendedBlocks {
 	public static RegistryObject<Block> ROHAN_WALL_BANNER = register("rohan_wall_banner", () -> new ExtendedMEBannerWallBlock(ExtendedBannerTypes.ROHAN));
 	public static RegistryObject<Block> WOODLAND_REALM_BANNER = register("woodland_realm_banner", () -> new ExtendedMEBannerBlock(ExtendedBannerTypes.WOODLAND_REALM));
 	public static RegistryObject<Block> WOODLAND_REALM_WALL_BANNER = register("woodland_realm_wall_banner", () -> new ExtendedMEBannerWallBlock(ExtendedBannerTypes.WOODLAND_REALM));
-	public static RegistryObject<Block> PELARGIR_BANNER = register("pelargir_banner", () -> new ExtendedMEBannerBlock(ExtendedBannerTypes.WOODLAND_REALM));
-	public static RegistryObject<Block> PELARGIR_WALL_BANNER = register("pelargir_wall_banner", () -> new ExtendedMEBannerWallBlock(ExtendedBannerTypes.WOODLAND_REALM));
+	public static RegistryObject<Block> PELARGIR_BANNER = register("pelargir_banner", () -> new ExtendedMEBannerBlock(ExtendedBannerTypes.PELARGIR));
+	public static RegistryObject<Block> PELARGIR_WALL_BANNER = register("pelargir_wall_banner", () -> new ExtendedMEBannerWallBlock(ExtendedBannerTypes.PELARGIR));
 
 	public static RegistryObject<Block> DEAD_MOSS_VINES = register("dead_moss_vines", () -> new ExtendedVineBlock(Properties.of(Material.REPLACEABLE_PLANT).noCollission().randomTicks().strength(0.2F).sound(SoundType.VINE)));
 	// Birdcages
