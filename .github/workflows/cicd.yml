@@ -143,7 +143,7 @@ jobs:
               echo "> - **Report Issues:** Please report any bugs, crashes, or feedback on our discord server."
               echo ""
               echo "### Changes in this ${CHANNEL_LABEL}"
-              printf "%s" "$FORMATTED_CHANGES"
+              printf "%s\n" "$FORMATTED_CHANGES"
               echo "__GH_RELEASE_EOF__"
             } >> "$GITHUB_OUTPUT"
           else
