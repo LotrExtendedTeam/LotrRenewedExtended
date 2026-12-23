@@ -12,7 +12,6 @@ import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.goal.Goal;
 import net.minecraft.inventory.EquipmentSlotType;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Items;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.DifficultyInstance;
@@ -40,7 +39,7 @@ public class ExtendedDaleCaptainEntity extends DaleSoldierEntity implements Exte
 
 	@Override
 	protected Goal createAttackGoal() {
-		return new ExtendedShieldSwapMeleeAttackGoal(this, 1.5, new ItemStack(Items.SHIELD), ItemStack.EMPTY);
+		return new ExtendedShieldSwapMeleeAttackGoal(this, 1.5, new ItemStack(LOTRItems.DALE_SHIELD.get()), ItemStack.EMPTY);
 	}
 
 	@Override
