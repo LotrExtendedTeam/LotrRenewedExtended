@@ -39,7 +39,7 @@ public class ExtendedGondorCaptainEntity extends GondorSoldierEntity implements 
 
     @Override
     protected Goal createAttackGoal() {
-        return new ExtendedShieldSwapMeleeAttackGoal(this, 1.45, new ItemStack(LOTRItems.UMBAR_SHIELD.get()), ItemStack.EMPTY);
+        return new ExtendedShieldSwapMeleeAttackGoal(this, 1.45, new ItemStack(LOTRItems.GONDOR_SHIELD.get()), ItemStack.EMPTY);
     }
 
     @Override
