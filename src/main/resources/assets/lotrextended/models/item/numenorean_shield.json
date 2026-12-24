@@ -1,0 +1,17 @@
+{
+  "parent": "lotrextended:item/arnor_shield",
+  "textures": {
+    "straps": "lotrextended:item/numenorean_shield_straps",
+    "front": "lotrextended:item/numenorean_shield_front",
+    "back": "lotrextended:item/numenorean_shield_back",
+    "particle": "#front"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "lotrextended:item/numenorean_shield_blocking"
+    }
+  ]
+}
