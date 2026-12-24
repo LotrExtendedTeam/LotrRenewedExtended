@@ -271,7 +271,7 @@ public class ExtendedConquestMapRenderer {
 		ExtendedMapScreen.fillCircleArc(matrixStack, bodyRight, 0, boxHeight, 0, Math.PI / 2, factionColor);
 		float textX = centerX - halfTextWidth;
 		float textY = bodyTop + 12;
-		mapScreen.getFont().draw(matrixStack, faction, textX, textY, 0xFFFFFFFF);
+		mapScreen.getFont().drawShadow(matrixStack, faction, textX, textY, 0xFFFFFFFF);
 	}
 
 	private void renderFactionScrollBar(MatrixStack matrixStack) {
