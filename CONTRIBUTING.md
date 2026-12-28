@@ -40,18 +40,43 @@ cd LotrRenewedExtended
 
 ## Forking & Branching Strategy
 
-~~We do **not** accept pull requests directly into the `main` branch. All pull requests, bug fixes, and feature additions must be submitted against our **`development`** branch.~~
+We use two primary branches:
+* **`main`** -Stable releases only.
+* **`development`** -Active development, alpha/RC builds, and upcoming features.
+
+We do **not** accept pull requests directly into the `main` branch, unless is is a hot-patch bug fix. All other bug fixes, feature additions, and changes pull requests must be submitted against our **`development`** branch.
 
 ### How to Fork and Branch:
 1. **Fork the repository:** Click the **Fork** button at the top right of the main repository page on GitHub to create a copy under your own account.
-2. **Clone your fork** locally using the git clone command mentioned above, but with the correct url for your forked repository.
-3. **Create a feature branch:** Before making any changes, switch to the development branch and create a new working branch:
+2. **Clone your fork** locally using the `git clone` command mentioned above, replacing the URL with your fork's URL:
+   ```bash
+   git clone https://github.com/YOUR-USERNAME/LotrRenewedExtended.git
+   cd LotrRenewedExtended
+   ```
+3. **Create a working branch:** Switch to `development`, make sure it is up to date, and create a new branch (branch off `main` instead only if submitting a hot-patch):
    ```bash
    git checkout development
+   git pull origin development
    git checkout -b feature/your-feature-name
    ```
-4. **Push and Pull Request:** Once your changes and data generations are complete and tested, push your branch to your fork and open a Pull Request targeting our **`development`** branch.
+4. **Push and Pull Request:** Once your changes and data generations are complete and tested, push your branch to your fork and open a Pull Request targeting our development branch.
 
+### Using GitHub Desktop
+If you prefer **GitHub Desktop** over the command line:
+
+1. **Fork the repository** on GitHub.com (using the **Fork** button at the top right).
+2. **Clone your fork:** In GitHub Desktop, go to **File -> Clone repository…**, select your fork (`YOUR-USERNAME/LotrRenewedExtended`), and click **Clone**.
+3. **Switch to `development`:**
+   * Click **Current Branch** in the top bar and select **`development`** *(choose **`main`** only if submitting a critical hot-patch)*.
+   * Click **Fetch origin** (and **Pull origin** if prompted) to make sure you have the latest changes.
+4. **Create a working branch:**
+   * Click **Current Branch -> New Branch**.
+   * Name it (e.g., `feature/your-feature-name`), make sure it is based on **`development`**, and click **Create Branch**.
+5. **Commit, push, and open a PR:**
+   * Make your changes and run data generation if needed.
+   * Enter a summary in the bottom-left panel, click **Commit to `feature/your-feature-name`**, then click **Push origin**.
+   * Click **Preview Pull Request -> Create Pull Request**, and make sure the **base branch** on GitHub is set to **`development`** (not `main`).
+   
 ---
 
 ## Setting Up Your Development Environment
@@ -67,7 +92,7 @@ cd LotrRenewedExtended
   ```
   Then, click the **"Reload all Gradle projects"** button in IntelliJ.
 
-### Eclipse
+### Eclipse IDE
 1. Run the workspace generation command:
    ```bash
    ./gradlew eclipse genEclipseRuns
@@ -80,6 +105,22 @@ cd LotrRenewedExtended
    ```
 4. Importing into Eclipse: Go to File > Open Projects from File System..., select your repository folder, and finish importing.
 5. If none of the above resolve your configuration issues, delete your local workspace environment and re-clone the repository from the remote origin.
+
+### Visual Studio Code
+1. Install the **Extension Pack for Java** (by Microsoft) from the VS Code Extensions marketplace.
+2. Open the repository root folder (`File -> Open Folder…`).
+3. Ensure VS Code uses **Java 8** for the project (check your `java.jdt.ls.java.home` or workspace Java settings if you have multiple JDKs installed). (`Cmd+Shift+P` -> Java: Configure Java Runtime)
+4. Generate the ForgeGradle run configurations from the integrated terminal (**Terminal → New Terminal**):
+   ```bash
+   ./gradlew genVSCodeRuns
+   ```
+5. Reload VS Code (press `Ctrl+Shift+P` / `Cmd+Shift+P` -> Developer: Reload Window) so it picks up the generated launch configs.
+6. You can now run the client, server, or `runData` from the Run and Debug panel (`Ctrl+Shift+D` / `Cmd+Shift+D`).
+
+
+### Misc
+
+If you're using Windows PowerShell or Command Prompt instead of Git Bash/WSL, note that `./gradlew` can also be run as `gradlew.bat <taskCommand>` on windows.
 
 ---
 

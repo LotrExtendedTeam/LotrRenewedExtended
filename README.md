@@ -40,7 +40,7 @@ We have reimplemented and expanded many classic systems, putting our own unique 
 
 ## Developing & Contributing
 Interested in contributing code, fixing bugs, or helping out with development? 
-Please check out our [CONTRIBUTING.md](CONTRIBUTING.md) guide for full setup instructions, IDE environment configuration (IntelliJ & Eclipse), data generation, and pull request guidelines.
+Please check out our [CONTRIBUTING.md](CONTRIBUTING.md) guide for full setup instructions, IDE environment configuration (/.vscode/), data generation, and pull request guidelines.
 
 ---
 
