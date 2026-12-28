@@ -3,6 +3,14 @@ name: Build & Release Mod
 on:
   workflow_dispatch:
     inputs:
+      branch:
+        description: 'Branch to build and tag from'
+        required: true
+        default: 'main'
+        type: choice
+        options:
+          - main
+          - development
       version:
         description: 'Mod version (e.g., 1.11.0 -> tag 1.11.0, jar lotr-1.16-extended-1.11.0.jar)'
         required: true
@@ -16,6 +24,10 @@ on:
           - release
           - rc
           - alpha
+      previous_tag:
+        description: 'Previous Git tag to diff release notes against (required)'
+        required: true
+        type: string
       pre_num:
         description: 'Release number for alpha/rc (optional; auto-increments if left blank)'
         required: false
@@ -36,9 +48,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.branch }}
           fetch-depth: 0
 
       - name: Set up Java
+        if: inputs.channel != 'release'
         uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
@@ -46,6 +60,7 @@ jobs:
           cache: 'gradle'
 
       - name: Grant execute permission for gradlew
+        if: inputs.channel != 'release'
         run: chmod +x gradlew
 
       - name: Compute tag, asset names, and release notes
@@ -53,6 +68,7 @@ jobs:
         env:
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_CHANNEL: ${{ inputs.channel }}
+          INPUT_PREV_TAG: ${{ inputs.previous_tag }}
           INPUT_PRE_NUM: ${{ inputs.pre_num }}
           INPUT_PRE_CHANGES: ${{ inputs.pre_changes }}
           REPO_SLUG: ${{ github.repository }}
@@ -63,6 +79,16 @@ jobs:
           VERSION="${VERSION// /}"
           if [[ -z "$VERSION" ]]; then
             echo "::error::Version cannot be empty."
+            exit 1
+          fi
+
+          PREV_TAG="${INPUT_PREV_TAG// /}"
+          if [[ -z "$PREV_TAG" ]]; then
+            echo "::error::previous_tag is required for release notes diffing."
+            exit 1
+          fi
+          if ! git rev-parse -q --verify "refs/tags/${PREV_TAG}" >/dev/null 2>&1; then
+            echo "::error::Previous tag '$PREV_TAG' does not exist in this repository."
             exit 1
           fi
 
@@ -168,13 +194,14 @@ jobs:
             } >> "$GITHUB_OUTPUT"
           fi
 
-          if git rev-parse "$TAG_NAME" >/dev/null 2>&1; then
+          if git rev-parse -q --verify "refs/tags/${TAG_NAME}" >/dev/null 2>&1; then
             echo "::error::Git tag '$TAG_NAME' already exists."
             exit 1
           fi
 
           {
             echo "version=$VERSION"
+            echo "prev_tag=$PREV_TAG"
             echo "tag_name=$TAG_NAME"
             echo "jar_name=$JAR_NAME"
             echo "tar_name=$TAR_NAME"
@@ -184,6 +211,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Build mod
+        if: inputs.channel != 'release'
         run: ./gradlew clean build
 
       - name: Package artifacts
@@ -238,42 +266,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO_SLUG: ${{ github.repository }}
-          INPUT_CHANNEL: ${{ inputs.channel }}
+          PREV_TAG: ${{ steps.meta.outputs.prev_tag }}
           TAG_NAME: ${{ steps.meta.outputs.tag_name }}
           BASE_BODY: ${{ steps.meta.outputs.release_body }}
         run: |
           set -euo pipefail
 
-          # Determine the previous tag to diff against
-          if [[ "$INPUT_CHANNEL" == "release" ]]; then
-            # Exclude -alpha-, -rc-, and -server-build- tags so it diffs against beta-1.10.3 / last full release
-            PREV_TAG="$(git tag -l --sort=-creatordate \
-              | grep -vE '-(alpha|rc|server-build)-' \
-              | grep -vxF "$TAG_NAME" \
-              | head -n 1 || true)"
-          else
-            # For alpha and rc, diff against the most recent tag of any kind
-            PREV_TAG="$(git tag -l --sort=-creatordate \
-              | grep -vxF "$TAG_NAME" \
-              | head -n 1 || true)"
-          fi
+          echo "Diffing $TAG_NAME against previous tag: $PREV_TAG"
 
-          echo "Diffing $TAG_NAME against previous tag: ${PREV_TAG:-<initial>}"
-
-          if [[ -n "$PREV_TAG" ]]; then
-            AUTO_NOTES="$(gh api \
-              -X POST \
-              "repos/${REPO_SLUG}/releases/generate-notes" \
-              -f tag_name="$TAG_NAME" \
-              -f previous_tag_name="$PREV_TAG" \
-              --jq '.body')"
-          else
-            AUTO_NOTES="$(gh api \
-              -X POST \
-              "repos/${REPO_SLUG}/releases/generate-notes" \
-              -f tag_name="$TAG_NAME" \
-              --jq '.body')"
-          fi
+          AUTO_NOTES="$(gh api \
+            -X POST \
+            "repos/${REPO_SLUG}/releases/generate-notes" \
+            -f tag_name="$TAG_NAME" \
+            -f previous_tag_name="$PREV_TAG" \
+            --jq '.body')"
 
           {
             echo "final_body<<__GH_RELEASE_EOF__"
