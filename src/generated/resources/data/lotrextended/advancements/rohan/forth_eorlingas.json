@@ -2,7 +2,7 @@
   "parent": "lotrextended:rohan/horse_lords",
   "display": {
     "icon": {
-      "item": "lotr:mallorn_sword",
+      "item": "lotr:rohan_sword",
       "nbt": "{Damage:0}"
     },
     "title": {
