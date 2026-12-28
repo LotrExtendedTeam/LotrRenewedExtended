@@ -20,6 +20,9 @@ out/
 *.iml
 .idea/
 
+# Visual Studio Code
+/.vscode/
+
 # Gradle
 build/
 .gradle/
@@ -30,4 +33,3 @@ run*/
 *.log
 hs_err_pid*.log
 crash-reports/
-/.vscode/
