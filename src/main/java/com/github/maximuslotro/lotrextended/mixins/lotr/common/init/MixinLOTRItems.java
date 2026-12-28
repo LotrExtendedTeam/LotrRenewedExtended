@@ -9,6 +9,7 @@ import org.spongepowered.asm.mixin.Shadow;
 
 import com.github.maximuslotro.lotrrextended.common.item.*;
 
+import lotr.common.init.LOTRBlocks;
 import lotr.common.init.LOTRItemGroups;
 import lotr.common.init.LOTRItems;
 import net.minecraft.item.Item;
@@ -50,6 +51,8 @@ public class MixinLOTRItems {
 		//ExtendedStart
 		if(name.equals("pocket_match")) {
 			sup = () -> new ExtendedMatchItem(new Properties().tab(LOTRItemGroups.TOOLS));
+		}else if(name.equals("keg")) {
+			sup = () -> new ExtendedKegItem(LOTRBlocks.KEG.get(), new Properties().tab(LOTRItemGroups.UTIL));
 		}
 		//ExtendedEnd
 		RegistryObject<Item> item = ITEMS.register(name, sup);
