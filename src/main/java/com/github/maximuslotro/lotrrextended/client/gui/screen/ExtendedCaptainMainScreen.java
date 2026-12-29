@@ -200,9 +200,9 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 			TextComponent coinCost  = new StringTextComponent(currentProfile.getHiringCost() + "c");
 			TextComponent alighmentNeeded  = new StringTextComponent("+"+currentProfile.getHiringAlignmentRequired());
 			TextComponent pledgeRequired  = currentProfile.isHiringRequiresPledge() ? new TranslationTextComponent("gui.lotrextended.hiring.pledge_required") : new StringTextComponent("...");
-			this.font.draw(pMatrixStack, coinCost, this.leftPos + 90, this.topPos + 53, currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory) ? 16736352 : 4210752);
-			this.font.draw(pMatrixStack, alighmentNeeded, this.leftPos + 90, this.topPos + 74, currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac) ? 16736352 : 4210752);
-			this.font.draw(pMatrixStack, pledgeRequired, this.leftPos + 76, this.topPos + 92, currentProfile.isHiringRequiresPledge() && !alignData.isPledgedTo(fac) ? 16736352 : 4210752);
+			draw(pMatrixStack, coinCost, this.leftPos + 90, this.topPos + 53, currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory) ? 16736352 : 4210752);
+			draw(pMatrixStack, alighmentNeeded, this.leftPos + 90, this.topPos + 74, currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac) ? 16736352 : 4210752);
+			draw(pMatrixStack, pledgeRequired, this.leftPos + 76, this.topPos + 92, currentProfile.isHiringRequiresPledge() && !alignData.isPledgedTo(fac) ? 16736352 : 4210752);
 
 			if (unitProfiles.size() > 1) {
 				String pageIndicator = "(" + (currentProfileIndex + 1) + "/" + unitProfiles.size() + ")";

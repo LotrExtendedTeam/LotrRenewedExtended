@@ -314,9 +314,9 @@ public class ExtendedConquestMapRenderer {
 		float minX = barLeft + 3;
 		float midX = barLeft + (barWidth / 2.0F) - (mapScreen.getFont().width(midStr) / 2.0F);
 		float maxX = barLeft + barWidth - mapScreen.getFont().width(maxStr) - 3;
-		mapScreen.getFont().draw(matrixStack, minStr, minX, textY, 0xFFFFFFFF);
-		mapScreen.getFont().draw(matrixStack, midStr, midX, textY, 0xFFFFFFFF);
-		mapScreen.getFont().draw(matrixStack, maxStr, maxX, textY, 0xFFFFFFFF);
+		mapScreen.draw(matrixStack, minStr, minX, textY, 0xFFFFFFFF);
+		mapScreen.draw(matrixStack, midStr, midX, textY, 0xFFFFFFFF);
+		mapScreen.draw(matrixStack, maxStr, maxX, textY, 0xFFFFFFFF);
 	}
 
 	private void renderConquestTooltip(MatrixStack matrixStack, int mouseX, int mouseY) {

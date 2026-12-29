@@ -120,7 +120,7 @@ public class ExtendedTradeScreen extends ExtendedContainerScreen<ExtendedTradeCo
         fill(matrix, 180, 188, 180 + 19 + this.font.width(String.valueOf(ExtendedCoinUtils.totalValueInInventory(player.inventory))), 203, 0x99000000);
         this.minecraft.getTextureManager().bind(GUI_TEXTURE);
         blit(matrix, 179, 187, 176, 54, 18, 18, 280, 280);
-        this.font.draw(matrix, String.valueOf(ExtendedCoinUtils.totalValueInInventory(player.inventory)), 196, 192, 0xFFFFFFFF);
+        draw(matrix, String.valueOf(ExtendedCoinUtils.totalValueInInventory(player.inventory)), 196, 192, 0xFFFFFFFF);
 
         // render labels
         draw(matrix, this.title, (((imageWidth - 32) - font.width(this.title)) / 2) + 16, 11, 4210752);

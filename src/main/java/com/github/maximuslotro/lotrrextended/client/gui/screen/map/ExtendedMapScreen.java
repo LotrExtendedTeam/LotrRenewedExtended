@@ -14,7 +14,6 @@ import lotr.client.MapImageTextures;
 import lotr.common.world.map.MapSettings;
 import lotr.common.world.map.MapSettingsManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.text.StringTextComponent;
@@ -74,10 +73,6 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 		super(StringTextComponent.EMPTY);
 		showConquest = pConquest;
 		conquestRenderer = new ExtendedConquestMapRenderer(this);
-	}
-
-	public FontRenderer getFont() {
-		return this.font;
 	}
 
 	@Override
@@ -429,7 +424,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 
 		};
 		for(int i = 0; i < debugLines.length; i++) {
-			this.font.draw(matrixStack, debugLines[i], 10, 10 + (i * 11), 0xFFFFFF00);
+			draw(matrixStack, debugLines[i], 10, 10 + (i * 11), 0xFFFFFF00);
 		}
 	}
 
@@ -454,7 +449,7 @@ public class ExtendedMapScreen extends ExtendedAbstractBasicScreen {
 			TranslationTextComponent teleport = new TranslationTextComponent("gui.lotrextended.map.teleport", LOTRKeyHandler.KEY_BIND_MAP_TELEPORT.getTranslatedKeyMessage());
 			int textX = this.width-30 - this.font.width(teleport);
 			int textY = this.height-30;
-			this.font.draw(matrixStack, teleport, textX, textY, 16777215);
+			draw(matrixStack, teleport, textX, textY, 16777215);
 		}
 	}
 }
