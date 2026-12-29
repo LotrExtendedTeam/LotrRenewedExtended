@@ -4,5 +4,6 @@
   "bandit_chance": "UNCOMMON",
   "invasion_data": {
     "lotr:rohan": "RARE"
-  }
+  },
+  "trader_data": {}
 }

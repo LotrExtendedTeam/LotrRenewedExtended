@@ -33,7 +33,8 @@ public enum ExtendedBannerTypes {
     MORDOR(ExtendedBlocks.MORDOR_BANNER, ExtendedBlocks.MORDOR_WALL_BANNER, ExtendedItems.MORDOR_BANNER, FactionPointers.MORDOR),
     RIVENDELL(ExtendedBlocks.RIVENDELL_BANNER, ExtendedBlocks.RIVENDELL_WALL_BANNER, ExtendedItems.RIVENDELL_BANNER, FactionPointers.HIGH_ELVES),
     ROHAN(ExtendedBlocks.ROHAN_BANNER, ExtendedBlocks.ROHAN_WALL_BANNER, ExtendedItems.ROHAN_BANNER, FactionPointers.ROHAN),
-    WOODLAND_REALM(ExtendedBlocks.WOODLAND_REALM_BANNER, ExtendedBlocks.WOODLAND_REALM_WALL_BANNER, ExtendedItems.WOODLAND_REALM_BANNER, FactionPointers.WOODLAND_REALM);
+    WOODLAND_REALM(ExtendedBlocks.WOODLAND_REALM_BANNER, ExtendedBlocks.WOODLAND_REALM_WALL_BANNER, ExtendedItems.WOODLAND_REALM_BANNER, FactionPointers.WOODLAND_REALM),
+    PELARGIR(ExtendedBlocks.PELARGIR_BANNER, ExtendedBlocks.PELARGIR_WALL_BANNER, ExtendedItems.PELARGIR_BANNER, FactionPointers.GONDOR);
 
 
 	private final RegistryObject<Block> standingBlock;

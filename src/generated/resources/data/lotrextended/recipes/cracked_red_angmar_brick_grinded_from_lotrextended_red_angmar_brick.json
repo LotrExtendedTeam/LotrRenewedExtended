@@ -1,0 +1,8 @@
+{
+  "type": "lotrextended:stone_grinding",
+  "ingredient": {
+    "item": "lotrextended:red_angmar_brick"
+  },
+  "result": "lotrextended:cracked_red_angmar_brick",
+  "experience": 1.0
+}

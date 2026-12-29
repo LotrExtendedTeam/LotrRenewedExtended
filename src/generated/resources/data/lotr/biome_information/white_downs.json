@@ -2,5 +2,11 @@
   "id": "lotr:white_downs",
   "conquest_rate": 0.2,
   "bandit_chance": "NONE",
-  "invasion_data": {}
+  "invasion_data": {},
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 20,
+    "lotr:bree_merchant": 30,
+    "lotr:galadhrim_wanderer": 5,
+    "lotr:rivendell_wanderer": 5
+  }
 }

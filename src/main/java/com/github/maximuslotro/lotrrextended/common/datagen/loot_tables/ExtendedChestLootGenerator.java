@@ -3119,6 +3119,12 @@ public class ExtendedChestLootGenerator extends ExtendedAbstractLootGenerator  {
 				.add(addEntry(LOTRItems.MEDIUM_POUCH).setWeight(5).setExactly(1))
 				.add(addEntry(LOTRItems.LARGE_POUCH).setWeight(1).setExactly(1))));
 
+		make(consumer, ExtendedLootTables.ISENGARD_ORTHANC_PIPEWEED_CHEST, makeTable()
+				.withPool(makePool()
+					.setRolls(RandomValueRange.between(4, 8))
+					.add(addEntry(LOTRItems.PIPEWEED).setWeight(50).setRange(1, 5))
+					.add(addEntry(LOTRItems.SMOKING_PIPE).setWeight(3).setExactly(1))));
+
 		make(consumer, ExtendedLootTables.ISENGARD_ORTHANC_BIRD_CHEST, makeTable()
 			.withPool(makePool()
 				.setRolls(RandomValueRange.between(2, 4))

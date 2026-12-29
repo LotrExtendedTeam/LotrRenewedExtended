@@ -5,7 +5,6 @@ import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedCaptainTy
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
 
 import lotr.common.entity.npc.ai.goal.ExtendedShieldSwapMeleeAttackGoal;
-import lotr.common.entity.npc.data.NPCGenderProvider;
 import lotr.common.init.LOTRItems;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
@@ -20,14 +19,14 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
-public class ExtendedDwarvenCommanderEntity extends DwarfEntity implements ExtendedINPCEntitySettings, ExtendedICaptainEntity {
+public class ExtendedDwarvenCommanderEntity extends DwarfWarriorEntity implements ExtendedINPCEntitySettings, ExtendedICaptainEntity {
 
 	public ExtendedDwarvenCommanderEntity(EntityType<? extends ExtendedDwarvenCommanderEntity> type, World w) {
 		super(type, w);
 	}
 
 	public static AttributeModifierMap.MutableAttribute createAttributes() {
-		return DwarfEntity.regAttrs();
+		return DwarfWarriorEntity.regAttrs();
 	}
 
 	@Override
@@ -55,11 +54,6 @@ public class ExtendedDwarvenCommanderEntity extends DwarfEntity implements Exten
 		setItemSlot(EquipmentSlotType.HEAD, ItemStack.EMPTY);
 		setItemSlot(EquipmentSlotType.OFFHAND, ItemStack.EMPTY);
 		return spawnData;
-	}
-
-	@Override
-	protected NPCGenderProvider getGenderProvider() {
-		return NPCGenderProvider.MALE;
 	}
 
 	@Override

@@ -799,7 +799,7 @@ public class ExtendedNpcHiredUnitInfoHolder implements ExtendedNpcDataInterface 
 					ItemStack stack = itemsStacks.get(i);
 					// Ensure pre 1.9.0 stacks have modifiers added, as well as if modifiers were enabled since item where given to unit
 					if(stack.isDamageableItem() && ExtendedServerConfig.enableExtendedModifiers.get() && !ExtendedModifierUtils.hasRandomModifiers(stack)) {
-						ExtendedModifierUtils.generateItemModifiersTagged(thisEntity.random, stack, false, false);
+						ExtendedModifierUtils.generateItemModifiersTagged(thisEntity.getRandom(), stack, false, false);
 					}
 					internalUnitInventory.setItem(i, stack);
 				}

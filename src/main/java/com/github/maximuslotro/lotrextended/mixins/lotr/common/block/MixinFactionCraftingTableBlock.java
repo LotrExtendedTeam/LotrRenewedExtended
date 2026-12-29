@@ -33,7 +33,7 @@ public class MixinFactionCraftingTableBlock {
 			Faction pedegeFaction = playerData.getAlignmentData().getPledgeFaction();
 			if(pedegeFaction!=null && tableFaction.get().isBadRelation(pedegeFaction)) {
 				ExtendedConquestRegion region = ExtendedLevelData.serverInstance().getConquestData().getConquestSquare(player.blockPosition());
-				if(region.getConquest(pedegeFaction.getName())>=region.getConquest(tableFaction.get().getName())+750) {
+				if(region.getConquest(player.level, pedegeFaction.getName())>=region.getConquest(player.level, tableFaction.get().getName())+750) {
 					cir.setReturnValue(true);
 				}
 			}

@@ -25,28 +25,25 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent.BreakEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 public class HackyChairDatabase {
 	protected Map<ResourceLocation, Map<BlockPos, ExtendedChairEntity>> chairs = new HashMap<>();
 
 	public HackyChairDatabase() {
-		MinecraftForge.EVENT_BUS.addListener(this::extendedPlayerChairClick);
-		MinecraftForge.EVENT_BUS.addListener(this::extendedBreakChairEvent);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, true, this::extendedPlayerChairClick);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, this::extendedBreakChairEvent);
 		MinecraftForge.EVENT_BUS.addListener(this::extendedPlayerChairLoggedOut);
-		MinecraftForge.EVENT_BUS.addListener(this::extendedPlayerChairAttackedEvent);
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, this::extendedPlayerChairAttackedEvent);
 	}
 
 	public void handleServerStopping() {
 		// TODO see if we need to do some cleansing of old data
 	}
 
-	@SubscribeEvent(receiveCanceled = true)
-	public void extendedPlayerChairClick(RightClickBlock event) {
+	public void extendedPlayerChairClick(PlayerInteractEvent.RightClickBlock event) {
 		World world = event.getWorld();
 		if(world.isClientSide) {
 			return;
@@ -100,7 +97,7 @@ public class HackyChairDatabase {
 		}
 	}
 
-	public void addNewChair(World world, BlockPos pos, PlayerEntity rider, Direction dir) {
+	private void addNewChair(World world, BlockPos pos, PlayerEntity rider, Direction dir) {
 		ExtendedChairEntity chair = new ExtendedChairEntity(world);
 		chair.setPos(pos.getX()+0.5D, pos.getY()+0.28D, pos.getZ()+0.5D);
 		addChairToDatabase(world, pos, chair);
@@ -121,7 +118,6 @@ public class HackyChairDatabase {
 		//ExtendedLog.infoHideable(ExtendedServerConfig.enableSpecialLogging.get(), "ChairInterraction["+pos.toString()+", Status Allowed: [layer Sitting]");
 	}
 
-	@SubscribeEvent
 	public void extendedBreakChairEvent(BreakEvent event) {
 		ExtendedChairEntity chair = getChairByPosition(event.getPos(), event.getPlayer().level);
 		if(chair != null) {
@@ -132,8 +128,7 @@ public class HackyChairDatabase {
 		}
 	}
 
-	@SubscribeEvent
-	public void extendedPlayerChairLoggedOut(PlayerLoggedOutEvent event) {
+	public void extendedPlayerChairLoggedOut(PlayerInteractEvent.PlayerLoggedOutEvent event) {
 		ExtendedChairEntity chair = getChairByPlayer(event.getPlayer());
 		if(chair != null) {
 			removeChairFromDatabase(event.getEntity().level, event.getEntity().blockPosition());
@@ -141,7 +136,6 @@ public class HackyChairDatabase {
 		}
 	}
 
-	@SubscribeEvent(priority = EventPriority.LOWEST)
 	public void extendedPlayerChairAttackedEvent(LivingAttackEvent event) {
 		if(event.getEntity() instanceof PlayerEntity) {
 			ExtendedChairEntity chair = getChairByPlayer((PlayerEntity)event.getEntity());
@@ -158,7 +152,7 @@ public class HackyChairDatabase {
 		}
 	}
 
-	public boolean addChairToDatabase(World uniqueLevel, BlockPos pos, ExtendedChairEntity entity) {
+	private boolean addChairToDatabase(World uniqueLevel, BlockPos pos, ExtendedChairEntity entity) {
 		if(!chairs.containsKey(uniqueLevel.dimension().location())) {
 			chairs.put(uniqueLevel.dimension().location(), new HashMap<>());
 		}
@@ -167,7 +161,7 @@ public class HackyChairDatabase {
 	}
 
 	@Nullable
-	public ExtendedChairEntity getChairByPlayer(PlayerEntity player) {
+	private ExtendedChairEntity getChairByPlayer(PlayerEntity player) {
 		if(player.isPassenger() && player.getVehicle() instanceof ExtendedChairEntity) {
 			return (ExtendedChairEntity) player.getVehicle();
 		}
@@ -175,7 +169,7 @@ public class HackyChairDatabase {
 	}
 
 	@Nullable
-	public ExtendedChairEntity getChairByPosition(BlockPos pos, World uniqueLevel) {
+	private ExtendedChairEntity getChairByPosition(BlockPos pos, World uniqueLevel) {
 		if(chairs.containsKey(uniqueLevel.dimension().location())) {
 			if(chairs.get(uniqueLevel.dimension().location()).containsKey(pos)) {
 				return chairs.get(uniqueLevel.dimension().location()).get(pos);

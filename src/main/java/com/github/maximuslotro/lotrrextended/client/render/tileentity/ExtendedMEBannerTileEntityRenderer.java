@@ -23,7 +23,7 @@ public class ExtendedMEBannerTileEntityRenderer extends TileEntityRenderer<Exten
 	@Override
 	public void render(ExtendedMEBannerTileEntity tileEntity, float partialTicks, MatrixStack matrixStack, IRenderTypeBuffer buffer, int combinedLight, int combinedOverlay) {
 		Minecraft minecraft = Minecraft.getInstance();
-		if(!tileEntity.isActiveHalf() || !minecraft.options.renderDebug || tileEntity.getProtectionRadius() < 1) {
+		if(!tileEntity.isActiveHalf() || !minecraft.options.renderDebug || !tileEntity.isProtecting()) {
 			return;
 		}else if(minecraft.player.isSpectator() || minecraft.player.isCreative() || (tileEntity.getPlacedPlayerUUID() != null && tileEntity.getPlacedPlayerUUID().equals(minecraft.player.getUUID()))) {
 			Direction direction = tileEntity.getBlockState().getValue(ExtendedMEBannerBlock.FACING);

@@ -5,13 +5,21 @@ import net.minecraft.util.text.ITextComponent;
 
 public abstract class ExtendedAbstractWindowedScreen extends ExtendedAbstractBasicScreen {
 	public static final ResourceLocation EXTENDED_WIDGETS = new ResourceLocation("lotrextended:textures/gui/extended_widgets.png");
-	/** The X size of the inventory window in pixels. */
+	/** 
+	 * The X size of the inventory window in pixels. 
+	 */
 	protected int imageWidth;
-	/** The Y size of the inventory window in pixels. */
+	/** 
+	 * The Y size of the inventory window in pixels.
+	 */
 	protected int imageHeight;
-	/** Starting X position for the Gui. Inconsistent use for Gui backgrounds. */
+	/** 
+	 * Starting X position for the background.
+	 */
 	protected int leftPos;
-	/** Starting Y position for the Gui. Inconsistent use for Gui backgrounds. */
+	/** 
+	 * Starting Y position for the background.
+	 */
 	protected int topPos;
 
 	public ExtendedAbstractWindowedScreen(ITextComponent pTitle, int imageWidth, int imageHeight) {

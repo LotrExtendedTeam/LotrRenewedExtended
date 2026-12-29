@@ -2,6 +2,8 @@ package lotr.common.entity.npc;
 
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedCaptainTypes;
+import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
+
 import lotr.common.entity.npc.ai.goal.ExtendedShieldSwapMeleeAttackGoal;
 import lotr.common.init.LOTRItems;
 import net.minecraft.entity.EntityType;
@@ -45,8 +47,8 @@ public class ExtendedGaladhrimLordEntity extends GaladhrimWarriorEntity implemen
 	@Override
 	public ILivingEntityData finalizeSpawn(IServerWorld sw, DifficultyInstance diff, SpawnReason reason, ILivingEntityData spawnData, CompoundNBT dataTag) {
 		spawnData = super.finalizeSpawn(sw, diff, reason, spawnData, dataTag);
-		this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.LINDON_SWORD.get()));
-		this.npcItemsInv.setRangedWeapon(new ItemStack(Items.BOW));
+		this.npcItemsInv.setMeleeWeapon(new ItemStack(LOTRItems.GALADHRIM_SWORD.get()));
+		this.npcItemsInv.setRangedWeapon(new ItemStack(ExtendedItems.LOTHLORIEN_BOW.get()));
 		this.npcItemsInv.setIdleItemsFromMeleeWeapons();
 		setItemSlot(EquipmentSlotType.FEET, new ItemStack(LOTRItems.GALADHRIM_BOOTS.get()));
 		setItemSlot(EquipmentSlotType.LEGS, new ItemStack(LOTRItems.GALADHRIM_LEGGINGS.get()));

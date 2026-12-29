@@ -1,7 +1,5 @@
 package lotr.common.entity.npc;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -15,8 +13,6 @@ import lotr.common.entity.npc.data.name.NPCNameGenerator;
 import lotr.common.entity.npc.data.name.NPCNameGenerators;
 import lotr.common.init.LOTREntities;
 import lotr.common.init.LOTRItems;
-import lotr.common.util.ExtendedInteractableHelper;
-import lotr.common.util.ExtendedTraderHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ILivingEntityData;
 import net.minecraft.entity.LivingEntity;
@@ -39,24 +35,18 @@ import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.IServerWorld;
 import net.minecraft.world.World;
 
-public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIWanderingTraderEntity {
-
-	int lastTickVerifiedPlayerTradingWithIsOnline = 0;
-
+public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElfEntity implements ExtendedIMerchantEntity {
 	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedGaladhrimWandererEntity.class, DataSerializers.OPTIONAL_UUID);
-
-	private List<UUID> escorts = new ArrayList<>();
-
-
-	@Override
-	protected NPCNameGenerator getNameGenerator() {
-		return NPCNameGenerators.SINDARIN;
-	}
 
 	@SuppressWarnings("unchecked")
 	public ExtendedGaladhrimWandererEntity(EntityType<? extends ExtendedAbstractCloakingElfEntity> type, World w) {
 		super(type, w);
 		this.getNPCCombatUpdater().setAttackModeUpdater(StandardAttackModeUpdaters.meleeOnly());
+	}
+
+	@Override
+	protected NPCNameGenerator getNameGenerator() {
+		return NPCNameGenerators.SINDARIN;
 	}
 
 	@Override
@@ -69,8 +59,8 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 	}
 
 	@Override
-	public void updatePlayerInteractingWith(UUID uuid) {
-		this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
 	}
 
 	@Override
@@ -124,52 +114,15 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 	}
 
 	@Override
-	public void addAdditionalSaveData(CompoundNBT tag) {
-		super.addAdditionalSaveData(tag);
-
-		ExtendedTraderHelper.saveWanderingTraderEscortUUIDs(this, escorts, tag);
-	}
-
-	@Override
-	public void readAdditionalSaveData(CompoundNBT tag) {
-		super.readAdditionalSaveData(tag);
-
-		escorts = ExtendedTraderHelper.loadEscortUUIDs(tag);
-	}
-
-	@Override
 	protected void initialiseAttackGoals(AttackGoalsHolder holder) {
 		holder.setMeleeAttackGoal(this.createElfMeleeAttackGoal());
 	}
 
 	@Override
-	public boolean isInteractingWithPlayer() {
-		return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-	}
-
-	@Override
-	public void removePlayerFromInteracting(PlayerEntity player) {
-		ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-	}
-
-	@Override
 	public void tick() {
 		super.tick();
-
 		if (level.isClientSide) {
 			moveCloak();
-			return;
-		}
-
-		if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-			if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-				UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-				if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-			}
-
-			lastTickVerifiedPlayerTradingWithIsOnline = 0;
-		} else {
-			lastTickVerifiedPlayerTradingWithIsOnline++;
 		}
 	}
 
@@ -183,15 +136,6 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 		return "speechbank.galadhrim_wanderer.departure." + (random.nextInt(8) + 1);
 	}
 
-	@Override
-	public List<UUID> getEscortUUIDs() {
-		return escorts;
-	}
-
-	@Override
-	public void addEscort(UUID uuid) {
-		escorts.add(uuid);
-	}
 
 	@Override
 	public NPCEntity createEscort() {
@@ -201,11 +145,6 @@ public class ExtendedGaladhrimWandererEntity extends ExtendedAbstractCloakingElf
 	@Override
 	public ResourceLocation getTraderProfileId() {
 		return ExtendedTraderTypes.GALADHRIM_WANDERER;
-	}
-
-	@Override
-	public int getFactionColor() {
-		return this.getFaction().getColor();
 	}
 
 	@Override

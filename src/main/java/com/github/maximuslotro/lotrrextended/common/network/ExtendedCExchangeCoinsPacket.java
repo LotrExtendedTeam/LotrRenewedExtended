@@ -10,27 +10,27 @@ import net.minecraftforge.fml.network.NetworkEvent.Context;
 
 /**
  * Tells the server that the coin exchange button was pressed and which option it was
- * */
+ */
 public class ExtendedCExchangeCoinsPacket {
-	private int side; // 0 is left coin slot, 1 is right coin slot
+	private boolean convertDown;
 
-	public ExtendedCExchangeCoinsPacket(int side) {
-		this.side = side;
+	public ExtendedCExchangeCoinsPacket(boolean convertDown) {
+		this.convertDown = convertDown;
 	}
 
 	public static void encode(ExtendedCExchangeCoinsPacket packet, PacketBuffer buf) {
-		buf.writeInt(packet.side);
+		buf.writeBoolean(packet.convertDown);
 	}
 
 	public static ExtendedCExchangeCoinsPacket decode(PacketBuffer buf) {
-		return new ExtendedCExchangeCoinsPacket(buf.readInt());
+		return new ExtendedCExchangeCoinsPacket(buf.readBoolean());
 	}
 
 	public static void handle(ExtendedCExchangeCoinsPacket packet, Supplier<Context> context) {
 		ServerPlayerEntity player = context.get().getSender();
 	    if (player.containerMenu instanceof ExtendedCoinExchangeContainer) {
 			ExtendedCoinExchangeContainer container = (ExtendedCoinExchangeContainer) player.containerMenu;
-			container.handleExchange(packet.side);
+			container.handleExchange(packet.convertDown);
 		}
 		context.get().setPacketHandled(true);
 	}

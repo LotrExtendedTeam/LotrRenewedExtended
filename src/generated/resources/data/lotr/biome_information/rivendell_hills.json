@@ -6,5 +6,8 @@
     "lotr:high_elves_rivendell": "UNCOMMON",
     "lotr:northern_orcs": "RARE",
     "lotr:northern_orcs_wargs": "RARE"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 100
   }
 }

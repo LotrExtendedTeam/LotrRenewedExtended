@@ -489,8 +489,7 @@ public class ExtendedFellowshipCommand extends LOTRBaseCommand {
 		ExtendedFellowship fellowship = getFellowshipData(player).getFellowshipByName(fellowshipname);
 		if (fellowship != null) {
 			//Send Name
-			source.sendSuccess(new TranslationTextComponent("command.lotrextended.fellowship.data.name").withStyle(TextFormatting.GREEN)
-					.append(new StringTextComponent(fellowship.getFellowshipName()).withStyle(Style.EMPTY.withColor(Color.fromRgb(fellowship.getFellowshipColor())))), true);
+			source.sendSuccess(new TranslationTextComponent("command.lotrextended.fellowship.data.name").withStyle(TextFormatting.GREEN).append(fellowship.getFellowshipDisplayName()), true);
 			//Send PVP and HYPVP data
 			source.sendSuccess(new TranslationTextComponent("command.lotrextended.fellowship.data.pvp").withStyle(TextFormatting.GREEN)
 					.append(new StringTextComponent(String.valueOf(!fellowship.isPreventPVP())).withStyle(TextFormatting.GOLD))

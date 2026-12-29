@@ -1,0 +1,23 @@
+{
+  "type": "lotr:faction_shaped",
+  "table": "lotr:gondor",
+  "pattern": [
+    "PIP",
+    "PPP",
+    "EPE"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "E": {
+      "item": "lotr:blackroot"
+    }
+  },
+  "result": {
+    "item": "lotrextended:blackroot_vale_shield"
+  }
+}

@@ -8,7 +8,7 @@
 				"element_type": "lotrextended:extended_single_pool_element",
 				"projection": "rigid",
 				"location": "lotrextended:isengard/pit/isengard_forge_pit_1",
-				"processors": "minecraft:empty",
+				"processors": "lotrextended:basic_armor_stand_processor",
 				"ground_level_delta": 14
 			}
 		},
@@ -18,7 +18,7 @@
 				"element_type": "lotrextended:extended_single_pool_element",
 				"projection": "rigid",
 				"location": "lotrextended:isengard/pit/isengard_forge_pit_2",
-				"processors": "minecraft:empty",
+				"processors": "lotrextended:basic_armor_stand_processor",
 				"ground_level_delta": 14
 			}
 		}

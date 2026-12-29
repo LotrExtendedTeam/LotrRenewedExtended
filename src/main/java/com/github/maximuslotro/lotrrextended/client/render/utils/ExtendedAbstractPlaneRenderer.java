@@ -4,6 +4,7 @@ import com.mojang.blaze3d.matrix.MatrixStack;
 import com.mojang.blaze3d.vertex.IVertexBuilder;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.vector.Matrix3f;
 import net.minecraft.util.math.vector.Matrix4f;
 
@@ -77,5 +78,69 @@ public class ExtendedAbstractPlaneRenderer {
 		vb.vertex(pos, bx, by, bz).color(255, 255, 255, 255).uv(maxU, maxV).overlayCoords(overlay).uv2(light).normal(normal, nx, ny, nz).endVertex();
 		vb.vertex(pos, cx, cy, cz).color(255, 255, 255, 255).uv(maxU, minV).overlayCoords(overlay).uv2(light).normal(normal, nx, ny, nz).endVertex();
 		vb.vertex(pos, dx, dy, dz).color(255, 255, 255, 255).uv(minU, minV).overlayCoords(overlay).uv2(light).normal(normal, nx, ny, nz).endVertex();
+	}
+	/**
+     * Renders a colored bounding box around an {@link AxisAlignedBB} using integer RGBA colors.
+     *
+     * @param pMatrixStack The matrix stack for transformations.
+     * @param pBuffer The vertex builder to output vertices to.
+     * @param pAabb The axis-aligned bounding box to render.
+     * @param pRed Red color component (0-255).
+     * @param pGreen Green color component (0-255).
+     * @param pBlue Blue color component (0-255).
+     * @param pAlpha Alpha transparency component (0-255).
+     */
+	public static void renderLineBox(MatrixStack pMatrixStack, IVertexBuilder pBuffer, AxisAlignedBB pAabb, int pRed, int pGreen, int pBlue, int pAlpha) {
+		renderLineBox(pMatrixStack, pBuffer, pAabb.minX, pAabb.minY, pAabb.minZ, pAabb.maxX, pAabb.maxY, pAabb.maxZ, pRed, pGreen, pBlue, pAlpha);
+	}
+	/**
+     * Renders a colored bounding box defined by minimum and maximum coordinates using integer RGBA colors.
+     * This method is a modified version of {@link net.minecraft.client.renderer.WorldRenderer#renderLineBox} to support integer colors.
+     *
+     * @param pMatrixStack The matrix stack for transformations.
+     * @param pBuffer The vertex builder to output vertices to.
+     * @param pMinX Minimum X coordinate.
+     * @param pMinY Minimum Y coordinate.
+     * @param pMinZ Minimum Z coordinate.
+     * @param pMaxX Maximum X coordinate.
+     * @param pMaxY Maximum Y coordinate.
+     * @param pMaxZ Maximum Z coordinate.
+     * @param pRed Red color component (0-255).
+     * @param pGreen Green color component (0-255).
+     * @param pBlue Blue color component (0-255).
+     * @param pAlpha Alpha transparency component (0-255).
+     */
+	public static void renderLineBox(MatrixStack pMatrixStack, IVertexBuilder pBuffer, double pMinX, double pMinY, double pMinZ, double pMaxX, double pMaxY, double pMaxZ, int pRed, int pGreen, int pBlue, int pAlpha) {
+		Matrix4f matrix4f = pMatrixStack.last().pose();
+		float f = (float)pMinX;
+		float f1 = (float)pMinY;
+		float f2 = (float)pMinZ;
+		float f3 = (float)pMaxX;
+		float f4 = (float)pMaxY;
+		float f5 = (float)pMaxZ;
+		pBuffer.vertex(matrix4f, f, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
+		pBuffer.vertex(matrix4f, f3, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
 	}
 }

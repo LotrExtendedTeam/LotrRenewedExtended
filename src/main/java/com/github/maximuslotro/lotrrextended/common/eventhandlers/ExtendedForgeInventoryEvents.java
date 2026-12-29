@@ -17,15 +17,15 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 public class ExtendedForgeInventoryEvents {
 
 	@SubscribeEvent
-	public static void coinExchangeClose(final PlayerContainerEvent.Close event) {
+	public static void coinExchangeClose(PlayerContainerEvent.Close event) {
 		if (event.getContainer() instanceof ExtendedTradeContainer) {
 			ExtendedTradeContainer container = (ExtendedTradeContainer) event.getContainer();
-			container.trader.removePlayerFromInteracting(event.getPlayer());
+			container.trader.setPlayerInteractingWith(null);;
 		}
 	}
 
     @SubscribeEvent
-    public static void playerCloseInventory(final PlayerContainerEvent.Close event) {
+    public static void playerCloseInventory(PlayerContainerEvent.Close event) {
         if (!((event.getContainer() instanceof ExtendedHiredUnitOverviewContainer) ||
                 (event.getContainer() instanceof ExtendedHiredUnitEquipmentContainer))) {
             return;

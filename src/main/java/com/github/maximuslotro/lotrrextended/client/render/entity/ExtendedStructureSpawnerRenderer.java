@@ -2,6 +2,7 @@ package com.github.maximuslotro.lotrrextended.client.render.entity;
 
 import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.client.render.entity.model.ExtendedStructureSpawnerModel;
+import com.github.maximuslotro.lotrrextended.client.render.utils.ExtendedAbstractPlaneRenderer;
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedClientConfig;
 import com.github.maximuslotro.lotrrextended.common.entity.special.ExtendedStructureSpawnerEntity;
 import com.mojang.blaze3d.matrix.MatrixStack;
@@ -15,8 +16,6 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererManager;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.util.math.AxisAlignedBB;
-import net.minecraft.util.math.vector.Matrix4f;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 
@@ -74,23 +73,18 @@ public class ExtendedStructureSpawnerRenderer extends EntityRenderer<ExtendedStr
 				// Setup rendering with lines
 				IVertexBuilder ivertexBuilder = pBuffer.getBuffer(RenderType.lines());
 				RenderSystem.lineWidth(10.0f);
-				IRenderTypeBuffer.Impl buffer = Minecraft.getInstance().renderBuffers().bufferSource();
-				if (buffer == null)
-					return;
-				IVertexBuilder builder = buffer.getBuffer(RenderType.LINES);
 				// Translate to entity frame
 				pMatrixStack.translate(-pEntity.getX(), -pEntity.getY(), -pEntity.getZ());
 				// Render check box
 				pMatrixStack.pushPose();
-				renderLineBox(pMatrixStack, builder, pEntity.getCheckArea(), 51, 204, 255, 255);
+				ExtendedAbstractPlaneRenderer.renderLineBox(pMatrixStack, ivertexBuilder, pEntity.getCheckArea(), 51, 204, 255, 255);
 				pMatrixStack.popPose();
 				// Render spawn box
 				pMatrixStack.pushPose();
-				renderLineBox(pMatrixStack, builder, pEntity.getSpawnArea(), 255, 255, 0, 255);
+				ExtendedAbstractPlaneRenderer.renderLineBox(pMatrixStack, ivertexBuilder, pEntity.getSpawnArea(), 255, 255, 0, 255);
 				pMatrixStack.popPose();
 				RenderSystem.disableDepthTest();
 				//RenderSystem.disableCull();
-				buffer.endBatch(RenderType.LINES);
 				pMatrixStack.popPose();
 			}
 		}
@@ -120,72 +114,5 @@ public class ExtendedStructureSpawnerRenderer extends EntityRenderer<ExtendedStr
 	protected boolean shouldShowName(ExtendedStructureSpawnerEntity pEntity) {
 		Minecraft minecraft = Minecraft.getInstance();
 		return ExtendedClientConfig.isDevMode() && !minecraft.options.hideGui;
-	}
-
-	/**
-     * Renders a colored bounding box around an {@link AxisAlignedBB} using integer RGBA colors.
-     * This method is a modified version of {@link net.minecraft.client.renderer.WorldRenderer#renderLineBox} to support integer colors.
-     *
-     * @param pMatrixStack The matrix stack for transformations.
-     * @param pBuffer The vertex builder to output vertices to.
-     * @param pAabb The axis-aligned bounding box to render.
-     * @param pRed Red color component (0-255).
-     * @param pGreen Green color component (0-255).
-     * @param pBlue Blue color component (0-255).
-     * @param pAlpha Alpha transparency component (0-255).
-     */
-	public static void renderLineBox(MatrixStack pMatrixStack, IVertexBuilder pBuffer, AxisAlignedBB pAabb, int pRed, int pGreen, int pBlue, int pAlpha) {
-		renderLineBox(pMatrixStack, pBuffer, pAabb.minX, pAabb.minY, pAabb.minZ, pAabb.maxX, pAabb.maxY, pAabb.maxZ, pRed, pGreen, pBlue, pAlpha);
-	}
-
-	/**
-     * Renders a colored bounding box defined by min and max coordinates using integer RGBA colors.
-     * This method is a modified version of {@link net.minecraft.client.renderer.WorldRenderer#renderLineBox} to support integer colors.
-     *
-     * @param pMatrixStack The matrix stack for transformations.
-     * @param pBuffer The vertex builder to output vertices to.
-     * @param pMinX Minimum X coordinate.
-     * @param pMinY Minimum Y coordinate.
-     * @param pMinZ Minimum Z coordinate.
-     * @param pMaxX Maximum X coordinate.
-     * @param pMaxY Maximum Y coordinate.
-     * @param pMaxZ Maximum Z coordinate.
-     * @param pRed Red color component (0-255).
-     * @param pGreen Green color component (0-255).
-     * @param pBlue Blue color component (0-255).
-     * @param pAlpha Alpha transparency component (0-255).
-     */
-	public static void renderLineBox(MatrixStack pMatrixStack, IVertexBuilder pBuffer, double pMinX, double pMinY, double pMinZ, double pMaxX, double pMaxY, double pMaxZ, int pRed, int pGreen, int pBlue, int pAlpha) {
-		Matrix4f matrix4f = pMatrixStack.last().pose();
-		float f = (float)pMinX;
-		float f1 = (float)pMinY;
-		float f2 = (float)pMinZ;
-		float f3 = (float)pMaxX;
-		float f4 = (float)pMaxY;
-		float f5 = (float)pMaxZ;
-		pBuffer.vertex(matrix4f, f, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f1, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f1, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f4, f2).color(pRed, pGreen, pBlue, pAlpha).endVertex();
-		pBuffer.vertex(matrix4f, f3, f4, f5).color(pRed, pGreen, pBlue, pAlpha).endVertex();
 	}
 }

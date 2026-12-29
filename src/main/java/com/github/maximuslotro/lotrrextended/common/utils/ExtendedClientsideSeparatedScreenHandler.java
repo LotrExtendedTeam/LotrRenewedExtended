@@ -8,11 +8,11 @@ import com.github.maximuslotro.lotrrextended.client.gui.screen.ExtendedHornSelec
 import com.github.maximuslotro.lotrrextended.client.gui.screen.ExtendedHornSelectScreen;
 import com.github.maximuslotro.lotrrextended.client.gui.screen.ExtendedHornSelectTypeScreen;
 import com.github.maximuslotro.lotrrextended.client.gui.screen.ExtendedHornSquadScreen;
-import com.github.maximuslotro.lotrrextended.client.gui.screen.ExtendedMapScreen;
 import com.github.maximuslotro.lotrrextended.client.gui.screen.ExtendedTraderMainScreen;
 import com.github.maximuslotro.lotrrextended.client.gui.screen.ExtendedUnitMainScreen;
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedTradeScreen;
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedWargInventoryScreen;
+import com.github.maximuslotro.lotrrextended.client.gui.screen.map.ExtendedMapScreen;
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedClientConfig;
 import com.github.maximuslotro.lotrrextended.common.inventory.ExtendedWargInventoryContainer;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedSBannerScreenPacket;

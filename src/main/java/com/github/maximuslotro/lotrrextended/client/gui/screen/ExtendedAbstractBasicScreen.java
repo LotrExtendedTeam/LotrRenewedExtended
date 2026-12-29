@@ -133,7 +133,7 @@ public abstract class ExtendedAbstractBasicScreen extends Screen {
 	}
 
 	// Based off ExtendedRadialScreen.drawPieSegment
-	public void fillCircleArc(MatrixStack matrixStack, float cx, float cy, float radius, double startAngle, double endAngle, int color) {
+	public static void fillCircleArc(MatrixStack matrixStack, float cx, float cy, float radius, double startAngle, double endAngle, int color) {
 		matrixStack.pushPose();
 		Tessellator tessellator = Tessellator.getInstance();
 		BufferBuilder buffer = tessellator.getBuilder();

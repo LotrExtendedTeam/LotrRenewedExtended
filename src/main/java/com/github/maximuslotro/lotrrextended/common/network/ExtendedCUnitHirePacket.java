@@ -5,12 +5,12 @@ import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteri
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfile;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfileManager;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedUnitCombatTypes;
+import com.github.maximuslotro.lotrrextended.common.utils.ExtendedCoinUtils;
 
 import lotr.common.data.LOTRLevelData;
 import lotr.common.data.LOTRPlayerData;
 import lotr.common.entity.npc.*;
 import lotr.common.entity.npc.data.ExtendedNpcHiredUnitInfoHolder.UnitHiredInformation;
-import lotr.common.util.CoinUtils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.player.ServerPlayerEntity;
@@ -84,7 +84,7 @@ public class ExtendedCUnitHirePacket {
         }
  
         // verify the player has enough coins
-        if (!player.isCreative() && unitProfile.getHiringCost() > CoinUtils.totalValueInInventory(player.inventory)) {
+        if (!player.isCreative() && unitProfile.getHiringCost() > ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
             player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.not_enough_money", unitProfile.getHiringCost()), Util.NIL_UUID);
             return;
         }
@@ -102,7 +102,7 @@ public class ExtendedCUnitHirePacket {
         		((ExtendedINPCEntity)newEntity).getUnitInfo().setSquad(packet.squad);
         	}
         	if(!player.isCreative()) {
-        		CoinUtils.removeCoins(player, player.inventory, unitProfile.getHiringCost());
+        		ExtendedCoinUtils.removeCoins(player, player.inventory, unitProfile.getHiringCost());
         	}
             player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.unit_has_been_hired", new TranslationTextComponent(unitProfile.getEntityUnitTypeName()), unitProfile.getHiringCost()), Util.NIL_UUID);
             ExtendedCriteriaTriggers.UNIT_HIRED_TRIGGER.trigger(player, entityCaptain.getType(), newEntity.getType(), unitProfile.getHiringCost());

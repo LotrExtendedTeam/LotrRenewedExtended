@@ -468,7 +468,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.MORGUL_CHANDELIER.get(), LOTRRecipes.ANY_MORGUL)
 		.pattern(" N ")
 		.pattern("CIC")
-		.define('N', Ingredient.of(Items.IRON_NUGGET))
+		.define('N', Ingredient.of(ExtendedTags.Items.MORGUL_STEEL_NUGGET))
 		.define('C', Ingredient.of(LOTRItems.CANDLE.get()))
 		.define('I', Ingredient.of(ExtendedTags.Items.MORGUL_STEEL_INGOT))
 		.unlockedBy("has_"+ExtendedItems.MORGUL_STEEL_INGOT.get().getRegistryName().getPath(), has(ExtendedItems.MORGUL_STEEL_INGOT.get()))
@@ -546,7 +546,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.URUK_CHANDELIER.get(), LOTRRecipes.URUK_CRAFTING)
 		.pattern(" N ")
 		.pattern("CIC")
-		.define('N', Ingredient.of(Items.IRON_NUGGET))
+		.define('N', Ingredient.of(ExtendedTags.Items.URUK_STEEL_NUGGET))
 		.define('C', Ingredient.of(LOTRItems.CANDLE.get()))
 		.define('I', Ingredient.of(ExtendedTags.Items.URUK_STEEL_INGOT))
 		.unlockedBy("has_"+LOTRItems.URUK_STEEL_INGOT.get().getRegistryName().getPath(), has(LOTRItems.URUK_STEEL_INGOT.get()))
@@ -555,7 +555,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.DWARVEN_CHANDELIER.get(), LOTRRecipes.DWARVEN_CRAFTING)
 		.pattern(" N ")
 		.pattern("CIC")
-		.define('N', Ingredient.of(Items.IRON_NUGGET))
+		.define('N', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_NUGGET))
 		.define('C', Ingredient.of(LOTRItems.CANDLE.get()))
 		.define('I', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_INGOT))
 		.unlockedBy("has_"+LOTRItems.DWARVEN_STEEL_INGOT.get().getRegistryName().getPath(), has(LOTRItems.DWARVEN_STEEL_INGOT.get()))
@@ -564,7 +564,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.DWARVEN_CHANDELIER.get(), LOTRRecipes.DWARVEN_CRAFTING)
 		.pattern(" N ")
 		.pattern("CIC")
-		.define('N', Ingredient.of(Items.IRON_NUGGET))
+		.define('N', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_NUGGET))
 		.define('C', Ingredient.of(LOTRItems.DWARVEN_TORCH.get()))
 		.define('I', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_INGOT))
 		.unlockedBy("has_"+LOTRItems.DWARVEN_STEEL_INGOT.get().getRegistryName().getPath(), has(LOTRItems.DWARVEN_STEEL_INGOT.get()))
@@ -573,7 +573,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.BLUE_DWARVEN_CHANDELIER.get(), LOTRRecipes.BLUE_MOUNTAINS_CRAFTING)
 		.pattern(" N ")
 		.pattern("CIC")
-		.define('N', Ingredient.of(Items.IRON_NUGGET))
+		.define('N', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_NUGGET))
 		.define('C', Ingredient.of(LOTRItems.CANDLE.get()))
 		.define('I', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_INGOT))
 		.unlockedBy("has_"+LOTRItems.DWARVEN_STEEL_INGOT.get().getRegistryName().getPath(), has(LOTRItems.DWARVEN_STEEL_INGOT.get()))
@@ -582,7 +582,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.BLUE_DWARVEN_CHANDELIER.get(), LOTRRecipes.BLUE_MOUNTAINS_CRAFTING)
 		.pattern(" N ")
 		.pattern("CIC")
-		.define('N', Ingredient.of(Items.IRON_NUGGET))
+		.define('N', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_NUGGET))
 		.define('C', Ingredient.of(LOTRItems.DWARVEN_TORCH.get()))
 		.define('I', Ingredient.of(ExtendedTags.Items.DWARVEN_STEEL_INGOT))
 		.unlockedBy("has_"+LOTRItems.DWARVEN_STEEL_INGOT.get().getRegistryName().getPath(), has(LOTRItems.DWARVEN_STEEL_INGOT.get()))
@@ -628,7 +628,10 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeWargArmorRecipe(consumer, ExtendedItems.ISENGARD_WARG_ARMOR, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel_ingot", LOTRRecipes.URUK_CRAFTING);
 		makeWargArmorRecipe(consumer, ExtendedItems.MORDOR_WARG_ARMOR, ExtendedTags.Items.ORC_STEEL_INGOT, "orc_steel_ingot", LOTRRecipes.MORDOR_CRAFTING);
 		makeWargArmorRecipe(consumer, ExtendedItems.GUNDABAD_WARG_ARMOR, ExtendedTags.Items.ORC_STEEL_INGOT, "orc_steel_ingot", ExtendedRecipes.NORTHERN_ORC_CRAFTING);
-
+		// Boar Armors
+		makeBoarArmorRecipe(consumer, ExtendedItems.LEATHER_BOAR_ARMOR, Tags.Items.LEATHER, "leather", LOTRRecipes.ANY_DWARVEN);
+		makeBoarArmorRecipe(consumer, ExtendedItems.DWARVEN_BOAR_ARMOR, ExtendedTags.Items.DWARVEN_STEEL_INGOT, "dwarven_steel_ingot", LOTRRecipes.DWARVEN_CRAFTING);
+		makeBoarArmorRecipe(consumer, ExtendedItems.BLUE_DWARVEN_BOAR_ARMOR, ExtendedTags.Items.DWARVEN_STEEL_INGOT, "dwarven_steel_ingot", LOTRRecipes.BLUE_MOUNTAINS_CRAFTING);
 		// GOBLIN/URUK
 		make4x4BlockandDepandentsStairSlabWallRecipe(consumer, ExtendedItems.GOBLIN_BRICK,
 			ExtendedItems.GOBLIN_BRICK_STAIRS,
@@ -1023,6 +1026,17 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.RIVENDELL_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.RIVENDELL_CRAFTING);
 		makeBowRecipe(consumer, ExtendedItems.LINDON_BOW, STICKS, "sticks", LOTRRecipes.LINDON_CRAFTING);
 		makeLongSpearPikeRecipe(consumer, ExtendedItems.LINDON_LONGSPEAR, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.LINDON_CRAFTING);
+		makeBowRecipe(consumer, ExtendedItems.WOOD_ELVEN_BOW, STICKS, "sticks", LOTRRecipes.WOOD_ELVEN_CRAFTING);
+		GENERATEDRECIPES.add(ExtendedItems.LOTHLORIEN_BOW.get().getRegistryName().getPath());
+		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.LOTHLORIEN_BOW.get(), LOTRRecipes.GALADHRIM_CRAFTING)
+		.pattern(" S#")
+		.pattern("S #")
+		.pattern(" S#")
+		.define('#', Ingredient.of(ExtendedItems.BOWSTRING.get()))
+		.define('S', Ingredient.of(LOTRItems.MALLORN_STICK.get()))
+		.unlockedBy("has_bowstring", has(ExtendedItems.BOWSTRING.get()))
+		.unlockedBy("has_mallorn_stick", has(LOTRItems.MALLORN_STICK.get()))
+		.save(consumer, ExtendedItems.LOTHLORIEN_BOW);
 		makeCrossbowRecipe(consumer, ExtendedItems.BRONZE_CROSSBOW, ExtendedTags.Items.BRONZE_INGOT, "bronze_ingot", null);
 		makeCrossbowRecipe(consumer, ExtendedItems.IRON_CROSSBOW, Tags.Items.INGOTS_IRON, "iron_ingot", null);
 		makeCrossbowRecipe(consumer, ExtendedItems.URUK_CROSSBOW, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel", LOTRRecipes.URUK_CRAFTING);
@@ -1210,6 +1224,8 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		.define('#', Ingredient.of(Items.BRICK))
 		.unlockedBy("has_brick", has(Items.BRICK))
 		.save(consumer, ExtendedItems.CHIMNEYPOT);
+		// Pikes
+		makeLongSpearPikeRecipe(consumer, ExtendedItems.URUK_PIKE, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel_ingot", LOTRRecipes.URUK_CRAFTING);
 		//Shields
 		makeShieldRecipe(consumer, ExtendedItems.DUNEDAIN_SHIELD, Tags.Items.INGOTS_IRON, "iron_ingot", LOTRRecipes.RANGER_CRAFTING);
 		makeShieldRecipe(consumer, ExtendedItems.GUNDABAD_SHIELD, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel", ExtendedRecipes.NORTHERN_ORC_CRAFTING);
@@ -1218,10 +1234,11 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeShieldRecipe(consumer, ExtendedItems.RIVENDELL_SHIELD, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.RIVENDELL_CRAFTING);
 		makeShieldRecipe(consumer, ExtendedItems.LINDON_SHIELD, ExtendedTags.Items.ELVEN_STEEL_INGOT, "elven_steel", LOTRRecipes.LINDON_CRAFTING);
 		makeShieldRecipe(consumer, ExtendedItems.URUK_SHIELD, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel", LOTRRecipes.URUK_CRAFTING);
-		makeLongSpearPikeRecipe(consumer, ExtendedItems.URUK_PIKE, ExtendedTags.Items.URUK_STEEL_INGOT, "uruk_steel_ingot", LOTRRecipes.URUK_CRAFTING);
-
 		makeShieldRecipe(consumer, ExtendedItems.DUNLENDING_SHIELD, Tags.Items.INGOTS_IRON, "iron_ingot", LOTRRecipes.DUNLENDING_CRAFTING);
 		makeShieldRecipe(consumer, ExtendedItems.DWARVEN_SHIELD, ExtendedTags.Items.DWARVEN_STEEL_INGOT, "dwarven_steel_ingot", LOTRRecipes.DWARVEN_CRAFTING);
+		makeShieldExtraRecipe(consumer, ExtendedItems.BLACKROOT_VALE_SHIELD, Tags.Items.INGOTS_IRON, LOTRItems.BLACKROOT, LOTRRecipes.GONDOR_CRAFTING);
+		makeShieldExtraRecipe(consumer, ExtendedItems.PELARGIR_VALE_SHIELD, Tags.Items.INGOTS_IRON, ()->Items.CYAN_DYE, LOTRRecipes.GONDOR_CRAFTING);
+		makeShieldExtraRecipe(consumer, ExtendedItems.LEBENNIN_SHIELD, Tags.Items.INGOTS_IRON, ()->Items.LIGHT_BLUE_DYE, LOTRRecipes.GONDOR_CRAFTING);
 		//Banners and patterns
 		makeBannerAndPatternRecipe(consumer, ExtendedItems.DUNEDAIN_BANNER, ExtendedItems.DUNEDAIN_BANNER_PATTERN, LOTRRecipes.RANGER_CRAFTING);
 		makeBannerAndPatternRecipe(consumer, ExtendedItems.HOBBIT_BANNER, ExtendedItems.HOBBIT_BANNER_PATTERN, LOTRRecipes.HOBBIT_CRAFTING);
@@ -1254,11 +1271,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeBannerAndPatternRecipe(consumer, ExtendedItems.RIVENDELL_BANNER, ExtendedItems.RIVENDELL_BANNER_PATTERN, LOTRRecipes.RIVENDELL_CRAFTING);
 		makeBannerAndPatternRecipe(consumer, ExtendedItems.ROHAN_BANNER, ExtendedItems.ROHAN_BANNER_PATTERN, LOTRRecipes.ROHAN_CRAFTING);
 		makeBannerAndPatternRecipe(consumer, ExtendedItems.WOODLAND_REALM_BANNER, ExtendedItems.WOODLAND_REALM_BANNER_PATTERN, LOTRRecipes.WOOD_ELVEN_CRAFTING);
-
-
-		makeBoarArmorRecipe(consumer, ExtendedItems.LEATHER_BOAR_ARMOR, Tags.Items.LEATHER, "leather", LOTRRecipes.ANY_DWARVEN);
-		makeBoarArmorRecipe(consumer, ExtendedItems.DWARVEN_BOAR_ARMOR, ExtendedTags.Items.DWARVEN_STEEL_INGOT, "dwarven_steel_ingot", LOTRRecipes.DWARVEN_CRAFTING);
-		makeBoarArmorRecipe(consumer, ExtendedItems.BLUE_DWARVEN_BOAR_ARMOR, ExtendedTags.Items.DWARVEN_STEEL_INGOT, "dwarven_steel_ingot", LOTRRecipes.BLUE_MOUNTAINS_CRAFTING);
+		makeBannerAndPatternRecipe(consumer, ExtendedItems.PELARGIR_BANNER, null, Ingredient.of(Tags.Items.DYES_CYAN), LOTRRecipes.GONDOR_CRAFTING);
 
 		//Containers
 		GENERATEDRECIPES.add(ExtendedItems.REED_BASKET.get().getRegistryName().getPath());
@@ -1852,14 +1865,18 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeStoneGrinderRecipe(consumer, ExtendedItems.TOPAZ_ORE, ExtendedItems.TOPAZ, 1, 3);
 		// Renewed Gemstone grinding recipes
 		makeStoneGrinderRecipe(consumer, LOTRItems.DURNOR_ORE, LOTRItems.DURNOR, 2, 5);
+		//makeStoneGrinderRecipe(consumer, LOTRItems.DURNOR_CRYSTAL, LOTRItems.DURNOR, 1, 5);
 		makeStoneGrinderRecipe(consumer, LOTRItems.EDHELVIR_ORE, LOTRItems.EDHELVIR, 2, 4);
+		makeStoneGrinderRecipe(consumer, LOTRItems.EDHELVIR_CRYSTAL, LOTRItems.EDHELVIR, 1, 5);
 		makeStoneGrinderRecipe(consumer, LOTRItems.GLOWSTONE_ORE, ()->Items.GLOWSTONE_DUST, 1, 3);
+		makeStoneGrinderRecipe(consumer, LOTRItems.GLOWSTONE_CRYSTAL, ()->Items.GLOWSTONE_DUST, 1, 4);
 		makeStoneGrinderRecipe(consumer, LOTRItems.GULDURIL_ORE_MORDOR, LOTRItems.GULDURIL, 1, 3);
 		makeStoneGrinderRecipe(consumer, LOTRItems.GULDURIL_ORE_STONE, LOTRItems.GULDURIL, 1, 3);
+		makeStoneGrinderRecipe(consumer, LOTRItems.GULDURIL_CRYSTAL, LOTRItems.GULDURIL, 1, 4);
 		// Vanilla Gemstone grinding recipes
 		makeStoneGrinderRecipe(consumer, ()->Items.DIAMOND_ORE, ()->Items.DIAMOND, 1, 2);
 		makeStoneGrinderRecipe(consumer, ()->Items.EMERALD_ORE, ()->Items.EMERALD, 1, 2);
-		makeStoneGrinderRecipe(consumer, ()->Items.LAPIS_ORE, ()->Items.LAPIS_LAZULI, 4, 9);
+		makeStoneGrinderRecipe(consumer, ()->Items.LAPIS_ORE, ()->Items.LAPIS_LAZULI, 4, 8);
 		makeStoneGrinderRecipe(consumer, ()->Items.REDSTONE_ORE, ()->Items.REDSTONE, 3, 5);
 		// Vanilla blocks to cracked
 		makeStoneGrinderRecipe(consumer, ()->Items.BRICKS, ()->Items.BRICK, 3);
@@ -1968,6 +1985,10 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeStoneGrinderRecipe(consumer, ExtendedItems.TAURETHRIM_BRICK_SLAB, ExtendedItems.CRACKED_TAURETHRIM_BRICK_SLAB);
 		makeStoneGrinderRecipe(consumer, ExtendedItems.TAURETHRIM_BRICK_STAIRS, ExtendedItems.CRACKED_TAURETHRIM_BRICK_STAIRS);
 		makeStoneGrinderRecipe(consumer, ExtendedItems.TAURETHRIM_BRICK_WALL, ExtendedItems.CRACKED_TAURETHRIM_BRICK_WALL);
+		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK, ExtendedItems.CRACKED_RED_ANGMAR_BRICK);
+		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_SLAB, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_SLAB);
+		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_STAIRS, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_STAIRS);
+		makeStoneGrinderRecipe(consumer, ExtendedItems.RED_ANGMAR_BRICK_WALL, ExtendedItems.CRACKED_RED_ANGMAR_BRICK_WALL);
 	}
 
 	private void buildStonecutterRecipes(Consumer<IFinishedRecipe> consumer) {

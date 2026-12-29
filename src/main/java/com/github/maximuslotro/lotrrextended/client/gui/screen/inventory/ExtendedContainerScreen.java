@@ -10,9 +10,24 @@ import net.minecraft.util.text.ITextComponent;
 
 public abstract class ExtendedContainerScreen<T extends Container> extends ContainerScreen<T>{
 	public static final ResourceLocation EXTENDED_WIDGETS = new ResourceLocation("lotrextended:textures/gui/extended_widgets.png");
+	/** 
+	 * Starting X position for the background.
+	 */
+	protected int leftPos;
+	/** 
+	 * Starting Y position for the background.
+	 */
+	protected int topPos;
 
 	public ExtendedContainerScreen(T pMenu, PlayerInventory pPlayerInventory, ITextComponent pTitle) {
 		super(pMenu, pPlayerInventory, pTitle);
+	}
+
+	@Override
+	public void init() {
+		super.init();
+		this.leftPos = (this.width - imageWidth) / 2;
+		this.topPos = (this.height - imageHeight) / 2;
 	}
 
 	public void drawScaled(MatrixStack pMatrixStack, ITextComponent pText, float pX, float pY, int pColor, float scale){

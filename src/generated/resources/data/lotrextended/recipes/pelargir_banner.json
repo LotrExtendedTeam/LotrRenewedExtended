@@ -1,0 +1,26 @@
+{
+  "type": "lotr:faction_shaped",
+  "table": "lotr:gondor",
+  "pattern": [
+    "WA",
+    "S ",
+    "P "
+  ],
+  "key": {
+    "W": {
+      "tag": "lotrextended:wool_blocks"
+    },
+    "S": {
+      "tag": "forge:rods/wooden"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "A": {
+      "tag": "forge:dyes/cyan"
+    }
+  },
+  "result": {
+    "item": "lotrextended:pelargir_banner"
+  }
+}

@@ -5,76 +5,41 @@ import java.util.UUID;
 
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
 
-import lotr.common.util.ExtendedInteractableHelper;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.ai.attributes.AttributeModifierMap;
 import net.minecraft.entity.ai.attributes.Attributes;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.datasync.DataParameter;
 import net.minecraft.network.datasync.DataSerializers;
 import net.minecraft.network.datasync.EntityDataManager;
 import net.minecraft.world.World;
 
 public abstract class ExtendedBreelandHobbitTraderEntity extends BreeHobbitEntity  implements ExtendedINPCEntitySettings, ExtendedIMerchantEntity {
+	private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBreelandHobbitTraderEntity.class, DataSerializers.OPTIONAL_UUID);
 
-    int lastTickVerifiedPlayerTradingWithIsOnline = 0;
+	public ExtendedBreelandHobbitTraderEntity(EntityType<? extends BreeHobbitEntity> type, World w) {
+		super(type, w);
+	}
 
-    private static final DataParameter<Optional<UUID>> PLAYER_TRADING_WITH = EntityDataManager.defineId(ExtendedBreelandHobbitTraderEntity.class, DataSerializers.OPTIONAL_UUID);
+	@Override
+	protected void defineSynchedData() {
+		super.defineSynchedData();
+		this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
+	}
 
-    public ExtendedBreelandHobbitTraderEntity(EntityType<? extends BreeHobbitEntity> type, World w) {
-        super(type, w);
-    }
+	@Override
+	public void setPlayerInteractingWith(UUID uuid) {
+		this.entityData.set(PLAYER_TRADING_WITH, Optional.ofNullable(uuid));
+	}
 
-    @Override
-    protected void defineSynchedData() {
-        super.defineSynchedData();
-        this.entityData.define(PLAYER_TRADING_WITH, Optional.empty());
-    }
+	@Override
+	public Optional<UUID> getPlayerInteractingWith() {
+		return this.entityData.get(PLAYER_TRADING_WITH);
+	}
 
-    @Override
-    public void updatePlayerInteractingWith(UUID uuid) {
-        this.entityData.set(PLAYER_TRADING_WITH, Optional.of(uuid));
-    }
+	public static AttributeModifierMap.MutableAttribute createAttributes() {
+		return BreeHobbitEntity.regAttrs().add(Attributes.MAX_HEALTH, 16.0D);
+	}
 
-    @Override
-    public Optional<UUID> getPlayerInteractingWith() {
-        return this.entityData.get(PLAYER_TRADING_WITH);
-    }
-
-    public static AttributeModifierMap.MutableAttribute createAttributes() {
-        return BreeHobbitEntity.regAttrs().add(Attributes.MAX_HEALTH, 16.0D);
-    }
-
-    @Override
-    public boolean isInteractingWithPlayer() {
-        return ExtendedInteractableHelper.isInteractingWithPlayer(getPlayerInteractingWith());
-    }
-
-    @Override
-    public void removePlayerFromInteracting(PlayerEntity player) {
-    	ExtendedInteractableHelper.removePlayerFromInteracting(player, entityData, PLAYER_TRADING_WITH);
-    }
-
-    @Override
-    public void tick() {
-        super.tick();
-
-        if (level.isClientSide) {
-            return;
-        }
-
-        if (lastTickVerifiedPlayerTradingWithIsOnline >= 100) {
-            if (entityData.get(PLAYER_TRADING_WITH).isPresent()) {
-                UUID uuid = entityData.get(PLAYER_TRADING_WITH).get();
-                if (level.getPlayerByUUID(uuid) == null) entityData.set(PLAYER_TRADING_WITH, Optional.empty());
-            }
-
-            lastTickVerifiedPlayerTradingWithIsOnline = 0;
-        } else {
-            lastTickVerifiedPlayerTradingWithIsOnline++;
-        }
-    }
-	
 	@Override
 	protected void addNPCTargetingAI() {
 		if(ExtendedServerConfig.enableLegacyTraderPassiveBehavior.get()) {

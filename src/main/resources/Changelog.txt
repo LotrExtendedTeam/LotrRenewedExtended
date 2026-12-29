@@ -1,3 +1,285 @@
+(Release 1.11.0)
+* API
+  * Added a Coin registration API for custom coin denominations
+  * Added a Forge event for player alignment change and pledge changes
+* Banner Protection
+  * Added banner block position indicator rendering in f3 for owned banners
+  * Fixed SMultiBlockChangePacket crashes related to banner protection world sync
+  * Increased the whitelist max limit to 128 entities
+  * Viewing banner outlines in f3+shift will now render a blue box for the hidden banner lines
+* Biomes
+  * Ported Adornland biome
+* Blocks
+  * Added Leek soup 3D rendering on plates
+  * Added Springleaf
+  * Added Stone-Root
+  * Birdcages now render captured birds
+  * Fixed Rohan Beam, Orc Bombs, and Orc Steel block not mining faster with certain tools
+  * Fixed a crash when editing stone engravings
+  * Migrated Pots and Weaponracks blockEntity item NBT parameter to "tem" 
+  * Ported Elfsong
+  * Ported Fangorn’s Beard
+  * Ported Hourn Leaf
+  * Ported Leeks
+  * Ported Moonflower
+  * Ported Pelargir banner
+  * Ported Riverweed
+  * Ported Sunfruit
+  * Ported Tears of Yavanna
+  * Reduced all Extended beds into one TileEntity type
+  * Refactored Extended’s block ids from `lotr` to `lotrextended` namespace
+  * Refactored Extended’s tileEntity ids from `lotr` to `lotrextended` namespace
+  * Stone signs now support click events
+* Commands
+  * Added a `/conquest` command
+  * Added a `/lotrExtendedDeleteChunk` command
+  * Enabled `/seen <PlayerName>` and `/firstjoined <PlayerName>` for all servers and singleplayer
+  * The world prune command can now be run from the console
+* Compatibility
+  * Added MrCrayfish's Configured and Catalog menu compatibility
+* Config
+  * Added a server config setting to disable conquest
+* Entities
+  * Allowed natural farmhands to continue farming after filling inventory
+  * Birds can now be caught in birdcages
+  * Fixed ducks not wanting to spawn near water (they should be more common now near water bodies)
+  * Migrated Extended boats to `lotrextended:boat` from `lotr:boat` (all old extended boats will become pine boats)
+  * Ported Coast Southron Warlords
+  * Ported Dalish Captains
+  * Ported Galadhrim Lords
+  * Ported Gondor Captains
+  * Ported Harnennor Warlords
+  * Ported Mordor Commanders
+  * Ported Rohan Marshals
+  * Ported Umbar Captains
+  * Ported Wood-Elf Captains
+  * Tweaked Craban flying AI to be better
+* Features
+  * Added Conquest crafting table unlocking at +750 conquest of player faction above conquest of table faction 
+  * Added biome driven datapackable data
+  * Bandit spawning per-biome is now datapack driven
+  * Fellowship colors now always show on commands and in chat
+  * Fixed Dunland invasions turning into Isengard invasions after world reload 
+  * Fixed Slab/Stair chairs not working banner protection when banner-override server setting is enabled
+  * Invasion spawning per-biome is now datapack driven
+  * Invasions have been capped to 2 invasions in render distance
+  * Ported Conquest
+  * Wandering Trader spawning per-biome is now datapack driven
+* GUIs
+  * Added a pre-inventory menu for units, like what traders and captains have
+  * Added a proper unit hiring screen
+  * Added a radial quick-select horn mode menu
+  * Added an all-new, from scratch Middle Earth map for conquest viewing
+  * Added coin totals to many more inventories
+  * Fixed not all reforgeable items being engraveable
+  * Overhauled the banner GUI to have a scroll plane for whitelist mode
+  * Re-wrote the Coin Exchange screen to handle custom currency
+* Hired Units
+  * Added 18 unit types for 9 ported captain types
+  * Added the ability for hired units to be transferred to other players
+  * Farmhands can now use faction tables to craft seeds
+  * Farmhands now cache their workspace blocks between reloads, improving productivity
+  * Farmhands now send warning for missing chests, composters, and crafting tables (if applicable)
+  * Fixed 29 existing units having incorrect hiring costs and pledge requirements
+  * Fixed having no way to talk to your own units
+  * Fixed leveling up farmhands crashing if owner is offline
+  * Fixed sending farmhand data to all players
+  * Fixed units prioritizing following owning player instead of attacking enemies
+  * Natural farmhands now auto select nearest crop for operations instead of just wheat
+  * Ported Guard Mode and farming mode range
+  * Ported Unit Squadrons
+  * Ported ability to dismiss units
+  * Ported unit desertion if alignment falls below hiring level or pledge broken for pledge only units
+  * Restricted farmhands to farming mode range
+* Items
+  * Added Black Uruk Steel Nugget
+  * Added Blackroot Vale Shield
+  * Added Copper Nugget
+  * Added Dwarven Steel Nugget
+  * Added Elven Steel Nugget
+  * Added Galvorn Nugget
+  * Added Gilded Iron Nugget
+  * Added Lebennin Shield
+  * Added Morgul Steel Nugget
+  * Added Pelargir Shield
+  * Added Tin Nugget
+  * Added Uruk Steel Nugget
+  * Added Wildberry Juice
+  * Added tooltips for Branding Irons to show uses left until re-heat needed
+  * Fixed ELOTR-1 (matches being infinitely useable)
+  * Horn of commands can now have squads set
+  * Ported Ancient Armor and Blade fragments
+  * Ported Ancient Armors
+  * Ported Ancient Daggers
+  * Ported Ancient Swords
+  * Ported Blackberry Juice
+  * Ported Blue Dwarven Pike
+  * Ported Blueberry Juice
+  * Ported Bronze Pike
+  * Ported Cranberry Juice
+  * Ported Elderberry Juice
+  * Ported Gundabad Uruk Pike
+  * Ported Iron Pike
+  * Ported Leek Soup
+  * Ported Lindon Longspear
+  * Ported Lothlorien Bow
+  * Ported Moon Chisels
+  * Ported Raspberry Juice
+  * Ported Rohan Bow
+  * Ported Uruk Pike
+  * Ported Wood-Elven bow
+  * Refactored Extended’s item ids from `lotr` to `lotrextended` namespace
+* Localizations
+  * Fixed several commands having un-localized strings
+  * Updated Chinese (Mainland) (zh_cn), and Chinese (Taiwan) (zh_tw) translations
+  * Updated German (de_de) translation
+* Misc
+  * Added 12 advancements from Legacy (57.4% currently ported)
+  * Added desmelting recipes for many more blocks
+  * Backported fix for MC-105317 (Structure blocks do not rotate armor stands correctly when loading)
+  * Changed many things under the hood to support the new namespace
+  * Crystals (blocks) can now be grinded into their respective crystal (gem) item
+  * Extended chandeliers are now crafted using the nugget type of the ingot
+  * Fangorn flowers can be crafted into suspicious stew
+  * Fixed Extended items not respecting the HideFlags nbt tag
+  * Fixed Red Angmar Brick not being grindable into its cracked variant
+  * Fixed Trader, Bandit, Invasion, and Barrows timing data leaking between singleplayer worlds
+  * Fixed a crash with Weaponracks and Lithium 
+  * Fixed potential Middle-Earth chunk generator crash
+  * Fixed server crash on pledged faction kill
+  * Fixed some Angmar bricks being craftable on Rhunic tables
+  * Hooked up Renewed Hire and Trade faction stats to Extended systems
+  * Migrated server(now also singleplayer) playerData from `.json` to `.dat` files
+  * Moved Extended level data from `/lotr/EXTENDED.dat` to `/lotrextended/EXTENDED.dat`
+  * Moved fellowship data from `/lotr/fellowships` to `/lotrextended/fellowships`
+  * Wrote dataFixers to ensure pre 1.11.0 worlds automatically remap namespaces
+* Modifiers
+  * Fixed bane modifiers being set to Orc Bane when run through an anvil
+  * Fixed issues with calculating reforge cost
+  * Reforging is now refused when no eligible modifiers are available
+  * Guarantee at least one eligible modifier per successful reforge
+  * Increase weights of skillful modifiers (reforging only)
+  * Fixed being to repair with reforge tomes
+* Servers
+  * Added 5th Lindon House design
+  * Added 6th Isengard camp layout
+  * Added Captain Towers for 11 captain types across Middle Earth
+  * Added Dwarf Guard spawning to Blue Mountains Settlement entrance
+  * Added Uruk Camps to the Adornland
+  * Added Uruk Camps to the Uruk Highlands
+  * Fixed issues in several structures
+  * Increased structure spawn distance from roads
+  * Reduced Dunlending respawn rate in structures
+* Textures & Models
+  * Finalized Pike model scaling in third-person rendering
+  * Fixed inventory rendering of bows not showing drawing animation
+  * Updated Barrow Blade textures
+  * Updated Dunlending Shield texture 
+  * Wrote a new model loader to use different models for inventory vs handheld
+* Trading
+  * Added leeks+soup to all applicable loot-tables and traders
+  * Centralized trader code out of entity classes
+  * Fix Dunland smith duplicate trades
+  * Fixed traders not being locked to one player at a time
+  * Folded wandering trader code into regular trader code
+* WorldGen
+  * Fixed all biomes except the Blue Mountains having broken gemstone ore weights, some gems will now have higher spawn chances
+  * Re-worked flower pools for several biomes
+
+
+(Beta 1.10.3)
+* Banner Protection
+  * Banner self-protection can now be disabled
+  * Fixed banner protection allowing conflicting banner overlaps
+  * Fixed banner protection not requiring alignment
+  * Fixed two-block-tall block desync issues with banner protection
+* Biomes
+  * Ported Fangorn Wasteland
+  * Ported Uruk Highlands
+* Blocks
+  * Added Blackberry Pie, Blueberry Pie, Cranberry Pie, Elderberry Pie, Raspberry Pie, Sweet Berry Pie, and Wildberry Pie
+  * Berry bushes now harvest with the same logic as sweet berry bushes
+* Commands
+  * Added player targeting to the `/lotrExtendedTrigger` command
+* Config
+  * Added a server config setting `removeExtendedModifiers` to auto-remove extended modifiers
+  * Added a server config setting `removeVanillaEnchanting` to auto-remove vanilla enchants
+  * Fixed `enableExtendedModifiers` not being enforced when disabled
+* Effects
+  * Fixed Deadly Poison not having a localized name
+  * Fixed Deadly Poison not having a Icon
+* Entities
+  * Added Dunlending Farmers
+  * Added Dunlending Gatherers (farmhands)
+  * Added Dunlending Smith
+  * Added debug path navigation rendering (backport)
+  * Fixed Isengard Snagas missing fur armor
+  * Fixed Uruk traders not removing shields when out of combat
+  * Ported Bree farmhands
+  * Ported Craban (wip)
+  * Ported Dunlending Bartender
+  * Ported Dunlending Axe Throwers
+  * Ported Dunlending Berserkers
+  * Ported Hobbit Farmhands
+* Features
+  * Disabled spectator players from sitting on slab/stair chairs
+  * Ported Farmhands
+* GUIs
+  * Added an all-new Farmhand GUI
+  * Added banner placed by player name info on banner screen
+  * Added information tooltips to locked/restricted trades in captain GUI
+  * Allowed shift-clicking axes into units melee slot
+  * Cleaned up the Hired Unit Equipment screen
+  * Fixed trader gui shift-stack moving desyncs
+* Hired Units
+  * Ported Farmhand Units
+  * Added Imladris Guard unit type
+  * Added Hobbit, Bree, and Dunland farmhand unit types
+  * Added Farmhand support for Legacy crops + Sugar Cane & Berry Bushes
+  * Farmhands now need access to a composter
+  * Farmhands now need access to a crafting table for stem type crops
+  * Hired Farmhands have a ‘Farming Level` that affects farming efficiency
+* Items
+  * Added Dwarven Shield
+  * Added Tome of the Smith
+  * Fixed Poison Bottles not actually killing players when drunk
+  * Fixed Red Books being placeable inside waypoints
+  * Increased the poison chance when eating wildberries
+  * Ported poisoned Arnor, Blue Dwarven, Bronze, Dale, Dol Amroth, Dorwinion, Dwarven, Galadhrim, Gondor, Harad, Iron, Lindon, Mithril, Mordor, Rivendell, Rohan, Stone, Umbar, Uruk, Wood-Elven, and Wooden Daggers
+* Localization
+  * Added localization support for the `/lotrExtendedTrigger` command
+  * Added an initial German translation (de_de)
+  * Updated Chinese (Mainland) (zh_cn) translation
+* Misc
+  * Added 4 new advancements in Extended (55 currently)
+  * Added 7 advancements from Legacy (55.6% currently ported)
+  * Added pledge trigger support for advancements
+  * Fixed Renewed death message types not having player caused death messages localized
+  * Fixed numerous minor bugs
+* Modifiers
+  * Carrot/Fungus  on a Stick item can be repaired with carrots/fungus
+  * Fixed Wightbane not being earnable through kills
+  * Fixed modifiers not respecting config settings
+* Speechbanks
+  * Added #s/#self variable replacements for entity names
+  * Added #b/#biome variable replacements for biome names
+  * Added a `covered` speechbank condition (similar to `underground` but always works when covered, vs `underground` which return true when under sea level, but may be exposed to sky)
+  * Hooked up the `can_trade` NPC speechbank condition
+* Structures
+  * Added Dunland Villages (containing houses, smiths, farmers, and taverns)
+  * Buffed Isengard structure armor stand armor quantity
+  * Fixed Isengard camps spawning inside Orthanc
+  * Ported Dunland Hillforts
+  * Ported Iron Hills Mines
+  * Structure now use a triangular separation algorithm instead of a linear separation algorithm for better randomness
+  * Tweaked Eriador structure separation to be more random
+* Trading
+  * Fixed coin sound not playing for trade types
+  * Fixed trader respawners respawning traders to fast since 1.10.2
+  * Removed interaction lock from traders when utilizing coin-converting
+* WorldGen
+  * Fixed rabbits spawning out of control
+
 (Beta 1.10.2)
 * Banner Protection
   * Fixed allied entities not being able to spawn in banner protection

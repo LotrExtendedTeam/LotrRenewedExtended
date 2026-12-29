@@ -1,0 +1,16 @@
+{
+  "id": "lotr:adornland",
+  "conquest_rate": 1.0,
+  "bandit_chance": "COMMON",
+  "invasion_data": {
+    "lotr:northern_orcs": "RARE",
+    "lotr:northern_orcs_wargs": "RARE",
+    "lotr:rohan": "UNCOMMON",
+    "lotr:isengard": "RARE",
+    "lotrextended:dunland": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 25,
+    "lotr:oddment_collector": 50
+  }
+}

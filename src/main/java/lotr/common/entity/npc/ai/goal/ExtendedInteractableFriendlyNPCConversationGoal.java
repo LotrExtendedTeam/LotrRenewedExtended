@@ -15,7 +15,7 @@ public class ExtendedInteractableFriendlyNPCConversationGoal extends FriendlyNPC
 
     @Override
     public boolean canUse() {
-        if (!interactableEntity.isInteractingWithPlayer()) {
+        if (!interactableEntity.getPlayerInteractingWith().isPresent()) {
             return super.canUse();
         } else {
             return false;

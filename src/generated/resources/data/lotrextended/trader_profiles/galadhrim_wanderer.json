@@ -185,6 +185,14 @@
     {
       "weight": 50,
       "stack": {
+        "item": "lotrextended:lothlorien_bow",
+        "averageCost": 21,
+        "nbt": "{Damage:0}"
+      }
+    },
+    {
+      "weight": 50,
+      "stack": {
         "item": "minecraft:arrow",
         "averageCost": 3,
         "count": 4

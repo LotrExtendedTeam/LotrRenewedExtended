@@ -17,13 +17,14 @@ import com.github.maximuslotro.lotrrextended.common.network.ExtendedSConquestDat
 import com.github.maximuslotro.lotrrextended.common.utils.ExtendedIOUtils;
 import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedBiomeInformationManager;
 
+import lotr.common.data.LOTRLevelData;
+import lotr.common.data.LOTRPlayerData;
 import lotr.common.fac.Faction;
 import lotr.common.world.map.MapSettingsManager;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.vector.Vector3d;
@@ -31,7 +32,6 @@ import net.minecraft.util.math.vector.Vector3i;
 import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.world.server.ServerWorld;
 
-// TODO add missing logic
 public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder {
 	private final Map<ExtendedConquestPos, ExtendedConquestRegion> conquestMap = new ConcurrentHashMap<>();
 	private File conquestFilesFolder;
@@ -41,8 +41,10 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 	private int mapScale;
 	private int mapOriginX;
 	private int mapOriginZ;
-	private float conquestRate=1.0F;
+	private float globalConquestIncreaseRate=1.0F;
+	private float globalConquestDecayRate=1.0F;
 	private boolean lazyLoadedData = false;
+	// Only present on client
 
 	public ExtendedConquestDataHolder(ExtendedLevelData pHolder) {
 		super(pHolder);
@@ -50,9 +52,7 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 
 	@Override
 	public void tick(ServerWorld level) {
-		// Line from wiki: "Conquest decay begins only after there have been no changes in that square for one hour. 
-		// It then decreases by about one point every hour. In order to keep up high rates, you need to keep on fighting enemies in the desired region. "
-		// TODO write conquest decay logic
+		// TODO determine if by-access or on tick is best way to handle conquest decay
 	}
 
 	//######################### Coordinate transformations
@@ -114,7 +114,7 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 		if(!ExtendedServerConfig.enableConquest.get()) {
 			return;
 		}
-		conquestAdd *= conquestRate;
+		conquestAdd *= globalConquestIncreaseRate;
 		conquestAdd *= ExtendedBiomeInformationManager.INSTANCE.get(player.level.getBiome(position)).getConquestRate();
 		if(hiredUnit) {
 			conquestAdd *= 0.25F;
@@ -142,8 +142,8 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 					continue;
 				}
 				ExtendedConquestRegion conquestRegion = getConquestSquare(new ExtendedConquestPos(centerCoord.getPosX() + dx, centerCoord.getPosZ() + dz));
-				conquestRegion.addConquestRaw(playerFaction.getName(), finalConquestForSquare);
-				conquestRegion.addConquestRaw(opposingFaction.getName(), -finalConquestForSquare);
+				conquestRegion.addConquest(player.level, playerFaction.getName(), finalConquestForSquare);
+				conquestRegion.addConquest(player.level, opposingFaction.getName(), -finalConquestForSquare);
 				if (dx == 0 && dz == 0) {
 					centerConquestAdded = finalConquestForSquare;
 				}
@@ -202,12 +202,23 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 	}
 
 	//########### Conquest rate
-	public float getConquestRate() {
-		return conquestRate;
+	public float getGlobalConquestRate() {
+		return globalConquestIncreaseRate;
 	}
 
-	public void setConquestRate(float conquestRate) {
-		this.conquestRate = conquestRate;
+	public void setGlobalConquestRate(float globalConquestRate) {
+		this.globalConquestIncreaseRate = globalConquestRate;
+		if(this.holder.getSide().isServer()) {
+			saveDataFile();
+		}
+	}
+
+	public float getGlobalConquestDecayRate() {
+		return globalConquestDecayRate;
+	}
+
+	public void setGlobalConquestDecayRate(float globalConquestDecayRate) {
+		this.globalConquestDecayRate = globalConquestDecayRate;
 		if(this.holder.getSide().isServer()) {
 			saveDataFile();
 		}
@@ -264,8 +275,11 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 		if(nbt.contains("conquest_spread")) {
 			gridRadialSpread=nbt.getInt("conquest_spread");
 		}
-		if(nbt.contains("conquest_rate")) {
-			conquestRate=nbt.getFloat("conquest_rate");
+		if(nbt.contains("conquest_increase_rate")) {
+			globalConquestIncreaseRate=nbt.getFloat("conquest_increase_rate");
+		}
+		if(nbt.contains("conquest_decay_rate")) {
+			globalConquestDecayRate=nbt.getFloat("conquest_decay_rate");
 		}
 		loadDataShared();
 	}
@@ -282,10 +296,19 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 		mapOriginZ = mapSettings.getCurrentLoadedMap().getOriginZ();
 	}
 
-	public void sendConquestDataToClient(ResourceLocation pFaction, ServerPlayerEntity pPlayer) {
-		lazyLoadConquestData();
-		ExtendedSConquestDataPacket packet = new ExtendedSConquestDataPacket(pFaction, gridSquareScale, conquestMap);
-		ExtendedPacketHandler.sendToClient(packet, pPlayer);
+	public void sendConquestDataToClient(ServerPlayerEntity pPlayer) {
+		LOTRPlayerData playerData = LOTRLevelData.getSidedData(pPlayer);
+		Faction pedegeFaction = playerData.getAlignmentData().getPledgeFaction();
+		if(pedegeFaction!=null) {
+			lazyLoadConquestData();
+			long now = System.currentTimeMillis();
+			for (ExtendedConquestRegion region : conquestMap.values()) {
+				region.applyConquestDecay(false, now);
+			}
+			ExtendedPacketHandler.sendToClient(ExtendedSConquestDataPacket.forData(gridSquareScale, conquestMap), pPlayer);
+		}else {
+			ExtendedPacketHandler.sendToClient(ExtendedSConquestDataPacket.makeNotPledged(), pPlayer);
+		}
 	}
 
 	public void receiveConquestDataOnClient(ExtendedSConquestDataPacket pPacket) {
@@ -317,7 +340,8 @@ public class ExtendedConquestDataHolder extends ExtendedAbstractLevelDataHolder 
 		CompoundNBT nbt = new CompoundNBT();
 		nbt.putInt("conquest_scale", gridSquareScale);
 		nbt.putInt("conquest_spread", gridRadialSpread);
-		nbt.putFloat("conquest_rate", conquestRate);
+		nbt.putFloat("conquest_increase_rate", globalConquestIncreaseRate);
+		nbt.putFloat("conquest_decay_rate", globalConquestDecayRate);
 		ExtendedIOUtils.save(conquestDataFile, nbt);
 	}
 

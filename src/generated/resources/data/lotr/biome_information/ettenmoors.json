@@ -6,5 +6,6 @@
     "lotr:northern_orcs": "COMMON",
     "lotr:northern_orcs_wargs": "COMMON",
     "lotr:dunedain_north": "UNCOMMON"
-  }
+  },
+  "trader_data": {}
 }

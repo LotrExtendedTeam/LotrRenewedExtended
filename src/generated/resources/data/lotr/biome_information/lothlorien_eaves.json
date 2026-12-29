@@ -5,5 +5,8 @@
   "invasion_data": {
     "lotr:northern_orcs": "RARE",
     "lotr:northern_orcs_wargs": "RARE"
+  },
+  "trader_data": {
+    "lotr:rivendell_wanderer": 100
   }
 }

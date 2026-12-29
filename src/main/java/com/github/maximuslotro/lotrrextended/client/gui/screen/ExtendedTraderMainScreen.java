@@ -103,9 +103,7 @@ public class ExtendedTraderMainScreen extends ExtendedAbstractWindowedScreen {
 		canTraderExchange = ((ExtendedITraderEntity)entity).canExchangeCoinsWithPlayer(player);
 		coinButton.active = canTraderExchange;
 		if (entity instanceof ExtendedIMerchantEntity) {
-			canTraderTrade = ((ExtendedIMerchantEntity)entity).canTradeWithPlayer(player) 
-				&& (!((ExtendedIMerchantEntity)entity).isInteractingWithPlayer() 
-					|| ((ExtendedIMerchantEntity)entity).isInteractingWithPlayer() && ((ExtendedIMerchantEntity)entity).getPlayerInteractingWith().get()==player.getUUID());
+			canTraderTrade = ((ExtendedIMerchantEntity)entity).canTradeWithPlayer(player) && ((ExtendedIMerchantEntity)entity).canTradeWithPlayerInterracting(player);
 			tradeButton.active = canTraderTrade;
 		}
 		if (entity instanceof ExtendedICaptainEntity) {

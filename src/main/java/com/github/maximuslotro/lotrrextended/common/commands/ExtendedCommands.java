@@ -17,7 +17,9 @@ public class ExtendedCommands {
 		ExtendedConfigCommand.register(dispatcher);
 		ExtendedTriggerCommand.register(dispatcher);
 		ExtendedSummonCommand.register(dispatcher);
+		ExtendedDeleteChunkCommand.register(dispatcher);
 		ExtendedDebugCommand.register(dispatcher);
+		ExtendedServerProtectionComamnd.register(dispatcher);
 		ExtendedFirstLastSeenCommand.register(dispatcher);
 		ExtendedPruneWorldCommand.register(dispatcher);
 		ExtendedConquestCommand.register(dispatcher);

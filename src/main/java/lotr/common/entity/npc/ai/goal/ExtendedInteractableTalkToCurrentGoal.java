@@ -14,7 +14,7 @@ public class ExtendedInteractableTalkToCurrentGoal extends TalkToCurrentGoal {
 
     @Override
     public boolean canUse() {
-       if (!interactableEntity.isInteractingWithPlayer()) {
+       if (!interactableEntity.getPlayerInteractingWith().isPresent()) {
            return super.canUse();
        } else {
            return false;

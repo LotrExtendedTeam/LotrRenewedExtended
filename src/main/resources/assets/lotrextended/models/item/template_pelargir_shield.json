@@ -1,0 +1,145 @@
+{
+	"format_version": "1.9.0",
+	"credit": "Made with Blockbench",
+	"parent": "lotr:item/template_shield",
+	"textures": {
+		"straps": "lotrextended:item/pelargir_shield_straps",
+		"back": "lotrextended:item/pelargir_shield_back",
+		"particle": "lotrextended:item/pelargir_shield_front",
+		"front": "lotrextended:item/pelargir_shield_front"
+	},
+	"elements": [
+		{
+			"name": "shield_part_10",
+			"from": [0, -11, 6.5],
+			"to": [1, 9, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0.5, -1, 7.25]},
+			"faces": {
+				"north": {"uv": [11, 2.5, 11.5, 12.5], "texture": "#front"},
+				"south": {"uv": [11, 2.5, 11.5, 12.5], "texture": "#back"},
+				"west": {"uv": [11, 2.5, 11.5, 12.5], "texture": "#front"},
+				"up": {"uv": [11, 2.5, 11.5, 3], "texture": "#front"},
+				"down": {"uv": [11, 12, 11.5, 12.5], "texture": "#front"}
+			}
+		},
+		{
+			"name": "shield_part_01",
+			"from": [3, -14, 6.5],
+			"to": [13, -13, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -13.5, 7.25]},
+			"faces": {
+				"north": {"uv": [5, 13.5, 10, 14], "texture": "#front"},
+				"east": {"uv": [5, 13.5, 5.5, 14], "texture": "#front"},
+				"south": {"uv": [5, 13.5, 10, 14], "texture": "#back"},
+				"west": {"uv": [10, 13.5, 9.5, 14], "texture": "#front"},
+				"down": {"uv": [5, 13.5, 10, 14], "texture": "#front"}
+			}
+		},
+		{
+			"name": "shield_part_01",
+			"from": [3, 11, 6.5],
+			"to": [13, 12, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8.5, 11.5, 7.25]},
+			"faces": {
+				"north": {"uv": [5, 1, 10, 1.5], "texture": "#front"},
+				"east": {"uv": [5, 1, 5.5, 1.5], "texture": "#front"},
+				"south": {"uv": [5, 1, 10, 1.5], "texture": "#back"},
+				"west": {"uv": [9.5, 1, 10, 1.5], "texture": "#front"},
+				"up": {"uv": [5, 1, 10, 1.5], "texture": "#front"}
+			}
+		},
+		{
+			"name": "shield_part_02",
+			"from": [1, -13, 6.5],
+			"to": [15, 11, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -3, 8]},
+			"faces": {
+				"north": {"uv": [4, 1.5, 11, 13.5], "texture": "#front"},
+				"east": {"uv": [4, 1.5, 4.5, 13.5], "texture": "#front"},
+				"south": {"uv": [4, 1.5, 11, 13.5], "texture": "#back"},
+				"west": {"uv": [10.5, 1.5, 11, 13.5], "texture": "#front"},
+				"up": {"uv": [4, 1.5, 11, 2], "texture": "#front"},
+				"down": {"uv": [4, 13, 11, 13.5], "texture": "#front"}
+			}
+		},
+		{
+			"name": "shield_part_07",
+			"from": [16, -9, 6.5],
+			"to": [17, 7, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -3, 8]},
+			"faces": {
+				"north": {"uv": [3, 3.5, 3.5, 11.5], "texture": "#front"},
+				"east": {"uv": [3, 3.5, 3.5, 11.5], "texture": "#front"},
+				"south": {"uv": [3, 3.5, 3.5, 11.5], "texture": "#back"},
+				"up": {"uv": [3, 3.5, 3.5, 4], "texture": "#front"},
+				"down": {"uv": [3, 11, 3.5, 11.5], "texture": "#front"}
+			}
+		},
+		{
+			"name": "shield_part_08",
+			"from": [-1, -9, 6.5],
+			"to": [0, 7, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -3, 8]},
+			"faces": {
+				"north": {"uv": [11.5, 3.5, 12, 11.5], "texture": "#front"},
+				"south": {"uv": [11.5, 3.5, 12, 11.5], "texture": "#back"},
+				"west": {"uv": [11.5, 3.5, 12, 11.5], "texture": "#front"},
+				"up": {"uv": [11.5, 3.5, 12, 4], "texture": "#front"},
+				"down": {"uv": [11.5, 11, 12, 11.5], "texture": "#front"}
+			}
+		},
+		{
+			"name": "shield_part_09",
+			"from": [15, -11, 6.5],
+			"to": [16, 9, 8],
+			"rotation": {"angle": 0, "axis": "y", "origin": [8, -2, 8]},
+			"faces": {
+				"north": {"uv": [3.5, 2.5, 4, 12.5], "texture": "#front"},
+				"east": {"uv": [3.5, 2.5, 4, 12.5], "texture": "#front"},
+				"south": {"uv": [3.5, 2.5, 4, 12.5], "texture": "#back"},
+				"up": {"uv": [3.5, 2.5, 4, 3], "texture": "#front"},
+				"down": {"uv": [3.5, 12, 4, 12.5], "texture": "#front"}
+			}
+		},
+		{
+			"name": "strap_1",
+			"from": [4, -3, 8],
+			"to": [6, 4, 15],
+			"faces": {
+				"east": {"uv": [1, 1, 8, 8], "texture": "#straps"},
+				"south": {"uv": [0, 1, 2, 8], "texture": "#straps"},
+				"west": {"uv": [1, 1, 8, 8], "texture": "#straps"},
+				"up": {"uv": [1, 0, 8, 2], "rotation": 90, "texture": "#straps"},
+				"down": {"uv": [1, 7, 8, 9], "rotation": 90, "texture": "#straps"}
+			}
+		},
+		{
+			"name": "strap_2",
+			"from": [10, -3, 8],
+			"to": [12, 4, 15],
+			"faces": {
+				"east": {"uv": [1, 1, 8, 8], "texture": "#straps"},
+				"south": {"uv": [0, 1, 2, 8], "texture": "#straps"},
+				"west": {"uv": [1, 1, 8, 8], "texture": "#straps"},
+				"up": {"uv": [1, 0, 8, 2], "rotation": 90, "texture": "#straps"},
+				"down": {"uv": [1, 7, 8, 9], "rotation": 90, "texture": "#straps"}
+			}
+		}
+	],
+	"groups": [
+		{
+			"name": "Shield",
+			"origin": [0.5, 16, 7.25],
+			"scope": 0,
+			"color": 0,
+			"children": [0, 1, 2, 3, 4, 5, 6]
+		},
+		{
+			"name": "Straps",
+			"origin": [0.5, 16, 7.25],
+			"scope": 0,
+			"color": 0,
+			"children": [7, 8]
+		}
+	]
+}

@@ -6,5 +6,9 @@
     "lotr:mordor": "COMMON",
     "lotr:gondor": "UNCOMMON",
     "lotrextended:near_harad_umbar": "RARE"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 50,
+    "lotr:oddment_collector": 50
   }
 }

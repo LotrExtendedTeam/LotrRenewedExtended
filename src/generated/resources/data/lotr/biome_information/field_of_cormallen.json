@@ -2,5 +2,12 @@
   "id": "lotr:field_of_cormallen",
   "conquest_rate": 1.0,
   "bandit_chance": "RARE",
-  "invasion_data": {}
+  "invasion_data": {
+    "lotr:mordor": "UNCOMMON",
+    "lotrextended:near_harad_umbar": "RARE"
+  },
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 35,
+    "lotr:oddment_collector": 65
+  }
 }

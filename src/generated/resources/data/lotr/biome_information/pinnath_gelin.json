@@ -2,8 +2,9 @@
   "id": "lotr:pinnath_gelin",
   "conquest_rate": 1.0,
   "bandit_chance": "RARE",
-  "invasion_data": {
-    "lotr:mordor": "UNCOMMON",
-    "lotrextended:near_harad_umbar": "RARE"
+  "invasion_data": {},
+  "trader_data": {
+    "lotr:galadhrim_wanderer": 35,
+    "lotr:oddment_collector": 65
   }
 }

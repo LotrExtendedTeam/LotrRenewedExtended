@@ -62,6 +62,17 @@
 		{
 			"weight": 1,
 			"element": {
+				"element_type": "lotrextended:extended_single_pool_element",
+				"projection": "rigid",
+				"location": "lotrextended:isengard/start/isengard_start_6",
+				"processors": "minecraft:empty",
+				"snap_to_water_height": true,
+				"ground_level_delta": 2
+			}
+		},
+		{
+			"weight": 1,
+			"element": {
 				"element_type": "minecraft:empty_pool_element"
 			}
 		}

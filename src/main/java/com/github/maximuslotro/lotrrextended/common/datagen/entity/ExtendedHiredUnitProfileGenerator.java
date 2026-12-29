@@ -693,7 +693,7 @@ public class ExtendedHiredUnitProfileGenerator extends ExtendedHiredUnitProfileP
 		.noArmor()
 		.addMeleePoolItem(new ItemStack(LOTRItems.WOOD_ELVEN_DAGGER.get()), 1)
 		.addShieldItem(ItemStack.EMPTY, 1)
-		.addRangedPoolItem(new ItemStack(Items.BOW), 1)
+		.addRangedPoolItem(new ItemStack(ExtendedItems.WOOD_ELVEN_BOW.get()), 1)
 		.disableIdleWeapon().save(pConsumer, ExtendedUnitTypes.WOOD_ELF);
 
 		make(LOTREntities.WOOD_ELF_WARRIOR.get(), ExtendedUnitCombatTypes.RANGED).setPurchaseInfo(100, true, 350)
@@ -706,14 +706,14 @@ public class ExtendedHiredUnitProfileGenerator extends ExtendedHiredUnitProfileP
 		.addMeleePoolItem(new ItemStack(LOTRItems.WOOD_ELVEN_SPEAR.get()), 2)
 		.addMeleePoolItem(new ItemStack(LOTRItems.WOOD_ELVEN_DAGGER.get()), 1)
 		.addShieldItem(new ItemStack(Items.SHIELD), 1)
-		.addRangedPoolItem(new ItemStack(Items.BOW), 1)
+		.addRangedPoolItem(new ItemStack(ExtendedItems.WOOD_ELVEN_BOW.get()), 1)
 		.setIdlePoolFromMeleePool().save(pConsumer, ExtendedUnitTypes.WOOD_ELF_WARRIOR);
 
 		make(LOTREntities.GALADHRIM_ELF.get(), ExtendedUnitCombatTypes.RANGED).setPurchaseInfo(60, false, 300)
 		.noArmor()
 		.addMeleePoolItem(new ItemStack(LOTRItems.GALADHRIM_DAGGER.get()), 1)
 		.addShieldItem(ItemStack.EMPTY, 1)
-		.addRangedPoolItem(new ItemStack(Items.BOW), 1)
+		.addRangedPoolItem(new ItemStack(ExtendedItems.LOTHLORIEN_BOW.get()), 1)
 		.disableIdleWeapon().save(pConsumer, ExtendedUnitTypes.GALADHRIM_ELF);
 
 		make(LOTREntities.GALADHRIM_WARRIOR.get(), ExtendedUnitCombatTypes.RANGED).setPurchaseInfo(100, true, 400)
@@ -726,7 +726,7 @@ public class ExtendedHiredUnitProfileGenerator extends ExtendedHiredUnitProfileP
 		.addMeleePoolItem(new ItemStack(LOTRItems.GALADHRIM_SPEAR.get()), 2)
 		.addMeleePoolItem(new ItemStack(LOTRItems.GALADHRIM_DAGGER.get()), 1)
 		.addShieldItem(new ItemStack(Items.SHIELD), 1)
-		.addRangedPoolItem(new ItemStack(Items.BOW), 1)
+		.addRangedPoolItem(new ItemStack(ExtendedItems.LOTHLORIEN_BOW.get()), 1)
 		.setIdlePoolFromMeleePool().save(pConsumer, ExtendedUnitTypes.GALADHRIM_WARRIOR);
 
 		make(LOTREntities.COAST_SOUTHRON_WARRIOR.get(), ExtendedUnitCombatTypes.MELEE).setPurchaseInfo(60, false, 150)

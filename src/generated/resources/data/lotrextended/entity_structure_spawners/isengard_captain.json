@@ -2,7 +2,7 @@
   "id": "lotrextended:isengard_captain",
   "spawner_type": "single_use_spawner",
   "setHomeOnSpawn": true,
-  "homeRadius": 10,
+  "homeRadius": 8,
   "persistenceRequired": true,
   "shouldRespawnOnDeath": true,
   "pools": [

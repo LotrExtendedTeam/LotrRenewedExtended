@@ -4,5 +4,8 @@
   "bandit_chance": "UNCOMMON",
   "invasion_data": {
     "lotr:mordor": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:oddment_collector": 40
   }
 }

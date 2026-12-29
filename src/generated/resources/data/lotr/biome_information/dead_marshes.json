@@ -4,5 +4,6 @@
   "bandit_chance": "NONE",
   "invasion_data": {
     "lotr:mordor": "RARE"
-  }
+  },
+  "trader_data": {}
 }

@@ -2,5 +2,6 @@
   "id": "lotr:mordor_river",
   "conquest_rate": 0.5,
   "bandit_chance": "NONE",
-  "invasion_data": {}
+  "invasion_data": {},
+  "trader_data": {}
 }

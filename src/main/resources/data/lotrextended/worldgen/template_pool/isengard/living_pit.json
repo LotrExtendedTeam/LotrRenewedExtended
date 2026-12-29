@@ -18,7 +18,7 @@
 				"element_type": "lotrextended:extended_single_pool_element",
 				"projection": "rigid",
 				"location": "lotrextended:isengard/pit/isengard_pit_1_1",
-				"processors": "minecraft:empty"
+				"processors": "lotrextended:basic_armor_stand_processor"
 			}
 		},
 		{
@@ -27,7 +27,7 @@
 				"element_type": "lotrextended:extended_single_pool_element",
 				"projection": "rigid",
 				"location": "lotrextended:isengard/pit/isengard_pit_1_2",
-				"processors": "minecraft:empty"
+				"processors": "lotrextended:basic_armor_stand_processor"
 			}
 		},
 		{
@@ -36,7 +36,7 @@
 				"element_type": "lotrextended:extended_single_pool_element",
 				"projection": "rigid",
 				"location": "lotrextended:isengard/pit/isengard_pit_1_3",
-				"processors": "minecraft:empty"
+				"processors": "lotrextended:basic_armor_stand_processor"
 			}
 		},
 		{
@@ -45,7 +45,7 @@
 				"element_type": "lotrextended:extended_single_pool_element",
 				"projection": "rigid",
 				"location": "lotrextended:isengard/pit/isengard_pit_1_4",
-				"processors": "minecraft:empty"
+				"processors": "lotrextended:basic_armor_stand_processor"
 			}
 		}
 	]

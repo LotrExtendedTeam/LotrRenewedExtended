@@ -4,5 +4,10 @@
   "bandit_chance": "UNCOMMON",
   "invasion_data": {
     "lotr:rohan": "COMMON"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 15,
+    "lotr:galadhrim_wanderer": 30,
+    "lotr:oddment_collector": 50
   }
 }

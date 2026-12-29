@@ -149,6 +149,11 @@ public enum ExtendedModifierType {
 		CHILLING.predicateCompatible = m -> (m != INFERNAL);
 		INFERNAL.predicateCompatible = m -> (m != CHILLING);
 
+		BANE.upgradable=false;
+		HEADHUNTING.upgradable=false;
+		CHILLING.upgradable=false;
+		INFERNAL.upgradable=false;
+
 		LOOTING.predicateCompatible = m -> (m != TOOL_SILK);
 		TOOL_SILK.predicateCompatible = m -> (m != LOOTING);
 
@@ -171,6 +176,8 @@ public enum ExtendedModifierType {
 	private final Predicate<Item> predicateItem;
 	/** Predicate used to determine whether this modifier is valid for a given modifier. */
 	private Predicate<ExtendedModifierType> predicateCompatible = (m -> true);
+	/** Should this modifier type be upgradable. */
+	private boolean upgradable = true;
 	/**
 	 * Constructs a new {@link ExtendedModifierType}.
 	 *
@@ -198,6 +205,14 @@ public enum ExtendedModifierType {
 	 */
 	public String getFrontValue() {
 		return frontValue;
+	}
+	/**
+	 * SHould this modifier type be upgradable
+	 *
+	 * @return {@code TRUE} if upgradable
+	 */
+	public boolean isUpgradable() {
+		return upgradable;
 	}
 	/**
 	 * Checks whether this modifier can be applied to a given item.

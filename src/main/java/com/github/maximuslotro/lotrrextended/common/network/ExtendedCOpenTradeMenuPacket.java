@@ -2,7 +2,6 @@ package com.github.maximuslotro.lotrrextended.common.network;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import java.util.function.Supplier;
 
 import com.github.maximuslotro.lotrrextended.ExtendedLog;
@@ -13,6 +12,7 @@ import io.netty.buffer.Unpooled;
 import lotr.common.entity.npc.ExtendedIMerchantEntity;
 import lotr.common.entity.npc.ExtendedITraderEntity;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.inventory.container.ContainerType;
 import net.minecraft.inventory.container.SimpleNamedContainerProvider;
 import net.minecraft.item.ItemStack;
@@ -40,25 +40,26 @@ public class ExtendedCOpenTradeMenuPacket {
 
     public static void handle(ExtendedCOpenTradeMenuPacket packet, Supplier<NetworkEvent.Context> context) {
     	context.get().setPacketHandled(true);
-    	Entity entity = Objects.requireNonNull(context.get().getSender()).level.getEntity(packet.traderId);
+    	ServerPlayerEntity player = context.get().getSender();
+    	Entity entity = player.getLevel().getEntity(packet.traderId);
     	if (!(entity instanceof ExtendedITraderEntity)) {
-    		ExtendedLog.error("Recieved a trader eneity not of type ExtendedTraderEntity from {}", context.get().getSender().getName().getString());
+    		ExtendedLog.error("Recieved a trader eneity not of type ExtendedTraderEntity from {}", player.getName().getString());
     		context.get().setPacketHandled(true);
     		return;
     	}
 
     	ExtendedIMerchantEntity trader = (ExtendedIMerchantEntity) entity;
-    	if(trader.isInteractingWithPlayer() && trader.getPlayerInteractingWith().get()!=context.get().getSender().getUUID()) {
-    		context.get().getSender().sendMessage(new TranslationTextComponent("gui.lotrextended.trading.trader_busy"), Util.NIL_UUID);
+    	if(!trader.canTradeWithPlayerInterracting(player)) {
+    		player.sendMessage(new TranslationTextComponent("gui.lotrextended.trading.trader_busy"), Util.NIL_UUID);
     		return;
     	}
 
     	// Ensure a modified client does not send trade request, bypassing client trade request check
-    	if (!trader.canTradeWithPlayer(context.get().getSender())) {
-    		if(trader.isFriendly(context.get().getSender())) {
-        		context.get().getSender().sendMessage(new TranslationTextComponent("gui.lotrextended.trading.trader_alignment_too_low"), Util.NIL_UUID);
+    	if (!trader.canTradeWithPlayer(player)) {
+    		if(trader.isFriendly(player)) {
+    			player.sendMessage(new TranslationTextComponent("gui.lotrextended.trading.trader_alignment_too_low"), Util.NIL_UUID);
     		}else{
-        		context.get().getSender().sendMessage(new TranslationTextComponent("gui.lotrextended.trading.trader_unfrendly"), Util.NIL_UUID);
+    			player.sendMessage(new TranslationTextComponent("gui.lotrextended.trading.trader_unfrendly"), Util.NIL_UUID);
     		}
     		return;
     	}
@@ -95,7 +96,9 @@ public class ExtendedCOpenTradeMenuPacket {
     	int[] finalSoldQuantities = soldQuantities;
     	int[] finalSoldOriginalQuantities = soldOriginalQuantities;
 
-    	NetworkHooks.openGui(context.get().getSender(), new SimpleNamedContainerProvider((i, inv, p) -> containerType.create(i, inv, initData), ExtendedTradeContainer.CONTAINER_TITLE), 
+        ((ExtendedIMerchantEntity)entity).setPlayerInteractingWith(player.getUUID());
+
+    	NetworkHooks.openGui(player, new SimpleNamedContainerProvider((i, inv, p) -> containerType.create(i, inv, initData), ExtendedTradeContainer.CONTAINER_TITLE), 
     		buf -> ExtendedTradeContainer.writeContainerInitData(buf, packet.traderId, finalBoughtPrices, finalBoughtQuantities,
                 finalBoughtOriginalQuantities, finalSoldPrices, finalSoldQuantities, finalSoldOriginalQuantities, displayItems));
     }

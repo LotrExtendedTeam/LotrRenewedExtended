@@ -6,5 +6,11 @@
     "lotr:northern_orcs": "RARE",
     "lotr:northern_orcs_wargs": "UNCOMMON",
     "lotr:dunedain_north": "UNCOMMON"
+  },
+  "trader_data": {
+    "lotr:blue_mountains_merchant": 20,
+    "lotr:galadhrim_wanderer": 20,
+    "lotr:oddment_collector": 30,
+    "lotr:rivendell_wanderer": 20
   }
 }

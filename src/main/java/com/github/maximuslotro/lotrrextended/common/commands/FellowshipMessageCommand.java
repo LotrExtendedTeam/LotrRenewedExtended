@@ -1,5 +1,6 @@
 package com.github.maximuslotro.lotrrextended.common.commands;
 
+import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 
@@ -7,7 +8,6 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import lotr.common.command.LOTRBaseCommand;
 import lotr.common.data.ExtendedFellowshipDataModule;
 import lotr.common.data.ExtendedLOTRPlayerData;
-import lotr.common.data.LOTRLevelData;
 import lotr.common.fellowship.ExtendedFellowship;
 import net.minecraft.command.CommandSource;
 import net.minecraft.command.Commands;
@@ -39,39 +39,20 @@ public class FellowshipMessageCommand extends LOTRBaseCommand {
 
 
 	private static int sendMessageToFellowship(CommandSource source, PlayerEntity player, String fellowshipname, String message) {
-		ITextComponent component;
-
-		if (((ExtendedLOTRPlayerData) LOTRLevelData.serverInstance().getData(player)).getExtendedMiscData().doHighContrastMessages()) {
-			component = new StringTextComponent("[")
-					.append(new StringTextComponent(fellowshipname).withStyle(Style.EMPTY.withColor(Color.fromRgb(getFellowshipData(player).getFellowshipByName(fellowshipname).getFellowshipColor()))))
-					.append(new StringTextComponent("] "))
-					.append(player.getName())
-					.append(new StringTextComponent(": "))
-					.append(new StringTextComponent(message));
-		} else {
-			component = new StringTextComponent("[")
-					.append(new StringTextComponent(fellowshipname).withStyle(TextFormatting.YELLOW))
-					.append(new StringTextComponent("] "))
-					.append(player.getName())
-					.append(new StringTextComponent(": "))
-					.append(new StringTextComponent(message));
-		}
-
 		ExtendedFellowshipDataModule data = getFellowshipData(player);
 		ExtendedFellowship fellowship = data.getFellowshipByName(fellowshipname);
 		if (fellowship == null) {
 			source.sendFailure(new TranslationTextComponent("command.lotrextended.fellowship.error.noexists"));
-			return 0;
+			return Command.SINGLE_SUCCESS;
 		}
-
+		ITextComponent component = new TranslationTextComponent("command.lotrextended.fellowshipmessage.message", fellowship.getFellowshipDisplayName(), player.getDisplayName(), message);
 		for (UUID memberId : fellowship.getAllFellowshipMembers()) {
 			ServerPlayerEntity target = source.getServer().getPlayerList().getPlayer(memberId);
 			if (target != null) {
 				target.sendMessage(component, player.getUUID());
 			}
 		}
-
-		return 1;
+		return Command.SINGLE_SUCCESS;
 	}
 
 	private static ExtendedFellowshipDataModule getFellowshipData(PlayerEntity player) {

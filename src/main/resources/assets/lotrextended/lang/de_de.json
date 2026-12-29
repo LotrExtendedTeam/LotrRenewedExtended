@@ -2098,8 +2098,6 @@
   "gui.lotrextended.bow.damage": "Fernkampfschaden: %s",
   "gui.lotrextended.bow.range": "Reichweite: %s",
   "gui.lotrextended.bow.speed": "Ziehgeschwindigkeit: %s",
-  "gui.lotrextended.entity.talk_button": "Sprechen",
-  "gui.lotrextended.entity.talk_button.tooltip": "Mit %1$s sprechen",
   "gui.lotrextended.fellowships.creation.disabled": "Gefährten-Erstellung ist deaktiviert!",
   "gui.lotrextended.fellowships.title": "Mittelerde-Gefährten",
   "gui.lotrextended.fellowships.use_command": "Bitte benutze vorerst den Befehl!",

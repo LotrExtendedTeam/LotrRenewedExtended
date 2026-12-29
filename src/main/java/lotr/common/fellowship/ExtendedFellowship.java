@@ -118,6 +118,11 @@ public class ExtendedFellowship {
 		needsSaving = false;
 		return pCompound;
 	}
+
+	public IFormattableTextComponent getFellowshipDisplayName() {
+		return new StringTextComponent(this.fellowshipName).withStyle(Style.EMPTY.withColor(Color.fromRgb(this.getFellowshipColor())));
+	}
+
 	public String getFellowshipName() {
 		return fellowshipName;
 	}
