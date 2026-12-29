@@ -164,7 +164,7 @@ public class ExtendedStructuresV5 {
 		register(DUNLAND_HILLFORT.get(), true,         40, 15, 3759009);
 		register(DUNLAND_VILLAGE.get(), true,          30, 10, 79907);
 		register(IRON_HILLS_MINE.get(), false,         30, 15, 984898);
-		register(CAPTAIN_TOWERS.get(), false,          80, 30, 598385890);
+		register(CAPTAIN_TOWERS.get(), false,          50, 30, 598385890);
 		register(ADORNLAND_URUK_CAMP.get(), true,      80, 30, 94094904);
 		register(URUK_HIGHLANDS_CAMP.get(), true,      45, 15, 476438344);
 	}
