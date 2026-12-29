@@ -24,6 +24,7 @@ import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.JSONUtils;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public class ExtendedHiredUnitProfile {
@@ -55,39 +56,47 @@ public class ExtendedHiredUnitProfile {
 		this.unitEntityType = unitEntityType;
 	}
 
-	/*
+	/**
 	 * Get the id of this ExtendedServerHiredUnitProfile
-	 * */
+	 * @return The ID of this profile
+	 */
 	public ResourceLocation getId() {
 		return id;
 	}
 
-	/*
+	/**
 	 * Check if the strings of this profile should be localized
-	 * */
+	 * @return Should strings be translated
+	 */
 	public boolean stringsAreTranslated() {
 		return translateStrings;
 	}
 
-	/*
+	/**
 	 * Gets the string or key for the unit's title
-	 * Only present on server!
-	 * */
+	 * 
+	 * </p>Only present on server!
+	 * @return Entity unit title
+	 */
 	public String getEntityUnitTitle() {
 		return entity_title;
 	}
 
-	/*
+	/**
 	 * Gets the string or key for the unit's shorthand name
-	 * Only present on server!
-	 * */
+	 * 
+	 * </p>Only present on server!
+	 * @return The entity shorthand name
+	 */
 	public String getEntityUnitShorthandName() {
 		return entity_shortname;
 	}
 
-	/*
+	/**
 	 * Gets the string or key for the unit's type name
-	 * */
+	 * 
+	 * @return The entity unit title type
+	 */
 	public String getEntityUnitTypeName() {
 		return entity_unit_type;
 	}
@@ -96,7 +105,7 @@ public class ExtendedHiredUnitProfile {
 	 * Check if unitType is of EMPTY type
 	 * Could mean some data corruption happened
 	 * @return Returns TRUE if this is a corrupted hired unit type
-	 * */
+	 */
 	public boolean isEmptyUnitType() {
 		return this.equals(ExtendedHiredUnitProfile.EMPTY) || id.equals(LotrExtendedMod.EMPTY);
 	}
@@ -106,7 +115,7 @@ public class ExtendedHiredUnitProfile {
 	 * @return the pool
 	 * @see ExtendedHiredUnitEquipmentPool
 	 * Returns ExtendedHiredUnitEquipmentPool.EMPTY when on client
-	 * */
+	 */
 	public ExtendedHiredUnitEquipmentPool getEquipmentPools() {
 		return equipmentPools;
 	}
@@ -114,23 +123,42 @@ public class ExtendedHiredUnitProfile {
 	/**
 	 * Hiring cost for this unit profile
 	 * @return the cost in coins
-	 * */
-	public int getHiringCost() {
+	 */
+	protected int getHiringCost() {
 		return hiringCost;
 	}
-
+	/**
+	 * The discounted hiring cost for this unit profile taking into account pledge and alignment
+	 * @param pledged Is player pledged to faction
+	 * @param playerAlignment Player alignment for faction
+	 * @return Calculated coin cost for profile
+	 */
+	public int getHiringCostCalculated(boolean pledged, int playerAlignment) {
+		double coinCost = getHiringCost();
+		if (pledged) {
+			// Discount by half when pledged
+			coinCost *= 0.5D;
+		}
+		int requiredAlignment = getHiringAlignmentRequired();
+		if(requiredAlignment > 0 && playerAlignment > 0) {
+			double maxDiscountAlignment = requiredAlignment * 4;
+			// Discount by up to 50% of remaining cost when at four times hiring alignment 
+			double discount =  MathHelper.lerp(Math.min(1.0F, playerAlignment / maxDiscountAlignment), 0D, 0.5D);
+			coinCost *= (1.0 - discount);
+		}
+		return Math.max(1, (int) Math.round(coinCost));
+	}
 	/**
 	 * Does this unit profile require pledge to hire?
 	 * @return if pledge is required
-	 * */
+	 */
 	public boolean isHiringRequiresPledge() {
 		return hiringRequiresPledge;
 	}
-
 	/**
-	 * Hiring aligment level for the unit
+	 * Hiring alignment level for the unit
 	 * @return the alignment level
-	 * */
+	 */
 	public int getHiringAlignmentRequired() {
 		return hiringAlignmentRequired;
 	}
@@ -139,7 +167,7 @@ public class ExtendedHiredUnitProfile {
 	 * Gets the attack type enum for this profile
 	 * @see ExtendedUnitCombatTypes
 	 * @return The attack type enum instance
-	 * */
+	 */
 	public ExtendedUnitCombatTypes getUnitType() {
 		return attackType;
 	}
@@ -148,14 +176,14 @@ public class ExtendedHiredUnitProfile {
 	 * Gets the unit entity type for this profile
 	 * @see EntityType
 	 * @return The EntityType instance for this profile
-	 * */
+	 */
 	public EntityType<?> getUnitEntityType() {
 		return unitEntityType;
 	}
 
 	/*
 	 * Serializer for ExtendedServerHiredUnitProfile
-	 * */
+	 */
 	public static class Serializer implements JsonDeserializer<ExtendedHiredUnitProfile>, JsonSerializer<ExtendedHiredUnitProfile> {
 		@Override
 		public ExtendedHiredUnitProfile deserialize(JsonElement json, Type p_deserialize_2_, JsonDeserializationContext context) throws JsonParseException {
@@ -535,7 +563,7 @@ public class ExtendedHiredUnitProfile {
 		ExtendedUnitCombatTypes attackType = ExtendedUnitCombatTypes.byName(buf.readUtf());
 		EntityType<?> entityType = getEntityTypeFromString(buf.readUtf());
 		return new ExtendedHiredUnitProfile(id, translateStrings, ENTITYUNITNAME, ENTITYUNITNAME, entity_unit_type, ExtendedHiredUnitEquipmentPool.EMPTY, 
-			hiringCost, hiringRequiresPledge, hiringAlignmentRequired, attackType, entityType);
+				hiringCost, hiringRequiresPledge, hiringAlignmentRequired, attackType, entityType);
 	}
 
 	public static void toNetwork(ExtendedHiredUnitProfile serverProfile, PacketBuffer buf) {
@@ -559,7 +587,7 @@ public class ExtendedHiredUnitProfile {
 		ExtendedUnitCombatTypes attackType = ExtendedUnitCombatTypes.byName(nbt.getString("attack_type"));
 		EntityType<?> entityType = getEntityTypeFromString(nbt.getString("entity_type"));
 		return new ExtendedHiredUnitProfile(id, translateStrings, ENTITYUNITNAME, ENTITYUNITNAME, entity_unit_type, ExtendedHiredUnitEquipmentPool.EMPTY, 
-			hiringCost, hiringRequiresPledge, hiringAlignmentRequired, attackType, entityType);
+				hiringCost, hiringRequiresPledge, hiringAlignmentRequired, attackType, entityType);
 	}
 
 	public static void toNetwork(ExtendedHiredUnitProfile serverProfile, CompoundNBT nbt) {
