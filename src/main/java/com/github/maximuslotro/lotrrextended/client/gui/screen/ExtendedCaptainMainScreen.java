@@ -115,9 +115,9 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 		boolean isPledged = alignData.isPledgedTo(fac);
 		int alignmentRequired = currentProfile.getHiringAlignmentRequired();
 		currentUnitPrice = currentProfile.getHiringCostCalculated(isPledged, alignmentRequired);
-		if(currentProfile.isHiringRequiresPledge() && !alignData.isPledgedTo(fac)) {
+		if(currentProfile.isHiringRequiresPledge() && !isPledged) {
 			hireButton.active=false;
-		}else if(currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac)) {
+		}else if(alignmentRequired>alignData.getAlignment(fac)) {
 			hireButton.active=false;
 		}else if(currentUnitPrice>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
 			hireButton.active=false;
