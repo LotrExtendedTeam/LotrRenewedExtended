@@ -940,16 +940,14 @@ public class ExtendedNpcHiredUnitInfoHolder implements ExtendedNpcDataInterface 
 
 	public ITextComponent getHiredUnitName() {
 		if(getUnitProfile().stringsAreTranslated()) {
-			return new TranslationTextComponent(getUnitProfile().getEntityUnitShorthandName(),
-				new StringTextComponent(thisEntity.getPersonalInfo().getName()));
+			return new TranslationTextComponent(getUnitProfile().getEntityUnitShorthandName(), new StringTextComponent(thisEntity.getPersonalInfo().getName()));
 		}
 		return new StringTextComponent(getUnitProfile().getEntityUnitShorthandName());
 	}
 
 	public TextComponent getHiredUnitNameAndTitle() {
 		if(getUnitProfile().stringsAreTranslated()) {
-			return new TranslationTextComponent(getUnitProfile().getEntityUnitTitle(),
-				new StringTextComponent(thisEntity.getPersonalInfo().getName()), new TranslationTextComponent(getUnitProfile().getEntityUnitTypeName()));
+			return new TranslationTextComponent(getUnitProfile().getEntityUnitTitle(), new StringTextComponent(thisEntity.getPersonalInfo().getName()), new TranslationTextComponent(getUnitProfile().getEntityUnitTypeName()));
 		}
 		return new StringTextComponent(getUnitProfile().getEntityUnitShorthandName());
 	}

@@ -42,6 +42,7 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 	private ExtendedEmptyTextFieldWidget squadTextField;
 	private String squadName="";
 	private MobEntity hiringEntity;
+	private int currentUnitPrice = 1649;
 
 	public ExtendedCaptainMainScreen(NPCEntity entity, List<ExtendedHiredUnitProfile> profiles) {
 		super(((MixinNPCEntityInvoker)entity).invokeNPCName(), 256, 160);
@@ -73,10 +74,10 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.not_pledged").withStyle(TextFormatting.RED), 200), pMouseX, pMouseY);
 				}else if(currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac)) {
 					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.not_alignment", currentProfile.getHiringAlignmentRequired()).withStyle(TextFormatting.RED), 200), pMouseX, pMouseY);
-				}else if(currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
-					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.not_enough_money", currentProfile.getHiringCost()).withStyle(TextFormatting.RED), 200), pMouseX, pMouseY);
+				}else if(currentUnitPrice>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
+					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.not_enough_money", currentUnitPrice).withStyle(TextFormatting.RED), 200), pMouseX, pMouseY);
 				}else {
-					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.amount", currentProfile.getHiringCost()), 200), pMouseX, pMouseY);
+					ExtendedCaptainMainScreen.this.renderTooltip(pPoseStack, font.split(new TranslationTextComponent("gui.lotrextended.hiring.hire_unit.amount", currentUnitPrice), 200), pMouseX, pMouseY);
 				}
 			}
 		});
@@ -111,11 +112,14 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 		squadTextField.tick();
 		Faction fac = npcEntity.getFaction();
 		AlignmentDataModule alignData = LOTRLevelData.sidedInstance(player.level).getData(player).getAlignmentData();
-		if(currentProfile.isHiringRequiresPledge() && !alignData.isPledgedTo(fac)) {
+		boolean isPledged = alignData.isPledgedTo(fac);
+		int alignmentRequired = currentProfile.getHiringAlignmentRequired();
+		currentUnitPrice = currentProfile.getHiringCostCalculated(isPledged, alignmentRequired);
+		if(currentProfile.isHiringRequiresPledge() && !isPledged) {
 			hireButton.active=false;
-		}else if(currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac)) {
+		}else if(alignmentRequired>alignData.getAlignment(fac)) {
 			hireButton.active=false;
-		}else if(currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
+		}else if(currentUnitPrice>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
 			hireButton.active=false;
 		}else {
 			hireButton.active=true;
@@ -171,8 +175,8 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 			}else if(currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac)) {
 				player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.not_alignment", currentProfile.getHiringAlignmentRequired()), Util.NIL_UUID);
 				onClose();
-			}else if(!player.isCreative() && currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
-				player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.not_enough_money", currentProfile.getHiringCost()), Util.NIL_UUID);
+			}else if(!player.isCreative() && currentUnitPrice>ExtendedCoinUtils.totalValueInInventory(player.inventory)) {
+				player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.not_enough_money", currentUnitPrice), Util.NIL_UUID);
 				onClose();
 			}else {
 				ExtendedPacketHandler.sendToServer(new ExtendedCUnitHirePacket(npcEntity.getId(), currentProfile.getId(), squadName));
@@ -197,10 +201,10 @@ public class ExtendedCaptainMainScreen extends ExtendedAbstractWindowedScreen {
 
 			Faction fac = npcEntity.getFaction();
 			AlignmentDataModule alignData = LOTRLevelData.sidedInstance(player.level).getData(player).getAlignmentData();
-			TextComponent coinCost  = new StringTextComponent(currentProfile.getHiringCost() + "c");
+			TextComponent coinCost  = new StringTextComponent(currentUnitPrice + "c");
 			TextComponent alighmentNeeded  = new StringTextComponent("+"+currentProfile.getHiringAlignmentRequired());
 			TextComponent pledgeRequired  = currentProfile.isHiringRequiresPledge() ? new TranslationTextComponent("gui.lotrextended.hiring.pledge_required") : new StringTextComponent("...");
-			this.font.draw(pMatrixStack, coinCost, this.leftPos + 90, this.topPos + 53, currentProfile.getHiringCost()>ExtendedCoinUtils.totalValueInInventory(player.inventory) ? 16736352 : 4210752);
+			this.font.draw(pMatrixStack, coinCost, this.leftPos + 90, this.topPos + 53, currentUnitPrice>ExtendedCoinUtils.totalValueInInventory(player.inventory) ? 16736352 : 4210752);
 			this.font.draw(pMatrixStack, alighmentNeeded, this.leftPos + 90, this.topPos + 74, currentProfile.getHiringAlignmentRequired()>alignData.getAlignment(fac) ? 16736352 : 4210752);
 			this.font.draw(pMatrixStack, pledgeRequired, this.leftPos + 76, this.topPos + 92, currentProfile.isHiringRequiresPledge() && !alignData.isPledgedTo(fac) ? 16736352 : 4210752);
 
