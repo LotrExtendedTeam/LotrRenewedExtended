@@ -1,5 +1,6 @@
 package com.github.maximuslotro.lotrrextended.common.network;
 
+import com.github.maximuslotro.lotrextended.api.events.player.ExtendedUnitHireEvent;
 import com.github.maximuslotro.lotrrextended.ExtendedLog;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.hiredunits.ExtendedHiredUnitProfile;
@@ -20,6 +21,7 @@ import net.minecraft.util.Util;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraft.world.server.ServerWorld;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.network.NetworkEvent;
 
 import java.util.Objects;
@@ -110,6 +112,7 @@ public class ExtendedCUnitHirePacket {
             player.sendMessage(new TranslationTextComponent("gui.lotrextended.hiring.unit_has_been_hired", new TranslationTextComponent(unitProfile.getEntityUnitTypeName()), coinCost), Util.NIL_UUID);
             LOTRLevelData.getSidedData(player).getFactionStatsData().getFactionStats(captainNpc.getFaction()).addHire();
             ExtendedCriteriaTriggers.UNIT_HIRED_TRIGGER.trigger(player, entityCaptain.getType(), newEntity.getType(), coinCost);
+			MinecraftForge.EVENT_BUS.post(new ExtendedUnitHireEvent(player, captainNpc, newEntity, pledgedToCaptain, coinCost, alignmentRequired));
         }
     }
 }
