@@ -67,7 +67,6 @@ import lotr.common.block.StrippableWoodBlock;
 import lotr.common.block.VesselDrinkBlock;
 import lotr.common.block.WoodBeamBlock;
 import lotr.common.init.LOTRBlocks;
-import lotr.common.world.biome.ExtendedBiomeFeatures;
 import net.minecraft.block.AbstractBlock.Properties;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
@@ -887,8 +886,6 @@ public class ExtendedBlocks {
 
 	public static void register(IEventBus bus) {
 		BLOCKS.register(bus);
-		bus.addGenericListener(Block.class, ExtendedSignTileEntitySetup::setup);
-		bus.addGenericListener(Block.class, ExtendedBiomeFeatures::setup);
 	}
 
 	private static <T extends Block> RegistryObject<T> register(String name, Supplier<T> sup) {
