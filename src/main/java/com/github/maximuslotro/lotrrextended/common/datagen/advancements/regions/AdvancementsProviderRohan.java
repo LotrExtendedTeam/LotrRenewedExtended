@@ -74,7 +74,7 @@ public class AdvancementsProviderRohan extends ExtendedBaseAdvancementType{
 		Advancement rohan_2000 = build(true, data(LOTRItems.GOLD_RING.get(), "rohan_2000", FrameType.CHALLENGE)
 				.setTitle("Eorling Marshal").setDescription("Reach +2000.0 alignment with the Rohirrim."),
 				addAlignmentTrigger(make(), FactionPointers.ROHAN, 2000).parent(rohan_1000));
-		Advancement hire_rohan = build(true, data(LOTRItems.MALLORN_SWORD.get(), "forth_eorlingas", FrameType.TASK)
+		Advancement hire_rohan = build(true, data(LOTRItems.ROHAN_SWORD.get(), "forth_eorlingas", FrameType.TASK)
 			.setTitle("Forth Eorlingas!").setDescription("Hire a unit from a Marshal of the Rohirrim."),
 			addUnitHireTrigger(make(), ExtendedEntities.ROHIRRIM_MARSHAL.get()).parent(horse_lords));
 

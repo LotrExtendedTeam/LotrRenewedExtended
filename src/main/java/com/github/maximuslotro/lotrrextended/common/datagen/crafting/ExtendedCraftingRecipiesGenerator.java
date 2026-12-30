@@ -222,7 +222,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 			ExtendedItems.STRIPPED_EBONY_WOOD, null);
 		makeWoodRecipe(consumer, ExtendedItems.STRIPPED_EBONY_WOOD, ExtendedItems.STRIPPED_EBONY_LOG, null);
 		makeFallenLeavesRecipe(consumer, ExtendedItems.FALLEN_EBONY_LEAVES, ExtendedItems.EBONY_LEAVES, null);
-		// FLOWERS
+		// DYES
 		makeDyeRecipe(consumer, Items.BROWN_DYE::asItem, ExtendedItems.FANGORNS_BEARD, null);
 		makeDyeRecipe(consumer, Items.LIME_DYE::asItem, ExtendedItems.TEARS_OF_YAVANNA, null);
 		makeDyeRecipe(consumer, Items.YELLOW_DYE::asItem, ExtendedItems.ELFSONG, null);
@@ -231,6 +231,12 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		makeDyeRecipe(consumer, Items.YELLOW_DYE::asItem, ExtendedItems.HOURN_LEAF, null);
 		makeDyeRecipe(consumer, Items.GRAY_DYE::asItem, ExtendedItems.STONEROOT, null);
 		makeDyeRecipe(consumer, Items.LIME_DYE::asItem, ExtendedItems.SPRINGLEAF, null);
+		makeDyeRecipe(consumer, Items.BLACK_DYE::asItem, ExtendedItems.BLACKBERRY, null);
+		makeDyeRecipe(consumer, Items.BLUE_DYE::asItem, ExtendedItems.BLUEBERRY, null);
+		makeDyeRecipe(consumer, Items.RED_DYE::asItem, ExtendedItems.CRANBERRY, null);
+		makeDyeRecipe(consumer, Items.PURPLE_DYE::asItem, ExtendedItems.ELDERBERRY, null);
+		makeDyeRecipe(consumer, Items.RED_DYE::asItem, ExtendedItems.RASPBERRY, null);
+		makeDyeRecipe(consumer, Items.PURPLE_DYE::asItem, ExtendedItems.WILDBERRY, null);
 		//ROHAN
 		GENERATEDRECIPES.add(ExtendedItems.ROHAN_BEAM.get().getRegistryName().getPath());
 		ExtendedFactionShapedRecipeBuilder.shaped(ExtendedItems.ROHAN_BEAM.get(), 3, LOTRRecipes.ROHAN_CRAFTING)
@@ -1103,7 +1109,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		.unlockedBy("has_"+ExtendedItems.BANANA.get().getRegistryName().getPath(), has(ExtendedItems.BANANA.get()))
 		.save(consumer, ExtendedItems.BANANA_BREAD);
 		GENERATEDRECIPES.add(ExtendedItems.LEEK_SOUP.get().getRegistryName().getPath());
-		ExtendedShapedRecipeBuilder.shaped(ExtendedItems.BANANA_BREAD.get())
+		ExtendedShapedRecipeBuilder.shaped(ExtendedItems.LEEK_SOUP.get())
 		.pattern("LPL")
 		.pattern(" B ")
 		.define('L', Ingredient.of(ExtendedTags.Items.CROPS_LEEK))

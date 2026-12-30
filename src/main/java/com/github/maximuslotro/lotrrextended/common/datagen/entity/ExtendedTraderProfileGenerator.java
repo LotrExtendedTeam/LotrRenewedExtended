@@ -1039,7 +1039,9 @@ public class ExtendedTraderProfileGenerator extends ExtendedTraderProfileProvide
 		.addSSell(LOTRItems.SHIRE_HEATHER, 8)
 		.addSSell(LOTRItems.SUSPICIOUS_MEAT, 7)
 		.addSSell(Items.SLIME_BALL, 67)
-		.addSSell(new ItemStack(Items.BAMBOO, 8), 16)
+		.addSSell(ExtendedItems.BANANA_SAPLING.get(), 67)
+		.addSSell(new ItemStack(Items.BAMBOO, 8), 67)
+		.addSSell(Items.SPIDER_EYE, 67)
 		.save(pConsumer, ExtendedTraderTypes.ODDMENT_COLLECTOR);
 
 		make(100)
