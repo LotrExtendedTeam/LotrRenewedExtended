@@ -1,11 +1,20 @@
 package com.github.maximuslotro.lotrrextended.common.datafixers;
 
+import java.util.Optional;
+
+import com.github.maximuslotro.lotrrextended.ExtendedLog;
+
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockState;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.Item;
 import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.nbt.INBT;
 import net.minecraft.nbt.ListNBT;
+import net.minecraft.state.Property;
+import net.minecraft.state.StateContainer;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.util.Constants;
 
 public class ExtendedStructureDataFixer {
 	public static boolean remapUsingExtendedMappings(CompoundNBT root) {
@@ -13,15 +22,8 @@ public class ExtendedStructureDataFixer {
 		if(root.contains("palette", 9)) {
 			ListNBT palette = root.getList("palette", 10);
 			for(int i = 0; i < palette.size(); i++) {
-				CompoundNBT state = palette.getCompound(i);
-				ResourceLocation oldId = new ResourceLocation(state.getString("Name"));
-				Block newBlock = ExtendedMissingMappings.resolveBlock(oldId);
-				if(newBlock != null && newBlock.getRegistryName() != null) {
-					ResourceLocation newId = newBlock.getRegistryName();
-					if(!newId.equals(oldId)) {
-						state.putString("Name", newId.toString());
-						changed = true;
-					}
+				if(remapBlockState(palette.getCompound(i))) {
+					changed=true;
 				}
 			}
 		}
@@ -29,7 +31,9 @@ public class ExtendedStructureDataFixer {
 			ListNBT blocks = root.getList("blocks", 10);
 			for(int i = 0; i < blocks.size(); i++) {
 				CompoundNBT entry = blocks.getCompound(i);
-				if(!entry.contains("nbt", 10)) continue;
+				if(!entry.contains("nbt", 10)) {
+					continue;
+				}
 				CompoundNBT tileNbt = entry.getCompound("nbt");
 				if(tileNbt.contains("id", 8)) {
 					String oldId = tileNbt.getString("id");
@@ -67,6 +71,10 @@ public class ExtendedStructureDataFixer {
 				if(remapItemStackTag(tileNbt, "Item")) {
 					changed = true;
 				}
+				// Jigsaw block
+				//if(remapBlock(tileNbt, "final_state")) {
+				//	changed = true;
+				//}
 			}
 		}
 		if(root.contains("entities", 9)) {
@@ -94,6 +102,55 @@ public class ExtendedStructureDataFixer {
 		return changed;
 	}
 
+	private static boolean remapBlockState(CompoundNBT pBlockStateNbt) {
+	    ResourceLocation oldId = ResourceLocation.tryParse(pBlockStateNbt.getString("Name"));
+		Block newBlock = ExtendedMissingMappings.resolveBlock(oldId);
+		if(newBlock != null && newBlock.getRegistryName() != null) {
+			ResourceLocation newId = newBlock.getRegistryName();
+			if(!newId.equals(oldId)) {
+				pBlockStateNbt.putString("Name", newId.toString());
+				if(pBlockStateNbt.contains("Properties", Constants.NBT.TAG_COMPOUND)) {
+			        CompoundNBT oldProps = pBlockStateNbt.getCompound("Properties");
+			        CompoundNBT filteredProps = filterPropertiesForBlock(newBlock, oldProps);
+			        if(filteredProps.isEmpty()) {
+			        	pBlockStateNbt.remove("Properties");
+			        } else {
+			        	pBlockStateNbt.put("Properties", filteredProps);
+			        }
+			    }
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static <T extends Comparable<T>> CompoundNBT filterPropertiesForBlock(Block targetBlock, CompoundNBT oldProps) {
+	    StateContainer<Block, BlockState> container = targetBlock.getStateDefinition();
+	    CompoundNBT result = new CompoundNBT();
+	    for(String key : oldProps.getAllKeys()) {
+	        Property<?> rawProp = container.getProperty(key);
+	        if(rawProp == null) {
+	        	ExtendedLog.info("Skipping missing property {} for {}", key, targetBlock.getRegistryName().toString());
+	            continue;
+	        }
+	        INBT rawValue = oldProps.get(key);
+	        if(rawValue == null || rawValue.getId() != Constants.NBT.TAG_STRING) {
+	        	ExtendedLog.info("Skipping invalid property {} for {}", key, targetBlock.getRegistryName().toString());
+	            continue;
+	        }
+	        @SuppressWarnings("unchecked")
+	        Property<T> prop = (Property<T>) rawProp;
+	        String valueStr = rawValue.getAsString();
+	        Optional<T> parsed = prop.getValue(valueStr);
+	        if(parsed.isPresent()) {
+	            result.putString(key, prop.getName(parsed.get()));
+	        }else {
+	        	ExtendedLog.info("Skipping malformed property {}:{} for {}", key, valueStr,targetBlock.getRegistryName().toString());
+
+	        }
+	    }
+	    return result;
+	}
 	private static boolean remapItemStackList(CompoundNBT entityNbt, String listKey) {
 		if(!entityNbt.contains(listKey, 9)) {
 			return false;
