@@ -19,7 +19,7 @@ import net.minecraft.util.text.*;
 import java.util.UUID;
 
 
-public class FellowshipMessageCommand extends LOTRBaseCommand {
+public class ExtendedFellowshipMessageCommand extends LOTRBaseCommand {
 	public static void register(CommandDispatcher<CommandSource> dispatcher) {
 		dispatcher.register(Commands.literal("fmsg").requires(context -> context.hasPermission(0))
 				.then(Commands.argument("fellowship", StringArgumentType.word())

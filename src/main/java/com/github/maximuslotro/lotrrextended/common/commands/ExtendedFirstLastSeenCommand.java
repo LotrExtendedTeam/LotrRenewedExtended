@@ -54,14 +54,14 @@ public class ExtendedFirstLastSeenCommand {
 		String formattedDate = zdt.format(formatter);
 		IFormattableTextComponent playerName = new StringTextComponent(playername).withStyle(TextFormatting.GREEN);
 		IFormattableTextComponent joinDate = new StringTextComponent(formattedDate).withStyle(TextFormatting.YELLOW);
-		source.sendSuccess(new TranslationTextComponent("command.lotrextended.seen.joined", playerName, joinDate).withStyle(TextFormatting.GREEN), true);
+		source.sendSuccess(new TranslationTextComponent("command.lotrextended.seen.joined", playerName, joinDate).withStyle(TextFormatting.GREEN), false);
 		ExtendedLevelData.serverInstance().getPlayerData().unload(player);
 		return Command.SINGLE_SUCCESS;
 	}
 
 	private static int seenPlayer(CommandSource source, String playername) {
 		if(Lists.newArrayList(ServerLifecycleHooks.getCurrentServer().getPlayerNames()).contains(playername)) {
-			source.sendSuccess(new TranslationTextComponent("command.lotrextended.seen.online", playername).withStyle(TextFormatting.GREEN), true);
+			source.sendSuccess(new TranslationTextComponent("command.lotrextended.seen.online", playername).withStyle(TextFormatting.GREEN), false);
 			return Command.SINGLE_SUCCESS;
 		}
 		@Nullable UUID player = ExtendedEntityUtils.getPlayerUUIDFromUsername(playername);
@@ -79,7 +79,7 @@ public class ExtendedFirstLastSeenCommand {
 		String timeAgo = formatTimeAgo(lastLogout);
 		IFormattableTextComponent playerName = new StringTextComponent(playername).withStyle(TextFormatting.GREEN);
 		IFormattableTextComponent joinDate = new StringTextComponent(timeAgo).withStyle(TextFormatting.YELLOW);
-		source.sendSuccess(new TranslationTextComponent("command.lotrextended.seen.last", playerName, joinDate).withStyle(TextFormatting.GREEN), true);
+		source.sendSuccess(new TranslationTextComponent("command.lotrextended.seen.last", playerName, joinDate).withStyle(TextFormatting.GREEN), false);
 		ExtendedLevelData.serverInstance().getPlayerData().unload(player);
 		return Command.SINGLE_SUCCESS;
 	}

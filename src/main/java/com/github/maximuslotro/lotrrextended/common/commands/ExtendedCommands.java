@@ -8,7 +8,7 @@ import net.minecraft.command.Commands.EnvironmentType;
 public class ExtendedCommands {
 	public static void registerCommands(CommandDispatcher<CommandSource> dispatcher, EnvironmentType environment) {
 		ExtendedInfoCommand.register(dispatcher);
-		FellowshipMessageCommand.register(dispatcher);
+		ExtendedFellowshipMessageCommand.register(dispatcher);
 		ExtendedFellowshipCommand.register(dispatcher);
 		ExtendedStructureHelperComamnd.register(dispatcher);
 		ExtendedModifierCommand.register(dispatcher);
