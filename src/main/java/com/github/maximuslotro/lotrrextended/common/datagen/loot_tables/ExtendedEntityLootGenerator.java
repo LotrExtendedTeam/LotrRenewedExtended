@@ -46,6 +46,7 @@ public class ExtendedEntityLootGenerator extends EntityLootTables  {
 	ResourceLocation coinsRare;
 	ResourceLocation wargFur;
 	ResourceLocation wargHead;
+	ResourceLocation wargRug;
 	ResourceLocation orcBones;
 	ResourceLocation manBones;
 	ResourceLocation manBreeLeatherIronSword;
@@ -132,6 +133,10 @@ public class ExtendedEntityLootGenerator extends EntityLootTables  {
 				.when(KilledByPlayer.killedByPlayer())//Requires player kill
 				.when(RandomChance.randomChance(0.02F))//Requires chance to spawn
 				.apply(ExtendedSetWargFurType.setWargFurTypeBuilder())));//Applies warg fur color based on warg type
+		wargRug = makeLootCommonPart("warg_rug", LootTable.lootTable().withPool(genSinglePoolItem(ExtendedItems.BROWN_WARGSKIN_RUG.get())
+				.when(KilledByPlayer.killedByPlayer())//Requires player kill
+				.when(RandomChanceWithLooting.randomChanceAndLootingBoost(0.02F, 0.006F))//Requires chance to spawn
+				.apply(ExtendedSetWargFurType.setWargFurTypeBuilder())));//Applies rug color based on warg type
 		orcBones = makeLootCommonPart("orc_bones", LootTable.lootTable().withPool(genSinglePoolItem(LOTRItems.ORC_BONE.get())
 				.apply(SetCount.setCount(RandomValueRange.between(0, 1)))
 				.apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0.0F, 0.5F)))));
@@ -243,7 +248,8 @@ public class ExtendedEntityLootGenerator extends EntityLootTables  {
 		wargBase = makeLootCommonPart("warg", LootTable.lootTable()
 				.withPool(addPoolRefrence(wargBones))
 				.withPool(addPoolRefrence(wargFur))
-				.withPool(addPoolRefrence(wargHead)));
+				.withPool(addPoolRefrence(wargHead))
+				.withPool(addPoolRefrence(wargRug)));
 		manBase = makeLootCommonPart("man", LootTable.lootTable()
 				.withPool(addPoolRefrence(manBones))
 				.withPool(addPoolRefrence(pouch))

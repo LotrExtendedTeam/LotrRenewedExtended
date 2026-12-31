@@ -20,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedOrcBombEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedTapestryEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedWargskinRugEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedDuckEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHedgehogEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHorseBoarEntity;
@@ -295,6 +296,7 @@ public class MixinLOTREntities {
 			//builder.noSave();
 		});
 		ExtendedEntities.TAPESTRY = regEntityB("tapestry", ExtendedTapestryEntity::new, EntityClassification.MISC, 0.5F, 0.5F, 10, Integer.MAX_VALUE);
+		ExtendedEntities.WARGSKIN_RUG = regEntityB("wargskin_rug", ExtendedWargskinRugEntity::new, EntityClassification.MISC, 1.8F, 0.3F, 5, 20);
 		ExtendedEntities.ORC_BOMB = regEntityB("orc_bomb", ExtendedOrcBombEntity::new, EntityClassification.MISC, 0.98F, 0.98F, 10, 10, (builder) -> {
 			builder.fireImmune();
 		});
