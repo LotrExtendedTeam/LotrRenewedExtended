@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "lotrextended:skull_goblet"
+    "lotrextended:skull_goblet",
+    "minecraft:glass_bottle"
   ]
 }
