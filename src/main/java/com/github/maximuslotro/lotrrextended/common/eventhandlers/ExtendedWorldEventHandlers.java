@@ -6,6 +6,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Supplier;
 
+import javax.annotation.Nullable;
+
 import com.github.maximuslotro.lotrrextended.ExtendedVanillaProtectionHandlers;
 import com.github.maximuslotro.lotrextended.api.events.player.ExtendedFactionEvent;
 import com.github.maximuslotro.lotrextended.api.events.world.ExtendedFastTravelWaypointEvent;
@@ -25,6 +27,7 @@ import com.github.maximuslotro.lotrrextended.common.entity.special.ExtendedRespa
 import com.github.maximuslotro.lotrrextended.common.enums.ExtendedPlaceableBookTypes;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedBlocks;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedTags;
+import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedChestPouchContainer;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedBirdcageItem;
 import com.github.maximuslotro.lotrrextended.common.item.ExtendedDaggerItem;
 import com.github.maximuslotro.lotrrextended.common.network.ExtendedPacketHandler;
@@ -51,6 +54,9 @@ import lotr.common.fac.EntityFactionHelper;
 import lotr.common.fac.Faction;
 import lotr.common.init.*;
 import lotr.common.item.LOTRSpawnEggItem;
+import lotr.common.item.PouchItem;
+import lotr.common.stat.LOTRStats;
+import lotr.common.util.PlayerInventorySlotsHelper;
 import lotr.common.world.map.CustomWaypointStructureHandler;
 import net.minecraft.block.BellBlock;
 import net.minecraft.block.Block;
@@ -58,6 +64,8 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.CauldronBlock;
 import net.minecraft.block.ChainBlock;
+import net.minecraft.block.ChestBlock;
+import net.minecraft.block.EnderChestBlock;
 import net.minecraft.block.FarmlandBlock;
 import net.minecraft.block.SlabBlock;
 import net.minecraft.entity.Entity;
@@ -65,6 +73,7 @@ import net.minecraft.entity.EntitySize;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.MobEntity;
 import net.minecraft.entity.item.ExperienceOrbEntity;
+import net.minecraft.entity.item.minecart.ChestMinecartEntity;
 import net.minecraft.entity.passive.ChickenEntity;
 import net.minecraft.entity.passive.CowEntity;
 import net.minecraft.entity.passive.PigEntity;
@@ -73,6 +82,12 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.entity.player.ServerPlayerEntity;
 import net.minecraft.entity.projectile.AbstractArrowEntity;
 import net.minecraft.entity.projectile.FireworkRocketEntity;
+import net.minecraft.inventory.EnderChestInventory;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.inventory.container.ChestContainer;
+import net.minecraft.inventory.container.Container;
+import net.minecraft.inventory.container.INamedContainerProvider;
+import net.minecraft.inventory.container.SimpleNamedContainerProvider;
 import net.minecraft.item.ArmorItem;
 import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.item.ItemStack;
@@ -81,6 +96,9 @@ import net.minecraft.item.Items;
 import net.minecraft.nbt.CompoundNBT;
 import net.minecraft.potion.PotionUtils;
 import net.minecraft.potion.Potions;
+import net.minecraft.tileentity.EnderChestTileEntity;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.Hand;
 import net.minecraft.util.IndirectEntityDamageSource;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundCategory;
@@ -106,9 +124,11 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerSetSpawnEvent;
 import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.event.server.FMLServerStoppingEvent;
+import net.minecraftforge.fml.network.NetworkHooks;
 
 /**
  * Handles various world-related events for custom entities and gameplay mechanics.
@@ -549,6 +569,69 @@ public class ExtendedWorldEventHandlers {
 				}
 			}
 		}
+	}
+
+	/**
+	 * Opens a combined chest and pouch menu when a chest is right-clicked with a pouch.
+	 *
+	 * <p>The chest is used as normal first and its menu then swapped for the combined one, so that locks, loot tables,
+	 * stats, angry piglins and barrow-wights still apply. Runs at low priority so land protection can cancel it.</p>
+	 */
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public static void openChestWithPouch$Extended(PlayerInteractEvent.RightClickBlock event) {
+		if (!(event.getPlayer() instanceof ServerPlayerEntity) || !(event.getItemStack().getItem() instanceof PouchItem)) {
+			return;
+		}
+		ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
+		World level = event.getWorld();
+		BlockState state = level.getBlockState(event.getPos());
+		boolean isChest = state.getBlock() instanceof ChestBlock || state.getBlock() instanceof EnderChestBlock;
+		if (!isChest || player.isSpectator() || player.isSecondaryUseActive() || event.getUseBlock() == Event.Result.DENY) {
+			return;
+		}
+
+		Container previousMenu = player.containerMenu;
+		event.setCancellationResult(state.use(level, player, event.getHand(), event.getHitVec()));
+		event.setCanceled(true);
+
+		INamedContainerProvider chestProvider = state.getMenuProvider(level, event.getPos());
+		ITextComponent title = chestProvider != null ? chestProvider.getDisplayName() : state.getBlock().getName();
+		addPouchToOpenedChest(player, event.getHand(), previousMenu, title, level.getBlockEntity(event.getPos()));
+	}
+
+	/** Does the same as {@link #openChestWithPouch$Extended} for minecarts with chests. */
+	@SubscribeEvent(priority = EventPriority.LOW)
+	public static void openChestMinecartWithPouch$Extended(PlayerInteractEvent.EntityInteract event) {
+		if (!(event.getPlayer() instanceof ServerPlayerEntity) || !(event.getItemStack().getItem() instanceof PouchItem)
+				|| !(event.getTarget() instanceof ChestMinecartEntity) || event.getPlayer().isSpectator()) {
+			return;
+		}
+		ServerPlayerEntity player = (ServerPlayerEntity) event.getPlayer();
+		Container previousMenu = player.containerMenu;
+		event.setCancellationResult(event.getTarget().interact(player, event.getHand()));
+		event.setCanceled(true);
+		addPouchToOpenedChest(player, event.getHand(), previousMenu, event.getTarget().getDisplayName(), null);
+	}
+
+	private static void addPouchToOpenedChest(ServerPlayerEntity player, Hand hand, Container previousMenu, ITextComponent title, @Nullable TileEntity chestTileEntity) {
+		Container chestMenu = player.containerMenu;
+		if (chestMenu == previousMenu || chestMenu.getClass() != ChestContainer.class) {
+			return; // The chest didn't open, or has a special menu that can't be combined
+		}
+
+		IInventory chest = ((ChestContainer) chestMenu).getContainer();
+		int pouchInvSlot = PlayerInventorySlotsHelper.getHandHeldItemIndex(player, hand);
+		NetworkHooks.openGui(player, new SimpleNamedContainerProvider((id, inv, p) -> {
+			if (chest instanceof EnderChestInventory && chestTileEntity instanceof EnderChestTileEntity) {
+				// Closing the first menu made the inventory forget which ender chest it was opened from
+				((EnderChestInventory) chest).setActiveChest((EnderChestTileEntity) chestTileEntity);
+			}
+			return new ExtendedChestPouchContainer(id, inv, chest, pouchInvSlot);
+		}, title), buf -> ExtendedChestPouchContainer.writeContainerInitData(buf, chest.getContainerSize() / 9, pouchInvSlot));
+
+		PouchItem pouch = (PouchItem) player.getItemInHand(hand).getItem();
+		player.awardStat(LOTRStats.OPEN_POUCH);
+		player.level.playSound(null, player.getX(), player.getY(), player.getZ(), pouch.getOpenSound(), SoundCategory.PLAYERS, 1.0F, 1.0F);
 	}
 
 	@SubscribeEvent

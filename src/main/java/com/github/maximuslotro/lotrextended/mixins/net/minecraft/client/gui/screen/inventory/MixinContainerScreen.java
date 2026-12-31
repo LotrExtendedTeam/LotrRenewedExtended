@@ -5,8 +5,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedChestPouchScreen;
 import com.github.maximuslotro.lotrrextended.client.gui.screen.inventory.ExtendedHiredUnitOverviewScreen;
 import com.github.maximuslotro.lotrrextended.client.render.ExtendedGUICoinRenderer;
+import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedChestPouchContainer;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedHiredUnitOverviewContainer;
 import com.mojang.blaze3d.matrix.MatrixStack;
 
@@ -74,6 +76,12 @@ public abstract class MixinContainerScreen<T extends Container> extends Screen i
 			ChestContainer container = ((ChestContainer)thisScreen.getMenu());
 			ExtendedGUICoinRenderer.renderLabelInventory(thisScreen, pMatrixStack, container.getContainer(), 180, 14);
 			ExtendedGUICoinRenderer.renderLabelPlayer(thisScreen, pMatrixStack, 19+(18 * (container.getRowCount() + 1)));
+		}else if(thisScreen instanceof ExtendedChestPouchScreen) {
+			ExtendedChestPouchContainer container = ((ExtendedChestPouchContainer)thisScreen.getMenu());
+			int belowChest = 19+(18 * (container.getChestRows() + 1));
+			ExtendedGUICoinRenderer.renderLabelInventory(thisScreen, pMatrixStack, container.getContainer(), 180, 14);
+			ExtendedGUICoinRenderer.renderLabelInventory(thisScreen, pMatrixStack, container.getPouchInventory(), 180, belowChest);
+			ExtendedGUICoinRenderer.renderLabelPlayer(thisScreen, pMatrixStack, belowChest + container.getPouchSectionHeight());
 		}else if(thisScreen instanceof CreativeScreen) {
 			CreativeScreen creativeScreen = ((CreativeScreen)thisScreen);
 			if(creativeScreen.getSelectedTab()==ItemGroup.TAB_INVENTORY.getId()) {

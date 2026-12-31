@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 import com.github.maximuslotro.lotrrextended.common.datagen.DataGenValueHolder;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedBookshelfContainer;
+import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedChestPouchContainer;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCoinExchangeContainer;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedCrucibleContainer;
 import com.github.maximuslotro.lotrrextended.common.inventory.container.ExtendedGrindstoneContainer;
@@ -39,6 +40,7 @@ public class ExtendedContainerTypes {
 	public static RegistryObject<ContainerType<ExtendedGrindstoneContainer>> EXTENDED_GRINDSTONE = register("grindstone", null, () -> IForgeContainerType.create(ExtendedGrindstoneContainer::new));
 	public static RegistryObject<ContainerType<ExtendedCrucibleContainer>> CRUCIBLE = register("crucible", "Crucible", () -> IForgeContainerType.create(ExtendedCrucibleContainer::new));
 	public static RegistryObject<ContainerType<ExtendedHiredUnitFarmhandContainer>> HIRED_UNIT_FARMHAND = register("hired_unit_farmhand", "Farmhand Supplies", () -> IForgeContainerType.create(ExtendedHiredUnitFarmhandContainer::new));
+	public static RegistryObject<ContainerType<ExtendedChestPouchContainer>> CHEST_POUCH = register("chest_pouch", null, () -> IForgeContainerType.create(ExtendedChestPouchContainer::new));
 
 	private static <T extends Container> RegistryObject<ContainerType<T>> register(String name, String defaultName, Supplier<ContainerType<T>> sup) {
 		if(DatagenModLoader.isRunningDataGen() && defaultName!=null) {
