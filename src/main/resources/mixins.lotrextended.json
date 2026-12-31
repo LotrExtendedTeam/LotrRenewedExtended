@@ -73,6 +73,7 @@
 		"lotr.common.inv.MixinPouchContainer",
 		"lotr.common.item.MixinDaggerItem",
 		"lotr.common.item.MixinDurnorItem",
+		"lotr.common.item.MixinEmptyVesselBlockItem",
 		"lotr.common.item.MixinRedBookItem",
 		"lotr.common.item.MixinSaltItem",
 		"lotr.common.item.MixinVesselDrinkItem",

@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.Unique;
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedBlocks;
 
 import lotr.common.block.VesselDrinkBlock;
+import lotr.common.item.IEmptyVesselItem;
 import lotr.common.item.VesselType;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.block.Block;
@@ -34,9 +35,12 @@ import net.minecraft.world.World;
  * This modification enables bottles to function like placeable blocks, interacting
  * with the environment, triggering block placement logic, and integrating with custom
  * systems such as {@code VesselDrinkBlock}.
+ * <p>
+ * Also implements {@link IEmptyVesselItem}, so bottles are accepted anywhere an empty
+ * drink vessel is, such as when filling from a keg or milking a cow.
  */
 @Mixin(GlassBottleItem.class)
-public abstract class MixinGlassBottleItem extends Item {
+public abstract class MixinGlassBottleItem extends Item implements IEmptyVesselItem {
 	/**
      * Constructor required for mixins that extend a superclass with non-default constructors.
      * This constructor is only used at compile-time and stripped at runtime.
@@ -45,6 +49,15 @@ public abstract class MixinGlassBottleItem extends Item {
      */
 	public MixinGlassBottleItem(Properties pProperties) {
 		super(pProperties);
+	}
+	/**
+     * Gets the vessel type that drinks poured into a glass bottle should use.
+     *
+     * @return the glass bottle vessel type
+     */
+	@Override
+	public VesselType getVesselType() {
+		return VesselType.valueOf("GLASS_BOTTLE");
 	}
 	/**
      * Overrides {@link Item#useOn(ItemUseContext)} to provide custom placement logic
