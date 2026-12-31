@@ -2,13 +2,18 @@ package com.github.maximuslotro.lotrextended.mixins.lotr.common.world.biome;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import lotr.common.biome.ExtendedBiomeSetter;
 import lotr.common.init.ExtendedEntities;
+import lotr.common.world.biome.BreelandBiome;
+import lotr.common.world.biome.DorwinionBiome;
 import lotr.common.world.biome.LOTRBiomeBase;
+import lotr.common.world.biome.NurnBiome;
+import lotr.common.world.biome.ShireBiome;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.EntityType;
 import net.minecraft.world.biome.Biome;
@@ -41,6 +46,15 @@ public class MixinLOTRBiomeBase {
 	@Inject(method = "addLandCreatures(Lnet/minecraft/world/biome/MobSpawnInfo$Builder;)V", at = @At("TAIL"), remap = false)
 	protected void addLandCreaturesExtended(MobSpawnInfo.Builder builder, CallbackInfo ci) {
 		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.DUCK.get(), 20, 4, 4));
+		if(hasWildCattle()) {
+			builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.AUROCHS.get(), 6, 4, 4));
+		}
+	}
+
+	@Unique
+	private boolean hasWildCattle() {
+		Object biome = this;
+		return !(biome instanceof ShireBiome || biome instanceof BreelandBiome || biome instanceof DorwinionBiome || biome instanceof NurnBiome);
 	}
 
 	@Inject(method = "addBoars(Lnet/minecraft/world/biome/MobSpawnInfo$Builder;I)V", at = @At("TAIL"), remap = false)

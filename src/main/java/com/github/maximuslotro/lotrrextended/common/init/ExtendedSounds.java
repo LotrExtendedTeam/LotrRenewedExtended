@@ -56,6 +56,10 @@ public class ExtendedSounds {
 	//public static final RegistryObject<SoundEvent> HEDGEHOG_EAT = register("entity.hedgehog.eat", "Hedgehog eats");
 	public static final RegistryObject<SoundEvent> HEDGEHOG_HURT = register("entity.hedgehog.hurt");
 
+	public static final RegistryObject<SoundEvent> AUROCHS_AMBIENT = register("entity.aurochs.ambient");
+	public static final RegistryObject<SoundEvent> AUROCHS_DEATH = register("entity.aurochs.death");
+	public static final RegistryObject<SoundEvent> AUROCHS_HURT = register("entity.aurochs.hurt");
+
 	public static final RegistryObject<SoundEvent> MATCH_USE = register("item.pocket_match.use");
 
 	public static RegistryObject<SoundEvent> register(String name) {

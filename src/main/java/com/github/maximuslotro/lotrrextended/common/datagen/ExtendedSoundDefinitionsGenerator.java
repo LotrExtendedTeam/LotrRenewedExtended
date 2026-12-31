@@ -72,6 +72,10 @@ public class ExtendedSoundDefinitionsGenerator extends SoundDefinitionsProvider{
 		// registerSound(ExtendedSounds.HEDGEHOG_EAT, spec().variants(3).subtitle("Hedgehog eats"));
 		registerSound(ExtendedSounds.HEDGEHOG_HURT, spec().variants(4).subtitle("Hedgehog hurts"));
 
+		registerSound(ExtendedSounds.AUROCHS_AMBIENT, spec().variants(3).subtitle("Aurochs moos"));
+		registerSound(ExtendedSounds.AUROCHS_DEATH, spec().subtitle("Aurochs dies"));
+		registerSound(ExtendedSounds.AUROCHS_HURT, spec().subtitle("Aurochs hurts"));
+
 		registerSound(ExtendedSounds.MATCH_USE, spec().path(new ResourceLocation("fire/ignite")).subtitle("Match Strikes").setVanillaHandeling());
 	}
 

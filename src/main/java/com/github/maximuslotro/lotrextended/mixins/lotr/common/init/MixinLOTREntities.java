@@ -4,6 +4,8 @@ import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedAurochsEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedKineOfArawEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedCrabanEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.special.*;
 import lotr.common.entity.npc.*;
@@ -277,6 +279,8 @@ public class MixinLOTREntities {
 		ExtendedEntities.DUCK = regAnimalD("duck", ExtendedDuckEntity::new, ExtendedDuckEntity::createAttributes, LOTREntities.EntitySizeHolder.size(0.4F, 0.7F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(940841, 11374685), ExtendedDuckEntity::checkDuckSpawnRules);
 		ExtendedEntities.HEDGEHOG = regAnimalD("hedgehog", ExtendedHedgehogEntity::new, ExtendedHedgehogEntity::createHedgehogAttributes, LOTREntities.EntitySizeHolder.size(0.4F, 0.4F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(2167050, 14010033));
 		ExtendedEntities.CRABAN = regCreatureD("craban", ExtendedCrabanEntity::new, ExtendedCrabanEntity::createCrabanAttributes, LOTREntities.EntitySizeHolder.size(0.4F, 0.4F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(2434341, 10490368), PlacementType.ON_GROUND, Type.MOTION_BLOCKING_NO_LEAVES);
+		ExtendedEntities.AUROCHS = regAnimalD("aurochs", ExtendedAurochsEntity::new, ExtendedAurochsEntity::createAurochsAttributes, LOTREntities.EntitySizeHolder.size(1.5F, 1.7F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(7488812, 3217935));
+		ExtendedEntities.KINE_OF_ARAW = regAnimalD("kine_of_araw", ExtendedKineOfArawEntity::new, ExtendedKineOfArawEntity::createKineOfArawAttributes, LOTREntities.EntitySizeHolder.size(1.5F * ExtendedKineOfArawEntity.SCALE, 1.7F * ExtendedKineOfArawEntity.SCALE), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(16702665, 12890019));
 		// Hostile
 		ExtendedEntities.BARROW_WIGHT = regNPCD("barrow_wight", ExtendedBarrowWightEntity::new, ExtendedBarrowWightEntity::createAttributes, LOTREntities.EntitySizeHolder.size(0.8F, 1.9f), LOTREntities.SpawnEggInfo.SpawnEggColors.egg(529926, 3111505));
 		// Projectiles

@@ -1,0 +1,9 @@
+{
+  "entity": "lotr:kine_of_araw",
+  "biomes": [
+    "lotr:dorwinion",
+    "lotr:emyn_winion",
+    "lotr:northern_wilderland",
+    "lotr:wilderland"
+  ]
+}

@@ -498,6 +498,8 @@ public class ExtendedEntityLootGenerator extends EntityLootTables  {
 			.withPool(LootPool.lootPool().setRolls(ConstantRange.exactly(1))
 					.add(EItemLootEntry.lootItem(Items.FEATHER)
 							.apply(SetCount.setCount(RandomValueRange.between(1, 2))))));
+		add(ExtendedEntities.AUROCHS.get(), makeAurochsLoot(LOTRItems.HORN.get()));
+		add(ExtendedEntities.KINE_OF_ARAW.get(), makeAurochsLoot(LOTRItems.KINE_OF_ARAW_HORN.get()));
 		// Miscellaneous
 		makeEntity(ExtendedEntities.BANDIT, coinsBandit, manBones, pouch);
 		add(ExtendedEntities.BARROW_WIGHT.get(), LootTable.lootTable()
@@ -564,6 +566,14 @@ public class ExtendedEntityLootGenerator extends EntityLootTables  {
 				.withPool(LootPool.lootPool()
 						.setRolls(RandomValueRange.between(0, 1))
 						.add(EItemLootEntry.lootItem(Items.FEATHER).apply(SetCount.setCount(RandomValueRange.between(1, 2))))));
+	}
+
+	private LootTable.Builder makeAurochsLoot(IItemProvider horn) {
+		return LootTable.lootTable()
+				.withPool(genSinglePoolItemLooting(Items.LEATHER, 2.0F, 4.0F))
+				.withPool(makePool(1).add(genSingleItemLooting(Items.BEEF, 2.0F, 4.0F)
+						.apply(Smelt.smelted().when(EntityHasProperty.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE)))))
+				.withPool(genSinglePoolItem(horn));
 	}
 
 	public ResourceLocation makeLootCommon(String name, LootTable.Builder builder) {

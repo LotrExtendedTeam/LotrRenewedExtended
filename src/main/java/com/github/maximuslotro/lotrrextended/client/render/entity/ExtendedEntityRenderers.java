@@ -22,6 +22,8 @@ public class ExtendedEntityRenderers {
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.HORSE_BOAR.get(), ExtendedBoarRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.HEDGEHOG.get(), ExtendedHedgehogRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.CRABAN.get(), ExtendedCrabanRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.AUROCHS.get(), ExtendedAurochsRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.KINE_OF_ARAW.get(), ExtendedKineOfArawRenderer::new);
 		// Projectiles
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.DUCK_EGG_ENTITY.get(), manager -> new SpriteRenderer<>(manager, itemRenderer));
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.THROWN_CONKER.get(), manager -> new SpriteRenderer<>(manager, itemRenderer));

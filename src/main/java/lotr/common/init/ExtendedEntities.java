@@ -5,10 +5,12 @@ import java.util.List;
 
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedOrcBombEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedTapestryEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedAurochsEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedCrabanEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedDuckEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHedgehogEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHorseBoarEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedKineOfArawEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.projectile.ExtendedConkerEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.projectile.ExtendedDuckEggEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.projectile.ExtendedThrowableAxeEntity;
@@ -36,6 +38,8 @@ public class ExtendedEntities {
 	public static RegistryObject<EntityType<ExtendedHorseBoarEntity>> HORSE_BOAR;
 	public static RegistryObject<EntityType<ExtendedHedgehogEntity>> HEDGEHOG;
 	public static RegistryObject<EntityType<ExtendedCrabanEntity>> CRABAN;
+	public static RegistryObject<EntityType<ExtendedAurochsEntity>> AUROCHS;
+	public static RegistryObject<EntityType<ExtendedKineOfArawEntity>> KINE_OF_ARAW;
 	public static RegistryObject<EntityType<ExtendedThrowableAxeEntity>> THROWN_AXE;
 	public static RegistryObject<EntityType<ExtendedStructureSpawnerEntity>> STRUCTURE_ENTITY_SPAWNER;
 	public static RegistryObject<EntityType<ExtendedRespawnerEntity>> RESPAWNER_ENTITY;
