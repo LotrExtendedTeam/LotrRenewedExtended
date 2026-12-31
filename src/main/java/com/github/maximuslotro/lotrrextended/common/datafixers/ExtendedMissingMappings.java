@@ -50,6 +50,9 @@ public class ExtendedMissingMappings {
 
 	@Nullable
 	public static Block resolveBlock(ResourceLocation oldId) {
+		if (oldId==null) {
+			return null;
+		}
 		ensureMappingsCreated();
 		if (BLOCKS.containsKey(oldId)) {
 			return BLOCKS.get(oldId);
@@ -72,6 +75,9 @@ public class ExtendedMissingMappings {
 
 	@Nullable
 	public static Item resolveItem(ResourceLocation oldId) {
+		if (oldId==null) {
+			return null;
+		}
 		ensureMappingsCreated();
 		if (ITEMS.containsKey(oldId)) {
 			return ITEMS.get(oldId);
@@ -95,6 +101,9 @@ public class ExtendedMissingMappings {
 
 	@Nullable
 	public static EntityType<?> resolveEntity(ResourceLocation oldId) {
+		if (oldId==null) {
+			return null;
+		}
 		ensureMappingsCreated();
 		if (ENTITIES.containsKey(oldId)) {
 			return ENTITIES.get(oldId);
@@ -114,6 +123,9 @@ public class ExtendedMissingMappings {
 
 	@Nullable
 	public static String resolveBlockEntity(String oldId) {
+		if (oldId==null) {
+			return null;
+		}
 		ensureMappingsCreated();
 		// All Block Entity remaps are Hardcoded
 		return BLOCK_ENTITIES.getOrDefault(oldId, oldId);
