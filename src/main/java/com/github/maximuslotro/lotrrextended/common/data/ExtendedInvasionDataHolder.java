@@ -51,11 +51,15 @@ public class ExtendedInvasionDataHolder extends ExtendedAbstractLevelDataHolder 
 	 */
 	public void reducePlayerInteractedWithInvasionTimes() {
 		recentPlayersByInvasion.values().forEach(playerTimes -> {
-	        playerTimes.entrySet().removeIf(entry -> entry.setValue(entry.getValue() - 20) <= 0);
-	    });
+			playerTimes.keySet().forEach(playerId ->
+					playerTimes.computeIfPresent(playerId, (id, ticksLeft) ->
+							ticksLeft <= 20 ? null : ticksLeft - 20
+					)
+			);
+		});
 
-	    // Clean empty invasions
-	    recentPlayersByInvasion.entrySet().removeIf(entry -> entry.getValue().isEmpty());
+		// Clean empty invasions
+		recentPlayersByInvasion.entrySet().removeIf(entry -> entry.getValue().isEmpty());
 	}
 
 	/**
