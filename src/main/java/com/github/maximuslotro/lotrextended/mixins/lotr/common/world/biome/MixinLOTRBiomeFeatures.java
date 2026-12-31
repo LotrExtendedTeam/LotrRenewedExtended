@@ -3,6 +3,7 @@ package com.github.maximuslotro.lotrextended.mixins.lotr.common.world.biome;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedDefaultBiomeFeatures;
@@ -10,6 +11,7 @@ import com.github.maximuslotro.lotrrextended.common.world.biome.ExtendedDefaultB
 import lotr.common.init.LOTRBlocks;
 import lotr.common.world.biome.LOTRBiomeFeatures;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.Blocks;
 import net.minecraft.world.biome.BiomeGenerationSettings;
 import net.minecraft.world.gen.blockstateprovider.BlockStateProvider;
 
@@ -84,5 +86,16 @@ public class MixinLOTRBiomeFeatures {
 	@Inject(method = "addOres(Lnet/minecraft/world/biome/BiomeGenerationSettings$Builder;)V", at = @At("TAIL"), remap = false)
 	private static void addOres(BiomeGenerationSettings.Builder builder, CallbackInfo info) {
 		ExtendedDefaultBiomeFeatures.addDefaultOres(builder);
+	}
+
+	/**
+	 * Fixes {@code addExtraIron} generating coal ore instead of iron ore,
+	 * which affects the Blue Mountains and Iron Hills.
+	 *
+	 * @return The iron ore block state.
+	 */
+	@Redirect(method = "addExtraIron(Lnet/minecraft/world/biome/BiomeGenerationSettings$Builder;III)V", at = @At(value = "FIELD", target = "Llotr/common/world/biome/LOTRBiomeFeatures;COAL_ORE:Lnet/minecraft/block/BlockState;"), remap = false)
+	private static BlockState useIronForExtraIron() {
+		return Blocks.IRON_ORE.defaultBlockState();
 	}
 }
