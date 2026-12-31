@@ -1768,6 +1768,13 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		.unlockedBy("has_"+ExtendedItems.RAW_DUCK.get().getRegistryName().getPath(), has(ExtendedItems.RAW_DUCK.get()))
 		.save(consumer, ExtendedItems.COOKED_DUCK.get().getRegistryName());
 
+		// Venison
+		GENERATEDRECIPES.add(ExtendedItems.COOKED_VENISON.get().getRegistryName().getPath());
+		CookingRecipeBuilder.smelting(Ingredient.of(ExtendedItems.RAW_VENISON.get()),
+			ExtendedItems.COOKED_VENISON.get(), 0.35F, 200)
+		.unlockedBy("has_"+ExtendedItems.RAW_VENISON.get().getRegistryName().getPath(), has(ExtendedItems.RAW_VENISON.get()))
+		.save(consumer, ExtendedItems.COOKED_VENISON.get().getRegistryName());
+
 		makeCookingRecipes(consumer, "smoking", IRecipeSerializer.SMOKING_RECIPE, 100);
 		makeCookingRecipes(consumer, "campfire_cooking", IRecipeSerializer.CAMPFIRE_COOKING_RECIPE, 600);
 	}
@@ -1775,6 +1782,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 	private void makeCookingRecipes(Consumer<IFinishedRecipe> pFinishedRecipeConsumer, String pCookingMethod, CookingRecipeSerializer<?> pCookingSerializer, int pCookingTime) {
 		CookingRecipeBuilder.cooking(Ingredient.of(ExtendedItems.CONKER.get()), ExtendedItems.ROASTED_CHESTNUT.get(), 0.15F, pCookingTime, pCookingSerializer).unlockedBy("has_conker", has(ExtendedItems.CONKER.get())).save(pFinishedRecipeConsumer, "cooked_conker_from_" + pCookingMethod);
 		CookingRecipeBuilder.cooking(Ingredient.of(ExtendedItems.RAW_DUCK.get()), ExtendedItems.COOKED_DUCK.get(), 0.35F, pCookingTime, pCookingSerializer).unlockedBy("has_raw_duck", has(ExtendedItems.RAW_DUCK.get())).save(pFinishedRecipeConsumer, "cooked_duck_from_" + pCookingMethod);
+		CookingRecipeBuilder.cooking(Ingredient.of(ExtendedItems.RAW_VENISON.get()), ExtendedItems.COOKED_VENISON.get(), 0.35F, pCookingTime, pCookingSerializer).unlockedBy("has_raw_venison", has(ExtendedItems.RAW_VENISON.get())).save(pFinishedRecipeConsumer, "cooked_venison_from_" + pCookingMethod);
 	}
 
 	private void makeDrinkRecipes(Consumer<IFinishedRecipe> consumer) {
@@ -2545,6 +2553,7 @@ public class ExtendedCraftingRecipiesGenerator extends ExtendedCraftingHelper {
 		GENERATEDRECIPES.add(ExtendedItems.PLUM_LEAVES_FRUIT.get().getRegistryName().getPath());
 		GENERATEDRECIPES.add(ExtendedItems.PLUM_SAPLING.get().getRegistryName().getPath());
 		GENERATEDRECIPES.add(ExtendedItems.RAW_DUCK.get().getRegistryName().getPath());
+		GENERATEDRECIPES.add(ExtendedItems.RAW_VENISON.get().getRegistryName().getPath());
 		//		GENERATEDRECIPES.add(ExtendedItems.SLATE_ROCK.get().getRegistryName().getPath());
 		//		GENERATEDRECIPES.add(ExtendedItems.LIMESTONE_ROCK.get().getRegistryName().getPath());
 		//		GENERATEDRECIPES.add(ExtendedItems.GNEISS_ROCK.get().getRegistryName().getPath());

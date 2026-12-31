@@ -762,6 +762,8 @@ public class ExtendedItems {
 	public static RegistryObject<Item> DUCK_EGG = regItem("duck_egg", () -> new ExtendedDuckEggItem(new Properties().stacksTo(16).tab(LOTRItemGroups.FOOD)));
 	public static RegistryObject<Item> RAW_DUCK = regItem("raw_duck", () -> new Item(new Properties().tab(LOTRItemGroups.FOOD).food(ExtendedFoods.DUCK)));
 	public static RegistryObject<Item> COOKED_DUCK = regItem("cooked_duck", () -> new Item(new Properties().tab(LOTRItemGroups.FOOD).food(ExtendedFoods.COOKED_DUCK)));
+	public static RegistryObject<Item> RAW_VENISON = regItem("raw_venison", () -> new Item(new Properties().tab(LOTRItemGroups.FOOD).food(ExtendedFoods.VENISON)));
+	public static RegistryObject<Item> COOKED_VENISON = regItem("cooked_venison", () -> new Item(new Properties().tab(LOTRItemGroups.FOOD).food(ExtendedFoods.COOKED_VENISON)));
 
 	public static RegistryObject<Item> SKULL_GOBLET = regEmptyVesselBlockItem(ExtendedBlocks.SKULL_GOBLET, VesselType.valueOf("SKULL_GOBLET"));
 

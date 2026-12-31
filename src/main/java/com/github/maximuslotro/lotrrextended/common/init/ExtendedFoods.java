@@ -37,6 +37,9 @@ public class ExtendedFoods {//saturation gained = nutrition × saturationMod × 
 	public static final Food DUCK = new Food.Builder().nutrition(2).saturationMod(0.3F).effect(() -> new EffectInstance(Effects.HUNGER, 30*20, 0), 0.3F).meat().build();
 	public static final Food COOKED_DUCK = new Food.Builder().nutrition(6).saturationMod(0.6F).meat().build();
 
+	public static final Food VENISON = new Food.Builder().nutrition(3).saturationMod(0.3F).meat().build();
+	public static final Food COOKED_VENISON = new Food.Builder().nutrition(8).saturationMod(0.8F).meat().build();
+
 	public static final Food HOBBIT_PANCAKE = new Food.Builder().nutrition(4).saturationMod(0.6F).build();
 	public static final Food HOBBIT_PANCAKE_SYRUP = new Food.Builder().nutrition(5).saturationMod(0.6F).build();
 	public static final Food HOBBIT_PANCAKE_SYRUP_BUTTER = new Food.Builder().nutrition(6).saturationMod(0.6F).build();

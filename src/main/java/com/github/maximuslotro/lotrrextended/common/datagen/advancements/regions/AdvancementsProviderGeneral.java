@@ -62,7 +62,7 @@ public class AdvancementsProviderGeneral extends ExtendedBaseAdvancementType{
 				ExtendedItems.BLUEBERRY.get(), ExtendedItems.BLACKBERRY.get(), ExtendedItems.CRANBERRY.get(), ExtendedItems.RASPBERRY.get(),
 				ExtendedItems.ELDERBERRY.get(), ExtendedItems.WILDBERRY.get(), ExtendedItems.CHEESE_CURDS.get(), ExtendedItems.CHEESE_SLICE.get(),
 				ExtendedItems.AGED_CHEESE_SLICE.get(), ExtendedItems.ROASTED_CHESTNUT.get(), ExtendedItems.BANANA.get(), ExtendedItems.BANANA_BREAD.get(),
-				ExtendedItems.PLUM.get(), ExtendedItems.RAW_DUCK.get(), ExtendedItems.COOKED_DUCK.get(), ExtendedItems.HOBBIT_PANCAKE.get(),
+				ExtendedItems.PLUM.get(), ExtendedItems.RAW_DUCK.get(), ExtendedItems.COOKED_DUCK.get(), ExtendedItems.RAW_VENISON.get(), ExtendedItems.COOKED_VENISON.get(), ExtendedItems.HOBBIT_PANCAKE.get(),
 				ExtendedItems.HOBBIT_PANCAKE_SYRUP.get(), ExtendedItems.HOBBIT_PANCAKE_SYRUP_BUTTER.get(), ExtendedItems.BUTTER.get(), 
 				ExtendedItems.LEEK.get(), ExtendedItems.LEEK_SOUP.get()};
 
