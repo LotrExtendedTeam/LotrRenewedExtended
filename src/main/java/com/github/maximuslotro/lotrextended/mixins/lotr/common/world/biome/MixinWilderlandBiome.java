@@ -27,8 +27,8 @@ public class MixinWilderlandBiome {
 	 * */
 	@Inject(method = "addAnimals(Lnet/minecraft/world/biome/MobSpawnInfo$Builder;)V", at = @At("TAIL"), remap = false)
 	protected void addAnimalsExtended(MobSpawnInfo.Builder builder, CallbackInfo ci) {
-		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.AUROCHS.get(), 20, 4, 4));
-		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.KINE_OF_ARAW.get(), 3, 4, 4));
+		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.AUROCHS.get(), 40, 4, 4));
+		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.KINE_OF_ARAW.get(), 6, 4, 4));
 	}
 
 	/**

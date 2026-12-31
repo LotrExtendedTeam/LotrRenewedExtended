@@ -24,7 +24,7 @@ public class MixinDorwinionBiome {
 	 * */
 	@Inject(method = "addAnimals(Lnet/minecraft/world/biome/MobSpawnInfo$Builder;)V", at = @At("TAIL"), remap = false)
 	protected void addAnimalsExtended(MobSpawnInfo.Builder builder, CallbackInfo ci) {
-		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.KINE_OF_ARAW.get(), 6, 4, 4));
+		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.KINE_OF_ARAW.get(), 12, 4, 4));
 	}
 
 	/**

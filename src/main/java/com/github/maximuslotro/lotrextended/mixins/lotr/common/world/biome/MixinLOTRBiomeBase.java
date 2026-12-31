@@ -47,7 +47,7 @@ public class MixinLOTRBiomeBase {
 	protected void addLandCreaturesExtended(MobSpawnInfo.Builder builder, CallbackInfo ci) {
 		builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.DUCK.get(), 20, 4, 4));
 		if(hasWildCattle()) {
-			builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.AUROCHS.get(), 6, 4, 4));
+			builder.addSpawn(EntityClassification.CREATURE, new Spawners(ExtendedEntities.AUROCHS.get(), 12, 4, 4));
 		}
 	}
 
