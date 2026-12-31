@@ -362,6 +362,7 @@ public class ExtendedItemTagGenerator extends ExtendedTagsProvider<Item> {
 			}
 		}
 		tag(ExtendedTags.Items.WEAPONRACK_ITEMS).addTag(ExtendedTags.Items.WEAPONRACK_ITEMS_FULL_SCALE);
+		tag(ExtendedTags.Items.WEAPONRACK_ITEMS).add(LOTRItems.SMOKING_PIPE.get());
 		for(Entry<String, Item> ent : weaponrackItems.entrySet()) {
 			tag(ExtendedTags.Items.WEAPONRACK_ITEMS).add(ent.getValue());
 		}
