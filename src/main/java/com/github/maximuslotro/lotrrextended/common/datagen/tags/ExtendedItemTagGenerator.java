@@ -272,7 +272,7 @@ public class ExtendedItemTagGenerator extends ExtendedTagsProvider<Item> {
 		tag(ExtendedTags.Items.COIN_MINTING_TEN).add(LOTRItems.SILVER_INGOT.get());
 		tag(ExtendedTags.Items.COIN_MINTING_HUNDRED).add(LOTRItems.SILVER_BLOCK.get());
 
-		tag(LOTRTags.Items.DRINK_VESSELS).add(ExtendedItems.SKULL_GOBLET.get());
+		tag(LOTRTags.Items.DRINK_VESSELS).add(ExtendedItems.SKULL_GOBLET.get()).add(Items.GLASS_BOTTLE);
 
 		tag(ExtendedTags.Items.TORCH_EXTINGUISHING).add(Items.POTION).add(LOTRItems.WATER_DRINK.get());
 		tag(ExtendedTags.Items.TORCH_LIGHTING).add(LOTRItems.POCKET_MATCH.get()).add(Items.FLINT_AND_STEEL);
