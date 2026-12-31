@@ -6,7 +6,7 @@ import java.util.Set;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import lotr.common.world.biome.ExtendedBiomeFeatures;
+import net.minecraft.block.BlockState;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MutableBoundingBox;
@@ -17,13 +17,16 @@ import net.minecraft.world.gen.foliageplacer.FoliagePlacerType;
 
 public class BananaFoliagePlacer extends ExtendedFoliagePlacer {
 	public static final Codec<BananaFoliagePlacer> CODEC = RecordCodecBuilder.create(instance ->
-	foliagePlacerParts(instance).and(FeatureSpread.codec(0, 8, 5).fieldOf("leaves_height").forGetter(foliage -> foliage.leavesHeight)).apply(instance, BananaFoliagePlacer::new));
+	foliagePlacerParts(instance).and(FeatureSpread.codec(0, 8, 5).fieldOf("leaves_height").forGetter(foliage -> foliage.leavesHeight))
+	.and(BlockState.CODEC.fieldOf("fruits_block").forGetter(foliage -> foliage.fruitsBLock)).apply(instance, BananaFoliagePlacer::new));
 
 	private final FeatureSpread leavesHeight;
+	private final BlockState fruitsBLock;
 
-	public BananaFoliagePlacer(FeatureSpread radius, FeatureSpread offset, FeatureSpread trunkHeight) {
+	public BananaFoliagePlacer(FeatureSpread radius, FeatureSpread offset, FeatureSpread trunkHeight, BlockState pFruitsBLock) {
 		super(radius, offset);
 		this.leavesHeight = trunkHeight;
+		this.fruitsBLock = pFruitsBLock;
 	}
 
 	@Override
@@ -44,7 +47,7 @@ public class BananaFoliagePlacer extends ExtendedFoliagePlacer {
 
 				if(rand.nextInt(3)==0) {
 					blockpos$mutable.setWithOffset(leaf.foliagePos(), xStep, y-1, zStep);
-					doPlaceAdditionBlock(world, rand, config, blockpos$mutable, leaves, box, ExtendedBiomeFeatures.BANANA_FRUIT);
+					doPlaceAdditionBlock(world, rand, config, blockpos$mutable, leaves, box, fruitsBLock);
 				}
 
 				radius+=1;
@@ -74,6 +77,6 @@ public class BananaFoliagePlacer extends ExtendedFoliagePlacer {
 
 	@Override
 	protected FoliagePlacerType<BananaFoliagePlacer> type() {
-		return ExtendedFoilagePlacers.BANANA_FOLIAGE;
+		return ExtendedFoilagePlacers.BANANA_FOLIAGE.get();
 	}
 }

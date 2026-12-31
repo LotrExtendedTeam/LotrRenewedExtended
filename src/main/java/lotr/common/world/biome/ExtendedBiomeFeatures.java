@@ -16,7 +16,6 @@ import com.github.maximuslotro.lotrrextended.common.world.gen.feature.ExtendedCo
 import com.github.maximuslotro.lotrrextended.common.world.gen.feature.ExtendedHoleySphereConfig;
 import com.github.maximuslotro.lotrrextended.common.world.gen.feature.ExtendedLandBlotFeatureConfig;
 import com.github.maximuslotro.lotrrextended.common.world.gen.tree.BananaFoliagePlacer;
-import com.github.maximuslotro.lotrrextended.common.world.gen.tree.ExtendedFoilagePlacers;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 
@@ -75,7 +74,6 @@ public class ExtendedBiomeFeatures {
 
 	private static BlockState BANANA_LOG;
 	private static BlockState BANANA_LEAVES;
-	public static BlockState BANANA_FRUIT;
 
 	private static BlockState PLUM_LOG;
 	private static BlockState PLUM_WOOD;
@@ -262,7 +260,6 @@ public class ExtendedBiomeFeatures {
 
 		BANANA_LOG = ExtendedBlocks.BANANA_LOG.get().defaultBlockState();
 		BANANA_LEAVES = ExtendedBlocks.BANANA_LEAVES.get().defaultBlockState();
-		BANANA_FRUIT = ExtendedBlocks.HANGING_BANANA.get().defaultBlockState();
 
 		PLUM_LOG = ExtendedBlocks.PLUM_LOG.get().defaultBlockState();
 		PLUM_WOOD = ExtendedBlocks.PLUM_WOOD.get().defaultBlockState();
@@ -313,13 +310,6 @@ public class ExtendedBiomeFeatures {
 		REMAINS_MAN = ExtendedBlocks.REMAINS_MAN.get().defaultBlockState();
 		REMAINS_DWARF = ExtendedBlocks.REMAINS_DWARF.get().defaultBlockState();
 
-
-		//Use flag to catch re-initialization of block that causes doubling of registry items causing crashing
-		if(!created) {
-			created = true;
-			ExtendedFoilagePlacers.registerLeafBuilders();
-		}
-
 		// tree setup
 		CHESTNUT_LEAVES_POOL = new WeightedBlockStateProvider().add(CHESTNUT_LEAVES, 28).add(CHESTNUT_LEAVES_FRUIT, 3);
 		CHESTNUT_TREE = buildClassicTree(CHESTNUT_LOG, CHESTNUT_LEAVES_POOL, 4, 3);
@@ -329,7 +319,7 @@ public class ExtendedBiomeFeatures {
 		CHESTNUT_PARTY = buildNormalPartyTree(CHESTNUT_LOG, CHESTNUT_WOOD, CHESTNUT_BRANCH, CHESTNUT_LEAVES_POOL);
 
 		BANANA_LEAVES_POOL = new SimpleBlockStateProvider(BANANA_LEAVES);
-		BANANA_TREE = buildTreeWithSpecifiedFoliageGivenTrunk(BANANA_LOG, BANANA_LEAVES_POOL, 4, 2, new BananaFoliagePlacer(FeatureSpread.fixed(3), FeatureSpread.fixed(0), FeatureSpread.of(2, 2)), false, false);
+		BANANA_TREE = buildTreeWithSpecifiedFoliageGivenTrunk(BANANA_LOG, BANANA_LEAVES_POOL, 4, 2, new BananaFoliagePlacer(FeatureSpread.fixed(3), FeatureSpread.fixed(0), FeatureSpread.of(2, 2), ExtendedBlocks.HANGING_BANANA.get().defaultBlockState()), false, false);
 
 		PLUM_LEAVES_POOL = new WeightedBlockStateProvider().add(PLUM_LEAVES, 28).add(PLUM_LEAVES_FRUIT, 4);
 		PLUM_TREE = buildClassicTree(PLUM_LOG, PLUM_LEAVES_POOL, 4, 3);

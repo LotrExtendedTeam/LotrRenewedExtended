@@ -1,23 +1,18 @@
 package com.github.maximuslotro.lotrrextended.common.world.gen.tree;
 
-import com.mojang.serialization.Codec;
+import com.github.maximuslotro.lotrrextended.LotrExtendedMod;
 
 import net.minecraft.world.gen.foliageplacer.FoliagePlacerType;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.RegistryObject;
+import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
-@SuppressWarnings("unchecked")
 public class ExtendedFoilagePlacers {
-	public static FoliagePlacerType<BananaFoliagePlacer> BANANA_FOLIAGE;
+	public static final DeferredRegister<FoliagePlacerType<?>> FOLIAGE_PLACERS = DeferredRegister.create(ForgeRegistries.FOLIAGE_PLACER_TYPES, LotrExtendedMod.MODID);
+	public static RegistryObject<FoliagePlacerType<BananaFoliagePlacer>> BANANA_FOLIAGE = FOLIAGE_PLACERS.register("banana_foliage_placer", () -> new FoliagePlacerType<>(BananaFoliagePlacer.CODEC));
 
-	public static void registerLeafBuilders() {
-		BANANA_FOLIAGE = registerLeafBuilders("banana_foliage_placer", BananaFoliagePlacer.CODEC);
-	}
-
-	@SuppressWarnings("rawtypes")
-	private static FoliagePlacerType registerLeafBuilders(String name, Codec codec) {
-		FoliagePlacerType type = new FoliagePlacerType(codec);
-		type.setRegistryName("lotr", name);
-		ForgeRegistries.FOLIAGE_PLACER_TYPES.register(type);
-		return type;
+	public static void register(IEventBus bus) {
+		FOLIAGE_PLACERS.register(bus);
 	}
 }

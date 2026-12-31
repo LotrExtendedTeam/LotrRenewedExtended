@@ -4,6 +4,7 @@ import com.github.maximuslotro.lotrextended.api.registries.ExtendedCoinRegistry;
 import com.github.maximuslotro.lotrrextended.client.ExtendedClientProxy;
 import com.github.maximuslotro.lotrrextended.common.advancements.ExtendedCriteriaTriggers;
 import com.github.maximuslotro.lotrrextended.common.block.ExtendedDeferredComposterInjector;
+import com.github.maximuslotro.lotrrextended.common.block.ExtendedSignTileEntitySetup;
 import com.github.maximuslotro.lotrrextended.common.chairs.HackyChairDatabase;
 import com.github.maximuslotro.lotrrextended.common.commands.ExtendedCommands;
 import com.github.maximuslotro.lotrrextended.common.config.ExtendedServerConfig;
@@ -47,7 +48,9 @@ import com.github.maximuslotro.lotrrextended.common.world.gen.structure.processo
 import com.github.maximuslotro.lotrrextended.common.world.gen.structureV5.BiomeStructureAdder;
 import com.github.maximuslotro.lotrrextended.common.world.gen.structureV5.ExtendedConfiguredStructuresV5;
 import com.github.maximuslotro.lotrrextended.common.world.gen.structureV5.ExtendedStructuresV5;
+import com.github.maximuslotro.lotrrextended.common.world.gen.tree.ExtendedFoilagePlacers;
 
+import lotr.common.world.biome.ExtendedBiomeFeatures;
 import lotr.common.world.gen.MiddleEarthChunkGenerator;
 import net.minecraft.block.Block;
 import net.minecraft.entity.EntityType;
@@ -112,6 +115,9 @@ public class LotrExtendedMod{
 		ExtendedIDataSerializerSerializers.register(modBus);
 		ExtendedServerConfig.register();
 		ExtendedBlocks.register(modBus);
+		modBus.addGenericListener(Block.class, ExtendedSignTileEntitySetup::setup);
+		ExtendedFoilagePlacers.register(modBus);
+		modBus.addGenericListener(Block.class, ExtendedBiomeFeatures::setup);
 		ExtendedItems.register(modBus);
 		ExtendedStructuresV5.STRUCTURE_REGISTRY.register(modBus);
 		ExtendedTapestryType.register(modBus);
