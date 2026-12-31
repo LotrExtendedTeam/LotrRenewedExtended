@@ -2,6 +2,7 @@ package com.github.maximuslotro.lotrrextended.client.gui.screen.inventory;
 
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedContainerTypes;
 
+import lotr.client.event.LOTRGuiHandler;
 import net.minecraft.client.gui.ScreenManager;
 
 public class ExtendedContainerScreenRegisterHandler {
@@ -17,5 +18,8 @@ public class ExtendedContainerScreenRegisterHandler {
 		ScreenManager.register(ExtendedContainerTypes.BOOKSHELF.get(), ExtendedBookshelfScreen::new);
 		ScreenManager.register(ExtendedContainerTypes.CRUCIBLE.get(), ExtendedCrucibleScreen::new);
 		ScreenManager.register(ExtendedContainerTypes.HIRED_UNIT_FARMHAND.get(), ExtendedHiredUnitFarmhandScreen::new);
+		ScreenManager.register(ExtendedContainerTypes.CHEST_POUCH.get(), ExtendedChestPouchScreen::new);
+		// Restocking writes straight to the pouch item, which an open pouch would then overwrite and lose the items
+		LOTRGuiHandler.pouchRestockExclusionScreens.add(ExtendedChestPouchScreen.class);
 	}
 }
