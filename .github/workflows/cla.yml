@@ -35,7 +35,7 @@ jobs:
           path-to-document: 'https://github.com/LotrExtendedTeam/LotrRenewedExtended/blob/main/CLA.md'
           # branch should not be protected
           branch: 'signatures'
-          allowlist: github-actions[bot]
+          allowlist: github-actions[bot],claude
           custom-notsigned-prcomment: >
             Thank you for your contribution! Before it can be merged, you need to
             sign the [Contributor License Agreement](https://github.com/LotrExtendedTeam/LotrRenewedExtended/blob/main/CLA.md)

@@ -12,7 +12,7 @@ on:
           - main
           - development
       version:
-        description: 'Mod version (e.g., 1.11.0 -> tag 1.11.0, jar lotr-1.16-extended-1.11.0.jar)'
+        description: 'Mod version (e.g., 11.1.0 -> tag 11.1.0, jar lotr-1.16-extended-11.1.0.jar)'
         required: true
         type: string
       channel:
