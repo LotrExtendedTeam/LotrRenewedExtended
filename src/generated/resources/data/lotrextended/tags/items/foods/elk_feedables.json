@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "lotr:cherry",
+    "lotr:green_apple",
+    "lotr:pear",
+    "lotrextended:plum",
+    "minecraft:apple",
+    "minecraft:enchanted_golden_apple",
+    "minecraft:golden_apple",
+    "minecraft:golden_carrot",
+    "minecraft:hay_block",
+    "minecraft:sugar",
+    "minecraft:wheat"
+  ]
+}

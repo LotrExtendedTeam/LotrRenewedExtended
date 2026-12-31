@@ -1,0 +1,19 @@
+{
+  "entity": "lotr:elk",
+  "biomes": [
+    "lotr:coldfells",
+    "lotr:dense_northlands_forest",
+    "lotr:dense_snowy_northlands_forest",
+    "lotr:ettenmoors",
+    "lotr:forochel",
+    "lotr:mirkwood",
+    "lotr:mirkwood_mountains",
+    "lotr:northern_mirkwood",
+    "lotr:northlands",
+    "lotr:northlands_forest",
+    "lotr:snowy_northlands",
+    "lotr:snowy_northlands_forest",
+    "lotr:trollshaws",
+    "lotr:woodland_realm"
+  ]
+}

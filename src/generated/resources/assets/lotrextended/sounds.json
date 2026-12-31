@@ -378,6 +378,25 @@
       "mob/horse/leather"
     ]
   },
+  "entity.elk.ambient": {
+    "subtitle": "subtitles.lotrextended.entity.elk.ambient",
+    "sounds": [
+      "lotrextended:entity/elk/ambient1",
+      "lotrextended:entity/elk/ambient2"
+    ]
+  },
+  "entity.elk.death": {
+    "subtitle": "subtitles.lotrextended.entity.elk.death",
+    "sounds": [
+      "lotrextended:entity/elk/death1"
+    ]
+  },
+  "entity.elk.hurt": {
+    "subtitle": "subtitles.lotrextended.entity.elk.hurt",
+    "sounds": [
+      "lotrextended:entity/elk/hurt1"
+    ]
+  },
   "entity.hedgehog.ambient": {
     "subtitle": "subtitles.lotrextended.entity.hedgehog.ambient",
     "sounds": [

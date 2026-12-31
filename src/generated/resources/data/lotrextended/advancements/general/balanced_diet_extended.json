@@ -562,6 +562,22 @@
         }
       }
     },
+    "raw_venison": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "item": "lotrextended:raw_venison"
+        }
+      }
+    },
+    "cooked_venison": {
+      "trigger": "minecraft:consume_item",
+      "conditions": {
+        "item": {
+          "item": "lotrextended:cooked_venison"
+        }
+      }
+    },
     "hobbit_pancake": {
       "trigger": "minecraft:consume_item",
       "conditions": {
@@ -815,6 +831,12 @@
     ],
     [
       "cooked_duck"
+    ],
+    [
+      "raw_venison"
+    ],
+    [
+      "cooked_venison"
     ],
     [
       "hobbit_pancake"
