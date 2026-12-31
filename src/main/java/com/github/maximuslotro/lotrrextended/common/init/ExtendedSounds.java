@@ -50,6 +50,10 @@ public class ExtendedSounds {
 	public static final RegistryObject<SoundEvent> BOAR_STEP = register("entity.boar.step");
 	public static final RegistryObject<SoundEvent> BOAR_SADDLE = register("entity.boar.saddle");
 	public static final RegistryObject<SoundEvent> BOAR_JUMPS = register("entity.boar.jump");
+
+	public static final RegistryObject<SoundEvent> ELK_AMBIENT = register("entity.elk.ambient");
+	public static final RegistryObject<SoundEvent> ELK_DEATH = register("entity.elk.death");
+	public static final RegistryObject<SoundEvent> ELK_HURT = register("entity.elk.hurt");
 	
 	public static final RegistryObject<SoundEvent> HEDGEHOG_AMBIENT = register("entity.hedgehog.ambient");
 	public static final RegistryObject<SoundEvent> HEDGEHOG_DEATH = register("entity.hedgehog.death");

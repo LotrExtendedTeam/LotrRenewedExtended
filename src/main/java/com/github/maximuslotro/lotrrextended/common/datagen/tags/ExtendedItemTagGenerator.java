@@ -260,6 +260,12 @@ public class ExtendedItemTagGenerator extends ExtendedTagsProvider<Item> {
 
 		tag(ExtendedTags.Items.BOAR_BREEDING).add(Items.CARROT);
 
+		tag(ExtendedTags.Items.ELK_FOOD).add(Items.WHEAT).add(Items.HAY_BLOCK).add(Items.SUGAR).add(Items.APPLE)
+		.add(Items.GOLDEN_CARROT).add(Items.GOLDEN_APPLE).add(Items.ENCHANTED_GOLDEN_APPLE)
+		.add(LOTRItems.GREEN_APPLE.get()).add(LOTRItems.PEAR.get()).add(LOTRItems.CHERRY.get()).add(ExtendedItems.PLUM.get());
+
+		tag(ExtendedTags.Items.ELK_BREEDING).add(Items.WHEAT);
+
 		tag(ExtendedTags.Items.HEDGEHOG_FOOD).add(Items.BEETROOT).add(ExtendedItems.BLACKBERRY.get()).add(ExtendedItems.BLUEBERRY.get())
 		.add(ExtendedItems.CRANBERRY.get()).add(ExtendedItems.ELDERBERRY.get()).add(ExtendedItems.RASPBERRY.get());
 

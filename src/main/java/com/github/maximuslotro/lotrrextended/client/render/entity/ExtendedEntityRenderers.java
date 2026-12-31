@@ -20,6 +20,7 @@ public class ExtendedEntityRenderers {
 		// Animals
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.DUCK.get(), ExtendedDuckRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.HORSE_BOAR.get(), ExtendedBoarRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.ELK.get(), ExtendedElkRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.HEDGEHOG.get(), ExtendedHedgehogRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.CRABAN.get(), ExtendedCrabanRenderer::new);
 		// Projectiles

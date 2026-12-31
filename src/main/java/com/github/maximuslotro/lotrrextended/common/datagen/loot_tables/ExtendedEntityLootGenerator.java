@@ -489,6 +489,10 @@ public class ExtendedEntityLootGenerator extends EntityLootTables  {
 								.apply(Smelt.smelted().when(EntityHasProperty.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE)))
 								.apply(LootingEnchantBonus.lootingMultiplier(RandomValueRange.between(0.0F, 1.0F)))))));
 		add(ExtendedEntities.HEDGEHOG.get(), LootTable.lootTable());
+		add(ExtendedEntities.ELK.get(), LootTable.lootTable()
+			.withPool(genSinglePoolItemLooting(Items.LEATHER, 0.0F, 2.0F))
+			.withPool(makePool(1).add(genSingleItemLooting(ExtendedItems.RAW_VENISON.get(), 0.0F, 2.0F)
+					.apply(Smelt.smelted().when(EntityHasProperty.hasProperties(LootContext.EntityTarget.THIS, ENTITY_ON_FIRE))))));
 		add(ExtendedEntities.HORSE_BOAR.get(), LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ConstantRange.exactly(1))
 					.add(EItemLootEntry.lootItem(Items.PORKCHOP)

@@ -19,6 +19,7 @@ import com.github.maximuslotro.lotrrextended.common.entity.npc.ExtendedLoreEntit
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedBirdEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedCrabanEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedDuckEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedElkEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHorseBoarEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.special.ExtendedInvasionSpawnerEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.special.ExtendedRespawnerEntity;
@@ -286,6 +287,7 @@ public class ExtendedWorldEventHandlers {
 							deadEntity instanceof CowEntity ||
 							deadEntity instanceof SheepEntity ||
 							deadEntity instanceof ExtendedHorseBoarEntity ||
+							deadEntity instanceof ExtendedElkEntity ||
 							deadEntity instanceof ExtendedDuckEntity) {
 						xpPoints = 0.25f;
 					}

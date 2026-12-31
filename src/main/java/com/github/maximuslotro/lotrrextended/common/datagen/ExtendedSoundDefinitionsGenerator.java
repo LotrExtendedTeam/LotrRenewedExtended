@@ -67,6 +67,10 @@ public class ExtendedSoundDefinitionsGenerator extends SoundDefinitionsProvider{
 		registerSound(ExtendedSounds.BOAR_STEP, spec().variants(4).subtitleKey("subtitles.block.generic.footsteps"));
 		registerSound(ExtendedSounds.BOAR_SADDLE, spec().path(new ResourceLocation("mob/horse/leather")).subtitleKey("subtitles.entity.horse.saddle").setVanillaHandeling());
 
+		registerSound(ExtendedSounds.ELK_AMBIENT, spec().variants(2).subtitle("Elk bellows"));
+		registerSound(ExtendedSounds.ELK_DEATH, spec().subtitle("Elk dies"));
+		registerSound(ExtendedSounds.ELK_HURT, spec().subtitle("Elk hurts"));
+
 		registerSound(ExtendedSounds.HEDGEHOG_AMBIENT, spec().path("entity/hedgehog/sniff").variants(3).subtitle("Hedgehog sniffs"));
 		registerSound(ExtendedSounds.HEDGEHOG_DEATH, spec().variants(2).subtitle("Hedgehog dies"));
 		// registerSound(ExtendedSounds.HEDGEHOG_EAT, spec().variants(3).subtitle("Hedgehog eats"));

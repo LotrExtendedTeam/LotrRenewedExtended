@@ -22,6 +22,7 @@ import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedOrcBombE
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedTapestryEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedDuckEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHedgehogEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedElkEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHorseBoarEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.projectile.ExtendedConkerEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.projectile.ExtendedDuckEggEntity;
@@ -274,6 +275,7 @@ public class MixinLOTREntities {
 	private static void bootstrapExtendedItems(CallbackInfo ci) {
 		// Animals
 		ExtendedEntities.HORSE_BOAR = regAnimalD("wild_boar", ExtendedHorseBoarEntity::new, ExtendedHorseBoarEntity::createWildBoarAttributes, LOTREntities.EntitySizeHolder.size(0.9F, 0.9F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(6635562, 4069378));
+		ExtendedEntities.ELK = regAnimalD("elk", ExtendedElkEntity::new, ExtendedElkEntity::createElkAttributes, LOTREntities.EntitySizeHolder.size(1.6F, 1.8F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(15459801, 11905424));
 		ExtendedEntities.DUCK = regAnimalD("duck", ExtendedDuckEntity::new, ExtendedDuckEntity::createAttributes, LOTREntities.EntitySizeHolder.size(0.4F, 0.7F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(940841, 11374685), ExtendedDuckEntity::checkDuckSpawnRules);
 		ExtendedEntities.HEDGEHOG = regAnimalD("hedgehog", ExtendedHedgehogEntity::new, ExtendedHedgehogEntity::createHedgehogAttributes, LOTREntities.EntitySizeHolder.size(0.4F, 0.4F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(2167050, 14010033));
 		ExtendedEntities.CRABAN = regCreatureD("craban", ExtendedCrabanEntity::new, ExtendedCrabanEntity::createCrabanAttributes, LOTREntities.EntitySizeHolder.size(0.4F, 0.4F), 10, 3, LOTREntities.SpawnEggInfo.SpawnEggColors.egg(2434341, 10490368), PlacementType.ON_GROUND, Type.MOTION_BLOCKING_NO_LEAVES);
