@@ -1,3 +1,16 @@
+(Release 11.0.1)
+* Misc
+  * Added Dyes from Berries recipes
+  * Fixed a invasion related crash
+  * Fixed Foliage Placers registration namespace
+  * Fixed Fourth Eorlingas advancement
+  * Fixed Keg items not rendering text
+  * FIxed Leek Soup recipe
+* Structures
+  * Fixed Ranger Structures crashing the game when generating sometimes
+* Traders
+  * Added Spider Eyes and Banana Saplings to Oddment Collector trades
+
 (Release 1.11.0)
 * API
   * Added a Coin registration API for custom coin denominations
@@ -160,7 +173,7 @@
   * Guarantee at least one eligible modifier per successful reforge
   * Increase weights of skillful modifiers (reforging only)
   * Fixed being to repair with reforge tomes
-* Servers
+* Structures
   * Added 5th Lindon House design
   * Added 6th Isengard camp layout
   * Added Captain Towers for 11 captain types across Middle Earth
@@ -318,7 +331,7 @@
   * Captain hiring lists are now datapack driven
 * Items
   * Added Arnor Shield
-  * Added Dunlending Shield
+  * Added Dunlanding Shield
   * Added Tome of the Artisan
   * Added Tome of the Warrior
   * Added poisoning support for Extended’s Daggers
@@ -511,7 +524,7 @@
   * Ported Staff of Gandalf the White
   * Renamed Morgul Armor to Morgul Vassal Armor
 * Localization
-  * Added an initial  (Brazil) translation (pt_br)
+  * Added an initial Portuguese (Brazil) translation (pt_br)
   * Fixed several incorrect English translations (e.g. Plum Beer Slab)
   * Localized modded boat names
   * Updated French (fr_fr), Chinese (Taiwan) (zh_tw), Chinese (Mainland) (zh_cn) translations
@@ -778,7 +791,6 @@
   * Fixed an issue where trade pools decrease the global trade pool index
 * WorldGen
   * Added sparse moors grass to Rivendell biome
-
 
 (Beta 1.9.0)
 * Biomes
@@ -1571,7 +1583,7 @@
   * Updated Ithilien Ranger armor item textures in the Redone Renewed resource pack
   * Updated Umbar armor  item textures in the Redone Renewed resource pack
   * Updated Rohan Marshal armor item textures in the Redone Renewed resource pack
-  * Updated Dunlending armor item textures in the Redone Renewed resource pack
+  * Updated Dunlanding armor item textures in the Redone Renewed resource pack
 * Trading
   * Fixed quick stacking removing items directly from trade menu
   * Fixed players from placing items in "Buy Items" inventory (causing a crash)
@@ -2771,3 +2783,4 @@ Structures
   * Remastered Red Rhûnic Pillar texture
   * Remastered Obsidian Taurethrim Brick texture
   * Remastered Obsidian Taurethrim Pillar texture
+
