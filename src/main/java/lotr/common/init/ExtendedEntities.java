@@ -5,6 +5,7 @@ import java.util.List;
 
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedOrcBombEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedTapestryEntity;
+import com.github.maximuslotro.lotrrextended.common.entity.item.ExtendedWargskinRugEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedCrabanEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedDuckEntity;
 import com.github.maximuslotro.lotrrextended.common.entity.passive.ExtendedHedgehogEntity;
@@ -87,6 +88,7 @@ public class ExtendedEntities {
 	public static RegistryObject<EntityType<ExtendedElrondEntity>> ELROND;
 	public static RegistryObject<EntityType<ExtendedBanditEntity>> BANDIT;
 	public static RegistryObject<EntityType<ExtendedTapestryEntity>> TAPESTRY;
+	public static RegistryObject<EntityType<ExtendedWargskinRugEntity>> WARGSKIN_RUG;
 	public static RegistryObject<EntityType<ExtendedInvasionSpawnerEntity>> INVASION_SPAWNER;
 	public static RegistryObject<EntityType<ExtendedLindonLordEntity>> LINDON_LORD;
 	public static RegistryObject<EntityType<ExtendedLindonSmithEntity>> LINDON_SMITH;

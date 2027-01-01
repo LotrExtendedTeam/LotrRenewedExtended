@@ -15,6 +15,7 @@ import com.github.maximuslotro.lotrrextended.common.item.ExtendedMountedArmorIte
 import com.github.maximuslotro.lotrrextended.common.loot.ExtendedLootTables;
 import com.github.maximuslotro.lotrrextended.common.modifiers.ExtendedModifierType;
 
+import lotr.common.entity.npc.WargType;
 import lotr.common.init.LOTRItemGroups;
 import lotr.common.init.LOTRItems;
 import lotr.common.init.LOTRMaterial;
@@ -610,6 +611,11 @@ public class ExtendedItems {
 	public static RegistryObject<Item> WEAPON_RACK = regBlockItem(ExtendedBlocks.WEAPON_RACK, LOTRItemGroups.DECO);
 
 	public static RegistryObject<Item> TAPESTRY = regItem("tapestry", () -> new ExtendedTapestryEntityItem(new Properties().tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> WHITE_WARGSKIN_RUG = regItem("white_wargskin_rug", () -> new ExtendedWargskinRugItem(WargType.WHITE, new Properties().stacksTo(1).tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> SILVER_WARGSKIN_RUG = regItem("silver_wargskin_rug", () -> new ExtendedWargskinRugItem(WargType.SILVER, new Properties().stacksTo(1).tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> GRAY_WARGSKIN_RUG = regItem("gray_wargskin_rug", () -> new ExtendedWargskinRugItem(WargType.GREY, new Properties().stacksTo(1).tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> BROWN_WARGSKIN_RUG = regItem("brown_wargskin_rug", () -> new ExtendedWargskinRugItem(WargType.BROWN, new Properties().stacksTo(1).tab(LOTRItemGroups.DECO)));
+	public static RegistryObject<Item> BLACK_WARGSKIN_RUG = regItem("black_wargskin_rug", () -> new ExtendedWargskinRugItem(WargType.BLACK, new Properties().stacksTo(1).tab(LOTRItemGroups.DECO)));
 
 	//BANNERS
 	public static RegistryObject<Item> ANGMAR_BANNER = regItem("angmar_banner", () -> new ExtendedMCBannerItem(ExtendedBlocks.ANGMAR_BANNER.get(), ExtendedBlocks.ANGMAR_WALL_BANNER.get(), new Properties().stacksTo(16).tab(LOTRItemGroups.DECO)));

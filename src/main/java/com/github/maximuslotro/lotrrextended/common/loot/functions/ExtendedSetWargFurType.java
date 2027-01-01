@@ -1,6 +1,7 @@
 package com.github.maximuslotro.lotrrextended.common.loot.functions;
 
 import com.github.maximuslotro.lotrrextended.common.init.ExtendedItems;
+import com.github.maximuslotro.lotrrextended.common.item.ExtendedWargskinRugItem;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSerializationContext;
@@ -16,7 +17,7 @@ import net.minecraft.loot.LootParameters;
 import net.minecraft.loot.conditions.ILootCondition;
 
 /**
- * A custom loot function that replaces generic fur or helmet items
+ * A custom loot function that replaces generic fur, helmet or rug items
  * with a variant corresponding to the specific {@link WargEntity}
  * that dropped the loot.
  * <p>
@@ -27,6 +28,8 @@ import net.minecraft.loot.conditions.ILootCondition;
  *   <li>If the dropped item is a {@link ExtendedItems#BROWN_WARG_HELMET},
  *       it will similarly be converted into the correct helmet variant
  *       for the Warg's type.</li>
+ *   <li>If the dropped item is a {@link ExtendedItems#BROWN_WARGSKIN_RUG},
+ *       it will be converted into the rug made from the Warg's type.</li>
  *   <li>If the entity is not a {@link WargEntity}, the item remains unchanged.</li>
  * </ul>
  * The stack size of the original item is preserved in the converted item.
@@ -53,9 +56,9 @@ public class ExtendedSetWargFurType extends LootFunction {
 	/**
 	 * Applies this loot function to the given {@link ItemStack}.
 	 * <p>
-	 * If the item is a generic fur or helmet and the associated entity in the loot
-	 * context is a {@link WargEntity}, the item will be replaced with the fur or
-	 * helmet variant corresponding to the Warg's type ID:
+	 * If the item is a generic fur, helmet or rug and the associated entity in the loot
+	 * context is a {@link WargEntity}, the item will be replaced with the fur,
+	 * helmet or rug variant corresponding to the Warg's type ID:
 	 * <ul>
 	 *   <li>ID 1 → Gray variant</li>
 	 *   <li>ID 2 → Black variant</li>
@@ -110,6 +113,12 @@ public class ExtendedSetWargFurType extends LootFunction {
 					stack.setCount(count);
 					return stack;
 				}
+			}
+		}
+		if (stack.getItem() == ExtendedItems.BROWN_WARGSKIN_RUG.get()) {
+			Entity entity = context.getParamOrNull(LootParameters.THIS_ENTITY);
+			if (entity instanceof WargEntity) {
+				return new ItemStack(ExtendedWargskinRugItem.getRugForType(((WargEntity) entity).getWargType()), stack.getCount());
 			}
 		}
 		return stack;

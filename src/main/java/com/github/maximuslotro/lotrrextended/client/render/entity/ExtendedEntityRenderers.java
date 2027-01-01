@@ -33,6 +33,7 @@ public class ExtendedEntityRenderers {
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.RESPAWNER_ENTITY.get(), ExtendedRespawnerRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.INVASION_SPAWNER.get(), ExtendedInvasionSpawnerRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.TAPESTRY.get(), ExtendedTapestryRenderer::new);
+		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.WARGSKIN_RUG.get(), ExtendedWargskinRugRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntities.ORC_BOMB.get(), ExtendedOrcBombRenderer::new);
 		RenderingRegistry.registerEntityRenderingHandler(ExtendedEntitiesNew.BOAT.get(), ExtendedBoatRenderer::new);
 		// Hobbit
