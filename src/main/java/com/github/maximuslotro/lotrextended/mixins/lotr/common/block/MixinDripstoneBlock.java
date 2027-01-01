@@ -58,9 +58,11 @@ public abstract class MixinDripstoneBlock extends Block{
 				return;
 			}
 			DripstoneBlock.Type type = world.getBlockState(pos).getValue(DRIPSTONE_TYPE);
-			if (type == DripstoneBlock.Type.STALAGMITE || type == DripstoneBlock.Type.STALAGMITE_DOUBLE_POINT) {
+			if (type == DripstoneBlock.Type.STALAGMITE || type == DripstoneBlock.Type.STALAGMITE_DOUBLE_POINT || type == DripstoneBlock.Type.STALAGMITE_DOUBLE_BASE) {
 				float damage = fallDistance * 2.0F + 1.0F;
 				entity.hurt(LOTRDamageSources.STALAGMITE, damage);
+			} else {
+				super.fallOn(world, pos, entity, fallDistance);
 			}
 		}
 	}
