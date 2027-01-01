@@ -19,6 +19,8 @@ import lotr.client.render.entity.model.armor.ExtendedModelMorgulVassalChestplate
 import lotr.client.render.entity.model.armor.ExtendedModelMorgulVassalHelmet;
 import lotr.client.render.entity.model.armor.ExtendedModelMorgulVassalLeggings;
 import lotr.client.render.entity.model.armor.ExtendedModelTaurethrimChieftanHelmet;
+import lotr.client.render.entity.model.armor.ExtendedModelNumenoreanHelmet;
+import lotr.client.render.entity.model.armor.ExtendedModelBlackNumenoreanHelmet;
 import lotr.client.render.entity.model.armor.ExtendedModelWargHat;
 import lotr.client.render.entity.model.armor.HighElvenHelmetModel;
 import lotr.client.render.entity.model.armor.LOTRArmorModels;
@@ -70,5 +72,7 @@ public class MixinLOTRArmorModels {
 		addSpecialArmorModel(ExtendedItems.MORGUL_VASSAL_HELMET, ExtendedModelMorgulVassalHelmet::new);
 		addSpecialArmorModel(ExtendedItems.MORGUL_VASSAL_CHESTPLATE, ExtendedModelMorgulVassalChestplate::new);
 		addSpecialArmorModel(ExtendedItems.MORGUL_VASSAL_LEGGINGS, ExtendedModelMorgulVassalLeggings::new);
+		addSpecialArmorModel(ExtendedItems.BLACK_NUMENOREAN_HELMET, ExtendedModelBlackNumenoreanHelmet::new);
+		addSpecialArmorModel(ExtendedItems.NUMENOREAN_HELMET, ExtendedModelNumenoreanHelmet::new);
 	}
 }
